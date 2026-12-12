@@ -389,7 +389,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 /* ---- pets v2 ---- */
 .nests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.nst{background:rgba(20,16,13,.88);border:3px solid var(--line);box-shadow:inset 0 0 0 3px #4a4038;padding:8px 6px;text-align:center;display:grid;gap:4px;justify-items:center;align-content:start}
 .nsw{position:relative;width:min(160px,100%);aspect-ratio:48/40}.nsw .nb{position:absolute;left:0;right:0;bottom:0;width:100%;image-rendering:pixelated}.nsw .ne{position:absolute;left:50%;bottom:30%;width:46%;transform:translateX(-50%);image-rendering:pixelated;z-index:1}.nsw .ne.shk{animation:shk2 .25s linear infinite}@keyframes shk2{0%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}100%{transform:translateX(-50%) rotate(-8deg)}}
-.nst .btn{min-height:44px;font-size:17px;padding:4px 8px;width:100%}.nst .xpw{width:100%}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gt{position:relative;background:rgba(20,16,13,.88);border:3px solid var(--line);box-shadow:inset 0 0 0 3px #4a4038;padding:8px 4px;text-align:center;display:grid;gap:4px;justify-items:center;align-content:start;color:inherit;font:inherit;cursor:pointer}.gt.on{border-color:#ffd23f}.gt .gn{font-size:16px;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center}.gt img{width:72px;height:72px;image-rendering:pixelated}.gt .gs{font-size:15px}.gt .gx{font-size:13px;color:var(--dim);line-height:1.3}.gt .tag{position:absolute;top:2px;left:2px;background:#ffd23f;color:#2a1a00;font-size:11px;padding:1px 4px}.nst .btn{min-height:44px;font-size:17px;padding:4px 8px;width:100%}.nst .xpw{width:100%}
 .rb{display:inline-block;padding:0 8px;color:#111;font-weight:bold;border:2px solid var(--line);margin-right:4px;font-size:.8em}
 .henc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.henc img{width:96px;height:96px;image-rendering:pixelated}
 .egc,.pc{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center}.egc>img,.pc>img{width:96px;height:96px;image-rendering:pixelated;object-fit:contain}
@@ -2713,11 +2713,7 @@ let stab='make',sellArm='';
 function smith0(){
  const have=k=>S.mats[k]||0,can=g=>Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em&&(!g.from||S.owned.includes(g.from));
  const emChip=n=>`<span class="chip ${S.em<n?'short':''}"><img src="${matImg('em')}" alt="">エメラルド ${S.em}/${n}</span>`;
- const card=g=>{const own=S.owned.includes(g.id);
-  const fg=g.from&&G(g.from),need=(fg?`<span class="chip gearc ${S.owned.includes(fg.id)?'':'short'}"><img src="${gearImg(fg)}" alt="">${fg.n} ${S.owned.includes(fg.id)?1:0}/1</span>`:'')+Object.entries(g.need).map(([k,n])=>`<span class="chip ${['','rare','epic'][rk(k)]} ${have(k)<n?'short':''}"><img src="${matImg(k)}" alt="">${matName(k)} ${have(k)}/${n}</span>`).join('')+emChip(g.em);
-  return`<div class="card rc"><img src="${gearImg(g)}" alt=""><div><div class="nm ${RCLS[gRank(g)]}">${g.n}（${RANK[gRank(g)]}）</div><div class="note">${g.k==='w'?'こうげき':'ぼうぎょ'} ${g.v}</div>${own?'<div class="note">もう もっているよ（じたくの たなに あるよ）</div>':`<div class="need">${need}</div>${fg?`<div class="note">${fg.n}（${RANK[gRank(fg)]}）を そざいに つかうよ（スキルは ひきつがない）${knowR(fg.id)?'':'　<span style="color:#ff9a6a">まだ '+fg.n+'の レシピが ないよ</span>'}</div>`:''}`}</div>
-  ${own?'<button class="btn" disabled>つくった</button>':`<button class="btn y" data-mk="${g.id}" ${can(g)?'':'disabled'}>つくる</button>`}</div>`};
- const list=k=>{const all=GA().filter(g=>g.k===k&&Object.keys(g.need).length),kn=all.filter(g=>knowR(g.id));return`<p class="note" style="margin:0 0 6px">レシピ ${kn.length} / ${all.length}　ダンジョンに おちている レシピを ひろうと つくれる そうびが ふえるよ</p>`+(kn.map(card).join('')||'<div class="card note">まだ レシピが ないよ。ダンジョンで さがそう！</div>')};
+ const list=k=>{const all=GA().filter(g=>g.k===k&&Object.keys(g.need).length),kn=all.filter(g=>knowR(g.id));return`<p class="note" style="margin:0 0 6px">レシピ ${kn.length} / ${all.length}</p>`+(kn.length?`<div class="gg">${kn.map(gTile).join('')}</div>`:'<div class="card note">まだ レシピが ないよ。ダンジョンで さがそう！</div>')};
  const sell=Object.keys(MATS).filter(k=>have(k)>0).map(k=>`<div class="card rc"><img src="${matImg(k)}" alt=""><div><div class="nm">${matName(k)}</div><div class="note">もっている かず ${have(k)}こ　1こ＝エメラルド 1こ</div></div><div class="tog"><button class="btn ${sellArm===k+'1'?'ng':''}" data-sell="${k}" data-n="1">${sellArm===k+'1'?'ほんとうに うる？':'1こ うる'}</button><button class="btn ${sellArm===k+'a'?'ng':''}" data-sell="${k}" data-n="a">${sellArm===k+'a'?'ほんとうに うる？':'ぜんぶ うる'}</button></div></div>`).join('')||'<div class="card note">うれる そざいが ないよ。ダンジョンで あつめよう！</div>';
  $('#pBody').innerHTML=`<div class="pin"><div class="tog"><button class="btn ${stab==='make'?'g':''}" data-tab="make">ぶき・ぼうぐを つくる</button><button class="btn ${stab==='sell'?'g':''}" data-tab="sell">そざいを うる</button><span class="emb"><img src="${matImg('em')}" alt="">エメラルド ${S.em}</span></div>
  ${stab==='make'?`<div class="card ghead"><img class="ghi" src="${portrait(NPCM.smithy)}" alt=""><div><div class="nm" style="font-size:24px">かじや</div><p style="font-size:20px;line-height:1.5;margin:6px 0 0">ぶきや ぼうぐを つくるには、ダンジョンで「レシピ」を ひろわなきゃ いけないぜ。</p></div></div>
@@ -2727,26 +2723,17 @@ function smith0(){
  pb.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const k=b.dataset.sell,all=b.dataset.n==='a',key=k+b.dataset.n;
   if((isRare(k)||all&&have(k)>1)&&sellArm!==key){sellArm=key;smith();return}
   const n=all?have(k):1;S.mats[k]-=n;S.em+=n;sellArm='';save();sfx('get');smith()});
- pb.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const g=G(b.dataset.mk);if(!can(g))return;for(const[k,n]of Object.entries(g.need))S.mats[k]-=n;S.em-=g.em;S.owned.push(g.id);S.dex.g[g.id]=1;let inh='';
-  if(g.from){S.owned=S.owned.filter(x=>x!==g.from);if(S.eq[g.k]===g.from)S.eq[g.k]=g.id;delete S.sk[g.from];S.sk[g.id]={xp:0,lv:1,pts:0,u:[]};inh=`<p class="note">${G(g.from).n}を そざいに つかったよ。スキルは Lv.1から そだてなおそう！</p>`}
-  save();sfx('win');heroChanged();
-  dialog(`<h3>${g.n}が できた！</h3><img src="${gearImg(g)}" alt="" style="width:112px;height:112px"><p>じたくの たなに かざったよ。</p>${inh}`,[...(S.eq[g.k]===g.id?[]:[{t:'いま そうびする',c:'g',fn:()=>{S.eq[g.k]=g.id;save();heroChanged();smith()}}]),{t:'OK',fn:smith}])})}
+ pb.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>gDetail(b.dataset.gt,'smith'))}
 function ench0(){const have=k=>S.mats[k]||0,list=GA().filter(g=>g.k==='c'&&knowR(g.id));
  $('#pBody').innerHTML=`<div class="pin"><div class="card ghead" style="background:linear-gradient(#2a1a40,#140a20)"><img class="ghi" src="${portrait(NPCM.granny)}" alt=""><div><div class="nm" style="font-size:24px">まほうつかいの おばあさん</div><p style="font-size:20px;line-height:1.5;margin:6px 0 0">ひっひっひ…。アクセサリーを つくるには、ダンジョンで「レシピ」を ひろわなきゃ ならんよ。（レシピ ${GA().filter(g=>g.k==='c'&&knowR(g.id)).length} / ${GA().filter(g=>g.k==='c').length}）</p></div><span class="emb"><img src="${matImg('em')}" alt="">${S.em}</span></div>
- ${list.map(g=>{const own=S.owned.includes(g.id),on=S.eq.c===g.id,ok=Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em;
-  return`<div class="card rc"><img src="${gearImg(g)}" alt=""><div><div class="nm" style="color:${g.gem}">${g.n}</div><div class="note">${ELN[g.el]}　${g.d}</div>${own?`<div class="note">${on?'<span class="lvup">そうび中</span>':'もっているよ'}　スキル Lv.${skOf(g.id).lv}</div>`:`<div class="need">${Object.entries(g.need).map(([k,n])=>`<span class="chip ${['','rare','epic'][rk(k)]} ${have(k)<n?'short':''}"><img src="${matImg(k)}" alt="">${matName(k)} ${have(k)}/${n}</span>`).join('')}<span class="chip ${S.em<g.em?'short':''}"><img src="${matImg('em')}" alt="">エメラルド ${S.em}/${g.em}</span></div>`}</div>
-  <div class="tog">${own?`${on?`<button class="btn" data-un="1">はずす</button>`:`<button class="btn g" data-on="${g.id}">つける</button>`}<button class="btn" data-tree="${g.id}">スキル</button>`:`<button class="btn y" data-buy="${g.id}" ${ok?'':'disabled'}>かう</button>`}</div></div>`}).join('')}
+ ${list.length?`<div class="gg">${list.map(gTile).join('')}</div>`:'<div class="card note">まだ レシピが ないよ。ダンジョンで さがそう！</div>'}
  <div class="sec">まほうの どうぐ</div>
  <div class="card rc"><img src="${packImg()}" alt=""><div><div class="nm">まほうの リュック</div><div class="note">ダンジョンで もてる かずが +10 ふえる（いま ${50+10*(S.bagX||0)}こ・なんこでも かえるよ）</div></div><button class="btn y" data-it="pack" ${S.em<20?'disabled':''}>20で かう</button></div>
  <div class="card rc"><img src="${matImg('wing')}" alt=""><div><div class="nm">かえりのはね</div><div class="note">ダンジョンで つかうと そざいを もったまま まちに かえれる（いえに ${S.wing}こ）</div></div><button class="btn y" data-it="wing" ${S.em<20?'disabled':''}>20で かう</button></div>
  <div class="card rc"><div style="font-size:44px;text-align:center">👓</div><div><div class="nm">わなみやぶりの めがね</div><div class="note">ちかくの わなが みえるように なる（ずっと こうか）</div></div>${S.trapEye?'<span class="lvup">もっている</span>':`<button class="btn y" data-it="eye" ${S.em<80?'disabled':''}>80で かう</button>`}</div></div>`;
  const pb=$('#pBody');
  pb.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{if(b.dataset.it==='pack'){if(S.em<20)return;S.em-=20;S.bagX=(S.bagX||0)+1;toast(`もてる かずが ${50+10*S.bagX}こに なった！`)}else if(b.dataset.it==='wing'){if(S.em<20)return;S.em-=20;S.wing++}else{if(S.em<80)return;S.em-=80;S.trapEye=true}save();sfx('jajan');ench()});
- pb.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const g=G(b.dataset.buy);for(const[k,n]of Object.entries(g.need))S.mats[k]-=n;S.em-=g.em;S.owned.push(g.id);S.dex.g[g.id]=1;if(!S.eq.c)S.eq.c=g.id;save();sfx('jajan');
-  dialog(`<h3>${g.n}を てにいれた！</h3><img src="${hiImg(g)}" alt="" style="width:128px;height:128px"><p>${g.d}</p>${S.eq.c===g.id?'<p class="lvup">そうび したよ！</p>':''}`,[{t:'OK',c:'g',fn:ench}])});
- pb.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{S.eq.c=b.dataset.on;save();sfx('get');ench()});
- pb.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{S.eq.c=null;save();ench()});
- pb.querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>{panBack=()=>{$('#pT').textContent='まほうのやかた';ench()};$('#pT').textContent='スキルツリー';$('#pBody').scrollTop=0;gearPanel(b.dataset.tree)})}
+ pb.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>gDetail(b.dataset.gt,'ench'))}
 const sumE=(...l)=>{const o={};for(const s of l)for(const[k,v]of Object.entries(s))o[k]=(o[k]||0)+v;return o};
 function heroChanged(){/* hero sprite cache is keyed by gear ids, nothing else to do */}
 function records(){
@@ -2797,6 +2784,23 @@ function ench(){ench0();if(!S.seen)S.seen={};if(S.seen.ench)return;S.seen.ench=1
   'アクセサリーは 1つだけ つけられる。それぞれに スキルツリーが あって、そだてると もっと つよく なるぞ。ひっひっひ。'],ench0)}
 function talkSeq(npc,name,lines,done){let i=0;const step=()=>{let l=lines[i],tx=l,ex='',act=null;if(Array.isArray(l)){tx=l[0];ex=l[1]?l[1]():'';act=l[2]}
   const last=i>=lines.length-1;dialog(`<div style="text-align:center"><img src="${portrait(npc)}" alt="" style="width:110px;height:110px"><h3>${name}</h3><p style="font-size:22px;line-height:1.5">${tx}</p>${ex}</div>`,[{t:last?'OK':'つぎへ',c:'g',fn:()=>{if(act)act();if(last)done&&done();else{i++;step()}}}])};step()}
+
+const gStat=g=>g.k==='w'?`こうげき ${g.v}`:g.k==='a'?`ぼうぎょ ${g.v}`:ACCT[g.el]||'';
+function gTile(g){const own=S.owned.includes(g.id),on=S.eq[g.k]===g.id&&g.k==='c';
+ return`<button class="gt ${on?'on':''}" data-gt="${g.id}"><div class="gn ${g.k==='c'?'':RCLS[gRank(g)]}">${g.n}</div><img src="${gearImg(g)}" alt=""><div class="gs">${g.k==='w'?'こうげき '+g.v:g.k==='a'?'ぼうぎょ '+g.v:ACCT[g.el]||''}</div>${on?'<span class="tag">そうび中</span>':''}</button>`}
+function mkGear(id,where){const g=G(id),have=k=>S.mats[k]||0;
+ if(!(Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em&&(!g.from||S.owned.includes(g.from))))return;
+ for(const[k,n]of Object.entries(g.need))S.mats[k]-=n;S.em-=g.em;S.owned.push(g.id);S.dex.g[g.id]=1;
+ if(g.k==='c'){if(!S.eq.c)S.eq.c=g.id;save();sfx('jajan');dialog(`<h3>${g.n}を てにいれた！</h3><img src="${hiImg(g)}" alt="" style="width:128px;height:128px"><p>${g.d}</p>${S.eq.c===g.id?'<p class="lvup">そうび したよ！</p>':''}`,[{t:'OK',c:'g',fn:ench}]);return}
+ let inh='';if(g.from){S.owned=S.owned.filter(x=>x!==g.from);if(S.eq[g.k]===g.from)S.eq[g.k]=g.id;delete S.sk[g.from];S.sk[g.id]={xp:0,lv:1,pts:0,u:[]};inh=`<p class="note">${G(g.from).n}を そざいに つかったよ。スキルは Lv.1から そだてなおそう！</p>`}
+ save();sfx('win');heroChanged();
+ dialog(`<h3>${g.n}が できた！</h3><img src="${gearImg(g)}" alt="" style="width:112px;height:112px"><p>じたくの たなに かざったよ。</p>${inh}`,[...(S.eq[g.k]===g.id?[]:[{t:'いま そうびする',c:'g',fn:()=>{S.eq[g.k]=g.id;save();heroChanged();smith()}}]),{t:'OK',fn:smith}])}
+function gDetail(id,where){const g=G(id),own=S.owned.includes(id),have=k=>S.mats[k]||0,fg=g.from&&G(g.from),back=where==='smith'?smith:ench;
+ const need=(fg?`<span class="chip gearc ${S.owned.includes(fg.id)?'':'short'}"><img src="${gearImg(fg)}" alt="">${fg.n} ${S.owned.includes(fg.id)?1:0}/1</span>`:'')+Object.entries(g.need).map(([k,n])=>`<span class="chip ${['','rare','epic'][rk(k)]} ${have(k)<n?'short':''}"><img src="${matImg(k)}" alt="">${matName(k)} ${have(k)}/${n}</span>`).join('')+`<span class="chip ${S.em<g.em?'short':''}"><img src="${matImg('em')}" alt="">エメラルド ${S.em}/${g.em}</span>`;
+ const can=Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em&&(!fg||S.owned.includes(fg.id));
+ const on=S.eq.c===id;
+ const btns=own?(g.k==='c'?[on?{t:'はずす',fn:()=>{S.eq.c=null;save();ench()}}:{t:'つける',c:'g',fn:()=>{S.eq.c=id;save();sfx('get');ench()}},{t:'スキル',fn:()=>{panBack=()=>{$('#pT').textContent='まほうのやかた';ench()};$('#pT').textContent='スキルツリー';$('#pBody').scrollTop=0;gearPanel(id)}},{t:'とじる'}]:[{t:'OK',c:'g'}]):[{t:g.k==='c'?'かう':'つくる',c:'y',dis:!can,fn:()=>mkGear(id,where)},{t:'とじる'}];
+ dialog(`<div style="text-align:center"><img src="${hiImg(g)}" alt="" style="width:96px;height:96px"><h3 class="${g.k==='c'?'':RCLS[gRank(g)]}">${g.n}${g.k==='c'?'':'（'+RANK[gRank(g)]+'）'}</h3><p style="font-size:20px;margin:4px 0">${gStat(g)}</p>${g.k==='c'?`<p class="note">${g.d}</p>`:''}${own?`<p class="note" style="font-size:18px">もう つくったよ。じたくの たなに あるよ。</p>`:`<div class="need" style="justify-content:center">${need}</div>${fg?`<p class="note">${fg.n}を そざいに つかうよ（スキルは ひきつがない）</p>`:''}`}</div>`,btns)}
 const STI={};
 function stIcon(k){if(STI[k])return STI[k];const c=mk(16,16),x=c.getContext('2d');const R=(col,X,Y,W,H)=>{x.fillStyle=col;x.fillRect(X,Y,W,H)};
  const P=(col,pts)=>pts.forEach(([a,b])=>R(col,a,b,1,1));
@@ -2807,8 +2811,8 @@ function stIcon(k){if(STI[k])return STI[k];const c=mk(16,16),x=c.getContext('2d'
  else if(k==='def'){/* たて */const rows=['..oooooooooooo..','.occcccccccccco.','.occcbbbbbbccco.','.occcbbbbbbccco.','.occcbbbbbbccco.','.occcccccccccco.','..occcccccccco..','..occcccccccco..','...occcccccco...','....occccccco...','.....occcco.....','......occo......','.......oo.......'];rows.forEach((r,j)=>[...r].forEach((ch,i)=>{const m={o:'#1a2a4a',c:'#4a7ad0',b:'#ffd23f'}[ch];if(m)R(m,i,j,1,1)}));R('#9ac0ff',3,2,1,5)}
  STI[k]=c.toDataURL();return STI[k]}
 /* ---------- ステータス画面 ---------- */
+const ACCT={power:'こうげき +1',fire:'ほのお こうげき +2',ice:'バトルじかん +3びょう',thunder:'かみなり 15%・ダメージ +3',soul:'たましい +1',poison:'どく +1'};
 function statusPanel(){const hm=heroModel(),w=Wp(),a=Ar(),c=Ac(),need=recNeed();
- const ACCT={power:'こうげき +1',fire:'ほのお こうげき +2',ice:'バトルじかん +3びょう',thunder:'かみなり 15%・ダメージ +3',soul:'たましい +1',poison:'どく +1'};
  const eq=(g,t)=>{if(!g)return`<div><div></div><div><div class="t">${t}</div><div class="n">なし</div></div></div>`;
   const sk=skOf(g.id),ns=(treeOf(g)||[]).filter(n=>sk.u.includes(n.id)),ef=effOf(g);
   const fx=ns.filter(n=>!(g.k==='w'&&Object.keys(n.e).every(k=>k==='atk'))&&!(g.k==='a'&&Object.keys(n.e).every(k=>k==='def'))).map(n=>n.n);
