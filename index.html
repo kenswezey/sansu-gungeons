@@ -460,7 +460,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
   <div class="ans" id="ans"></div>
   <div class="bbot">
     <div class="me">HP<div class="bar me"><i id="meHp"></i></div><span id="meHpT"></span></div>
-    <button class="btn" id="herbB" aria-label="やくそう"></button>
+    <button class="btn" id="herbB" aria-label="ポーション"></button>
     <button class="btn" id="runB" aria-label="にげる"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="#1a1512" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="4" r="2.2" fill="#1a1512"/><path d="M14 7.5 L10.5 13 M14 8.5 L18.5 11 M13 9 L8 9.5 M10.5 13 L14.5 17 L12.5 22 M10.5 13 L6.5 17.5 L3 16.5"/></svg></button>
   </div>
 </section>
@@ -1069,7 +1069,7 @@ ingot:["................","................","................","...............
 jaw:["................","................","................",".oo..........oo.","obbo........obbo","obbo........obbo","obbowowowowoobbo","obbbbbbbbbbbbbbo",".obhhhhhhhhhhbo.","..obbbbbbbbbbo..","...oooooooooo...","................","................","................","................","................"],
 tusk:["................","..........oo....",".........ohbo...","........ohbbo...",".......ohbbo....","......ohbbo.....",".....ohbbo......","....ohbbo.......","...ohbbo........","...obbo.........","..ohbbo.........","..obbbo.........","..oddddo........","...oooo.........","................","................"],
 emerald:(()=>{const R=[];const S=(i,j)=>{const a=i-7.5,b=j-7.5;return{a,b,in:Math.abs(a)<=4.8&&Math.abs(b)<=7.4&&Math.abs(a)+Math.abs(b)<=9.8}};for(let j=0;j<16;j++){let r='';for(let i=0;i<16;i++){const q=S(i,j);if(!q.in){r+='.';continue}const edge=!S(i-1,j).in||!S(i+1,j).in||!S(i,j-1).in||!S(i,j+1).in;const{a,b}=q;let c;if(edge)c='o';else if(Math.abs(a)<2.3&&Math.abs(b)<4.8)c=b<-1.5?'l':'g';else c=a<-3?'h':a<-1.2?'l':a<1.6?'g':a<3.2?'b':'d';if(!edge&&a>-1.8&&a<-.6&&b>-4.4&&b<-2.6)c='w';r+=c}R.push(r)}return R})(),
-herb:["................","............gg..","..........gglg..",".........gglgg..","........gglggg..",".......gglggg...","......gglggg....",".....gglggg.....","....gglggg......","....glggg.......","...gdgg.........","...dd...........","..dd............",".dd.............","................","................"],
+herb:["................","......cccc......","......cccc......",".....oggggo.....",".....oggggo.....",".....oggggo.....","....oglllbbo....","...oglbbbbbbo...","..oglbbbbbbbbo..","..oglbbbbbbbbo..","..oglbbbbbbbbo..","..oblbbbbbbbdo..","..obbbbbbbbbdo..","...obbbbbbbdo...","....oodddddo....","................"],
 sword:["............ooo.","...........ohho.","..........ohbo..",".........ohbo...","........ohbo....",".......ohbo.....","......ohbo......",".....ohbo.......","..oo.ohbo.......","..oggobo........","...oggo.........","..owoggo........",".owo.oo.........","owo.............","oo..............","................"],
 axe:["........ooo.....",".......obbbo....","......obhhbbo...","......obhbbbbo..",".......obbwbbbo.","........oowobbo.",".......owo.oo...","......owo.......",".....owo........","....owo.........","...owo..........","..owo...........",".owo............","owo.............","oo..............","................"],
 hammer:["...oooooooooo...","..ohhhhhhhhbbo..","..ohbbbbbbbbbo..","..obbbbbbbbbdo..","..oddddddddddo..","...oooowwoooo...",".......owo......",".......owo......",".......owo......",".......owo......",".......owo......",".......owo......",".......owo......",".......owo......",".......ooo......","................"],
@@ -1126,11 +1126,11 @@ for(const[id,n,r,ic,c,m]of[
  ['petfood','ペットのエサ',1,'food','#c8a070','#7ad040']])MATS[id]={n,r,ic,pal:Object.assign(MP(c,m),ic==='food'?{g:'#e05a3a'}:{})};
 const breadC=()=>{const c=mk(16,16),x=c.getContext('2d');px(x,'#5a3010',2,6,12,7);px(x,'#c8803a',2,5,12,7);px(x,'#e8a858',3,4,10,4);px(x,'#ffd090',4,4,7,1);for(const i of[4,7,10])px(x,'#9a5a20',i,6,1,3);px(x,'#7a4418',2,11,12,1);return c};
 const wingC=()=>{const c=mk(16,16),x=c.getContext('2d');for(let i=0;i<6;i++){px(x,'#e8f0ff',3+i,10-i,3,2+i*.6);px(x,'#9ab0e0',3+i,11-i+i*.6,3,1)}px(x,'#ffffff',8,3,4,3);px(x,'#ffd23f',2,11,2,3);return c};
-const matImgC=k=>k==='rcpI'?cache('ircp',()=>spr(ICON.scroll,MP('#f0e0b0','#c04040'))):k==='bread'?cache('ibread',breadC):k==='wing'?cache('iwing',wingC):k==='herb'?cache('iherb',()=>spr(ICON.herb,{g:'#4caa2a',l:'#a8f07a',d:'#6b4423'})):k==='em'?cache('iem',()=>spr(ICON.emerald,{o:'#07381a',h:'#9af7b0',l:'#4fe07a',g:'#17b350',b:'#0e8a3a',d:'#0a6a2c',w:'#eafff0'})):cache('i'+k,()=>spr(ICON[MATS[k].ic],MATS[k].pal));
+const matImgC=k=>k==='rcpI'?cache('ircp',()=>spr(ICON.scroll,MP('#f0e0b0','#c04040'))):k==='bread'?cache('ibread',breadC):k==='wing'?cache('iwing',wingC):k==='herb'?cache('iherb',()=>spr(ICON.herb,{o:'#1a2a4a',g:'#d8eef8',c:'#a0703a',b:'#2f7de0',l:'#8fc4ff',d:'#1f4fa0'})):k==='em'?cache('iem',()=>spr(ICON.emerald,{o:'#07381a',h:'#9af7b0',l:'#4fe07a',g:'#17b350',b:'#0e8a3a',d:'#0a6a2c',w:'#eafff0'})):cache('i'+k,()=>spr(ICON[MATS[k].ic],MATS[k].pal));
 const matImg=k=>uri('u'+k,()=>matImgC(k));
 const rk=k=>MATS[k]?MATS[k].r:0;
 const isRare=k=>rk(k)>0;
-const matName=k=>k==='herb'?'やくそう':k==='bread'?'パン':k==='wing'?'かえりのはね':`<span class="${RCLS[rk(k)]}">${MATS[k].n}（${RANK[rk(k)]}）</span>`;
+const matName=k=>k==='herb'?'ポーション':k==='bread'?'パン':k==='wing'?'かえりのはね':`<span class="${RCLS[rk(k)]}">${MATS[k].n}（${RANK[rk(k)]}）</span>`;
 
 /* ---------- gear (art is drawn from shapes, so the same item renders at 32px in game and 64px on the gear screen) ---------- */
 const GEAR=[
@@ -1325,7 +1325,7 @@ const A_TREE=[
  {id:'t2',r:5,c:1,br:'t',n:'たからばこ+2びょう',e:{ctime:2},req:'t1',d:'たからばこの チャレンジが 2びょう ながく なる'},
  {id:'t3',r:6,c:1,br:'t',n:'バトルじかん+10びょう',e:{time:10},req:'t2',fin:1},
  {id:'g1',r:4,c:2,br:'g',n:'かいふく はやい',e:{regen:1},req:'a3',d:'あるくと HPが 2ばい はやく もどる'},
- {id:'g2',r:5,c:2,br:'g',n:'やくそう+10',e:{herb:10},req:'g1',d:'やくそうの かいふくが 15→25'},
+ {id:'g2',r:5,c:2,br:'g',n:'ポーション+10',e:{herb:10},req:'g1',d:'ポーションの かいふくが 15→25'},
  {id:'g3',r:6,c:2,br:'g',n:'ふんばり',e:{guts:1},req:'g2',fin:1,d:'ちからつきそうでも 1かいだけ HP1で たえる（1かいの ぼうけんで 1かい）'}];
 const U3=(r)=>[{id:'g1',r:4,c:2,br:'g',n:'スキルけいけんち+1',e:{xp:1},req:'a3'},{id:'g2',r:5,c:2,br:'g',n:'ドロップ+10%',e:{drop:.1},req:'g1'},{id:'g3',r:6,c:2,br:'g',n:'レアドロップ+2%',e:{rare:.02},req:'g2',fin:1}];
 const CT=(a,p,t)=>[...a.map((n,i)=>({id:'a'+(i+1),r:i+1,c:1,...n,...(i?{req:'a'+i}:{})})),...p.map((n,i)=>({id:'p'+(i+1),r:i+4,c:0,br:'p',...n,req:i?'p'+i:'a3',...(i===2?{fin:1}:{})})),...t.map((n,i)=>({id:'t'+(i+1),r:i+4,c:1,br:'t',...n,req:i?'t'+i:'a3',...(i===2?{fin:1}:{})})),...U3()];
@@ -1830,7 +1830,7 @@ function loginBonus(){if(mode!=='town'||busy())return;const t=today();if(S.login
  let rare='';if(st%7===0){const k=pick(rarePool(4));S.mats[k]=(S.mats[k]||0)+1;S.dex.i[k]=1;rare=`<span class="chip rare"><img src="${matImg(k)}" alt="">${matName(k)}</span>`}
  save();hud();sfx('jajan');
  dialog(`<h3>ログインボーナス！</h3><p style="font-size:22px">${st}にち れんぞく！</p><div class="stamps">${[1,2,3,4,5,6,7].map(i=>`<span class="stp ${i<=((st-1)%7)+1?'on':''}">${i===7?'★':i}</span>`).join('')}</div>
- <div class="loot"><span class="chip"><img src="${matImg('em')}" alt="">エメラルド ×${em}</span><span class="chip"><img src="${matImg('bread')}" alt="">パン ×1</span><span class="chip"><img src="${matImg('herb')}" alt="">やくそう ×1</span>${rare}</div>
+ <div class="loot"><span class="chip"><img src="${matImg('em')}" alt="">エメラルド ×${em}</span><span class="chip"><img src="${matImg('bread')}" alt="">パン ×1</span><span class="chip"><img src="${matImg('herb')}" alt="">ポーション ×1</span>${rare}</div>
  <p class="note">7にちめは レアそざいも もらえるよ</p>`,[{t:'やったー！',c:'g'}])}
 /* pack: choose what to take before diving */
 const packSlots=()=>4,bagCap0=()=>50+10*(S.bagX||0);
@@ -2148,7 +2148,7 @@ function reveal(){M.vis.fill(0);if(S.trapEye)setTimeout(()=>{for(const t of M.tr
  if(r>=0){const rm=M.rooms[r];for(let y=rm.y-1;y<=rm.y+rm.h;y++)for(let x=rm.x-1;x<=rm.x+rm.w;x++)mark(x,y)}
  for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(Math.abs(x)+Math.abs(y)<=5)mark(P.x+x,P.y+y)}
 const bagN=()=>Object.values(run.bag).reduce((s,v)=>s+v,0),bagCap=()=>50+10*(S.bagX||0);
-const CONS={herb:'やくそう',bread:'パン',wing:'かえりのはね'};
+const CONS={herb:'ポーション',bread:'パン',wing:'かえりのはね'};
 function addBag(k,n=1){if(CONS[k]){run.inv[k]=(run.inv[k]||0)+n;return n}const room=Math.max(0,bagCap()-bagN()),m=Math.min(n,room);if(m>0){run.bag[k]=(run.bag[k]||0)+m;S.dex.i[k]=1}if(m<n)run.lost=(run.lost||0)+n-m;return m}
 function eqRow(g){return g?`<button class="eqr" data-g="${g.id}" aria-label="${g.n}"><img src="${gearImg(g)}" alt=""></button>`:''}
 function stFace(){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const n=im.naturalWidth,k=n/96;x.drawImage(im,24*k,8*k,48*k,48*k,0,0,32,32);const e=$('#stFace');if(e)e.src=c.toDataURL()};im.src=portrait(heroModel(),'down')}
@@ -2346,7 +2346,7 @@ function bagDialog(){if(busy()&&!$('#modal').classList.contains('on'))return;con
  dialog(`<h3>もちもの</h3><p>HP ${run.hp}/${run.max}　おなか ${Math.ceil(run.food)}%${run.poison>0?`　<span style="color:#9aff6a">どく あと${run.poison}ほ</span>`:''}</p>
  <div class="loot">${Object.entries(CONS).map(([k,n])=>`<span class="chip"><img src="${matImg(k)}" alt="">${n} ×${iv[k]||0}</span>`).join('')}</div>
  <div class="sec" style="margin:8px 0">そざい ${bagN()}/${bagCap()}　<span class="note">タップで すてる</span></div><div class="loot">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<button class="chip ${['','rare','epic'][rk(k)]} ${bagArm===k?'short':''}" data-drop="${k}"><img src="${matImg(k)}" alt="">${matName(k)} ×${n}${bagArm===k?' すてる？':''}</button>`).join('')||'<span class="note">なし</span>'}</div><p class="note">かいだんで「まちへ かえる」と ぜんぶ もちかえれるよ</p>`,
- [...(iv.herb&&(run.hp<run.max||run.poison)?[{t:'やくそう',c:'g',fn:()=>{iv.herb--;run.hp=Math.min(run.max,run.hp+15+EF().herb);run.poison=0;hud();toast('HPが かいふくした！ どくも なおった！')}}]:[]),
+ [...(iv.herb&&(run.hp<run.max||run.poison)?[{t:'ポーション',c:'g',fn:()=>{iv.herb--;run.hp=Math.min(run.max,run.hp+15+EF().herb);run.poison=0;hud();toast('HPが かいふくした！ どくも なおった！')}}]:[]),
   ...(iv.bread&&run.food<100?[{t:'パンを たべる',c:'y',fn:()=>{iv.bread--;run.food=Math.min(100,run.food+50);sfx('get');hud();toast('もぐもぐ… おなかが ふくれた！')}}]:[]),
   ...(iv.wing?[{t:'かえりのはね',fn:()=>{iv.wing--;sfx('happy');endRun(true)}}]:[]),{t:'とじる',fn:()=>{bagArm=''}}]);
  $('#mBody').querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{const k=b.dataset.drop;if(bagArm!==k){bagArm=k;bagDialog();return}run.bag[k]--;if(!run.bag[k])delete run.bag[k];bagArm='';hud();bagDialog()})}
@@ -2366,7 +2366,7 @@ function rollTypeNoMetal(f){let t;do t=rollType(f);while(t==='metal');return t}
 function showFoe(){const e=B.e;fxReset();$('#enN').innerHTML=`${e.nm}${e.def?` <span class="note">ぼうぎょ ${e.def}</span>`:''}${e.bomb?' <span style="color:#ff7a2a">まちがえると ばくはつ！</span>':''}${e.metal?' <span style="color:#e0e8f0">レアの チャンス！</span>':''}${e.oni?' <span style="color:#7aa0ff">たおせない！ にげろ！</span>':''}${e.mama?' <span style="color:#ff8ab0">20かい あてたら かち！</span>':''}${B.que.length?` <span class="note">（あと ${B.que.length}たい）</span>`:''}`;
  $('#enImg').src=portrait(e.m);$('#enImg').classList.toggle('boss',!!e.boss);$('#en2').innerHTML=B.que.map(q=>`<img src="${portrait(q.m)}" alt="">`).join('');$('#ew').classList.toggle('two',B.que.length===1);$('#ew').classList.toggle('three',B.que.length>=2);bhud()}
 function bhud(){const e=B.e;$('#enHp').style.width=Math.max(0,e.hp/e.max*100)+'%';$('#meHp').style.width=Math.max(0,run.hp/run.max*100)+'%';$('#meHpT').textContent=`${Math.max(0,run.hp)}/${run.max}`;
- $('#herbB').innerHTML=`<img src="${matImg('herb')}" alt="やくそう" class="bic"><b>${run.inv.herb||0}</b>`;$('#herbB').disabled=!run.inv.herb||run.hp>=run.max;$('#runB').disabled=!!(B.e.boss||B.e.oni||B.e.mama);hud()}
+ $('#herbB').innerHTML=`<img src="${matImg('herb')}" alt="ポーション" class="bic"><b>${run.inv.herb||0}</b>`;$('#herbB').disabled=!run.inv.herb||run.hp>=run.max;$('#runB').disabled=!!(B.e.boss||B.e.oni||B.e.mama);hud()}
 function drawTimer(left){const r=left/B.lim;$('#tb').style.width=Math.max(0,r*100)+'%';$('#tbw').classList.toggle('low',r<.3);$('#tsec').textContent=Math.ceil(Math.max(0,left)/1000)}
 function pauseT(){if(!B)return;cancelAnimationFrame(B.raf);if(!B.lock)B.left=Math.max(0,B.left-(performance.now()-B.run0));B.lock=true;$('#tbw').classList.add('stop');drawTimer(B.left)}
 const critMs=()=>3000+EF().crit;
@@ -2434,7 +2434,7 @@ function endBattle(){if(B.bossWin&&!B.shDone){B.shDone=1;bossShatter(endBattle);
 function lose(){const lost={...run.bag},miss=[...(run.miss||[])];closeBattle();endRun(false,sum=>mamaRescue(lost,miss,sum))}
 function bossFx(){try{if(BG.ok){const d=BG.dk[BG.i];fadeTo(d,0,300);setTimeout(()=>fadeTo(d,VOL,800),2800)}}catch(e){}sfx('tettere');const b=document.body;b.classList.remove('quake');void b.offsetWidth;b.classList.add('quake');sfx('boom');const f=$('#bossFx');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');setTimeout(()=>{b.classList.remove('quake');f.classList.remove('on')},3200)}
 function closeBattle(){if(B)cancelAnimationFrame(B.raf);clearInterval(PETIV);PADK=null;AF.length=0;$('#ans').classList.remove('kp');B=null;fxReset();$('#bat').classList.remove('on','bossb');hud();mini();if(run&&run.hp>0)music(dunTrack())}
-$('#herbB').onclick=()=>{if(!B||B.lock||!run.inv.herb)return;pauseT();run.inv.herb--;run.hp=Math.min(run.max,run.hp+15+EF().herb);run.poison=0;sfx('get');$('#bmsg').textContent='やくそうを つかった！ HPが かいふくした！';$('#ans').innerHTML='';bhud();setTimeout(nextQ,1000)};
+$('#herbB').onclick=()=>{if(!B||B.lock||!run.inv.herb)return;pauseT();run.inv.herb--;run.hp=Math.min(run.max,run.hp+15+EF().herb);run.poison=0;sfx('get');$('#bmsg').textContent='ポーションを つかった！ HPが かいふくした！';$('#ans').innerHTML='';bhud();setTimeout(nextQ,1000)};
 $('#runB').onclick=()=>{if(!B||B.lock||B.e.boss||B.e.oni)return;pauseT();
  if(Math.random()<.6){const e=B.e;e.stun=3;e.awake=false;const got=B.got,ups=B.ups;for(const[k,n]of Object.entries(got))addBag(k,n);closeBattle();toast('うまく にげられた！');lvupFx(ups)}
  else{const d=Math.max(1,B.e.atk-defV()-EF().chill-EF().guard+EF().frail);const g=hurt(d);$('#ans').innerHTML='';$('#bmsg').innerHTML=`にげられなかった！ ${d} の ダメージ！${g}`;sfx('ng');bhud();setTimeout(run.hp<=0?lose:nextQ,1500)}};
@@ -2693,7 +2693,7 @@ $('#eqb').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!
 function gearPanel(id){const g=G(id),sk=skOf(id),own=S.owned.includes(id),need=xpNeed(g,sk.lv),tr=treeOf(g),br=brOf(g),eqd=S.eq[g.k]===id,ef=g.k==='j'?sumE(JOB_BASE[g.id],effOf(g)):g.k==='c'?sumE(ACC_BASE[g.el],effOf(g)):effOf(g);
  const cost=n=>Object.entries(nodeCost(g,n)).map(([k,c])=>`<span><img src="${matImg(k)}" alt="">${(S.mats[k]||0)}/${c}</span>`).join(' ');
  const node=n=>{const st=nodeState(g,n);return`<button class="node ${st} r${n.r} ${n.fin?'fin':''}" data-n="${n.id}" style="grid-row:${n.r+(n.r>=4?2:0)};grid-column:${n.c+1}"><span>${n.n}</span>${st==='on'?'<span class="st2" style="color:var(--gold)">かいほう ずみ</span>':st==='block'?'<span class="st2">ほかを えらんだ</span>':`<span class="cost">${cost(n)}</span>`}</button>`};
- const sum=[ef.atk&&`こうげき+${ef.atk}`,ef.def&&`ぼうぎょ+${ef.def}`,ef.hp&&`さいだいHP+${ef.hp}`,ef.crit&&'クリティカル4びょう',ef.fire&&`ほのお+${ef.fire}`,ef.drop&&`ドロップ+${Math.round(ef.drop*100)}%`,ef.rare&&`レア+${Math.round(ef.rare*100)}%`,ef.xp&&`けいけんち+${ef.xp}`,ef.em&&'エメラルド ドロップ',ef.xpx>1&&'けいけんち2ばい',ef.time&&`バトルじかん+${ef.time}びょう`,ef.ctime&&`たからばこ+${ef.ctime}びょう`,ef.regen&&'かいふく はやい',ef.herb&&`やくそう+${ef.herb}`,ef.guts&&'ふんばり',ef.burn&&`やけど${ef.burn}`,ef.chill&&`ひえひえ−${ef.chill}`,ef.freeze&&`こおりづけ${Math.round(ef.freeze*100)}%`,ef.thCh&&`かみなり${Math.round(ef.thCh*100)}%`,ef.thDmg&&`かみなりダメージ${ef.thDmg}`,ef.soul&&`たましいHP+${ef.soul}`,ef.psn&&`どく${ef.psn}`,ef.mag&&`まほう+${ef.mag}`,ef.frail&&`うけるダメージ+${ef.frail}`,ef.guard&&`ガード−${ef.guard}`,ef.haste&&`てきが はやい`].filter(Boolean);
+ const sum=[ef.atk&&`こうげき+${ef.atk}`,ef.def&&`ぼうぎょ+${ef.def}`,ef.hp&&`さいだいHP+${ef.hp}`,ef.crit&&'クリティカル4びょう',ef.fire&&`ほのお+${ef.fire}`,ef.drop&&`ドロップ+${Math.round(ef.drop*100)}%`,ef.rare&&`レア+${Math.round(ef.rare*100)}%`,ef.xp&&`けいけんち+${ef.xp}`,ef.em&&'エメラルド ドロップ',ef.xpx>1&&'けいけんち2ばい',ef.time&&`バトルじかん+${ef.time}びょう`,ef.ctime&&`たからばこ+${ef.ctime}びょう`,ef.regen&&'かいふく はやい',ef.herb&&`ポーション+${ef.herb}`,ef.guts&&'ふんばり',ef.burn&&`やけど${ef.burn}`,ef.chill&&`ひえひえ−${ef.chill}`,ef.freeze&&`こおりづけ${Math.round(ef.freeze*100)}%`,ef.thCh&&`かみなり${Math.round(ef.thCh*100)}%`,ef.thDmg&&`かみなりダメージ${ef.thDmg}`,ef.soul&&`たましいHP+${ef.soul}`,ef.psn&&`どく${ef.psn}`,ef.mag&&`まほう+${ef.mag}`,ef.frail&&`うけるダメージ+${ef.frail}`,ef.guard&&`ガード−${ef.guard}`,ef.haste&&`てきが はやい`].filter(Boolean);
  $('#pBody').innerHTML=`<div class="pin"><div class="card ghead"><img class="ghi" src="${hiImg(g)}" alt="${g.n}"><div class="gh">
   <div class="nm ${RCLS[gRank(g)]}">${g.n}</div><div class="note">${g.k==='j'?`おとなのおしごと<br>${g.d}`:g.k==='c'?`${ELN[g.el]}の アクセサリー<br>${g.d}`:`${g.k==='w'?'こうげき':'ぼうぎょ'} ${g.v}　${['ノーマル','<span class="r">レア</span>','<span class="e">エピック</span>'][gRank(g)]}そうび`}</div>
   <div style="font-size:24px;margin-top:6px">スキル Lv.${sk.lv}</div><div class="xpw"><i style="width:${Math.min(100,sk.xp/need*100)}%"></i></div><div class="note">つぎの レベルまで あと ${need-sk.xp}たい</div>
@@ -2788,7 +2788,7 @@ function settings(){
  $('#rstB').onclick=()=>dialog('<h3>ほんとうに リセットする？</h3><p>ぶき・ぼうぐ・そざい・スキル・九九の きろくが <b style="color:#ff6a6a">ぜんぶ きえて もどせません。</b></p>',[{t:'やめる',c:'g'},{t:'ぜんぶ けす',c:'ng',fn:()=>{S=DEF();save();settings();toast('セーブデータを リセットしました')}}])}
 function help(){dialog(`<h3>あそびかた</h3><div style="text-align:left">
  <p><b>まち</b>：▲▼◀▶ で あるこう。たてものに ぶつかるか タップで はいれるよ。じたく（ずかん・しょうごう）・かじや・まほうのやかた・ペットショップ（パンも うってる）・がっこう（九九テスト）が あるよ。まいにち ログインボーナスも もらえる！</p>
- <p><b>ダンジョン</b>：しゅっぱつ まえに もちもの（やくそう・パン・かえりのはね）を えらぼう。あるくと おなかが へるから パンを たべよう。HP 10 から スタート。てきに ぶつかると 九九で バトル！ ドッカンは まちがえると すぐ ばくはつ。ギンギラむしは 3びょうで にげる。B8Fからは たしざん・ひきざんも。B10Fには ボス！</p>
+ <p><b>ダンジョン</b>：しゅっぱつ まえに もちもの（ポーション・パン・かえりのはね）を えらぼう。あるくと おなかが へるから パンを たべよう。HP 10 から スタート。てきに ぶつかると 九九で バトル！ ドッカンは まちがえると すぐ ばくはつ。ギンギラむしは 3びょうで にげる。B8Fからは たしざん・ひきざんも。B10Fには ボス！</p>
  <p><b>あおい かげ</b>：おなじ フロアに ながく いると、ゆっくり おいかけてくる あおい かげが でるよ。たおせないので、つかまったら 3もん せいかいして にげよう！</p>
  <p><b>わな</b>：B2Fから みえない わなが あるよ。まほうのやかたの「わなみやぶりの めがね」で ちかくの わなが みえる。かいだんを おりると たまに さすらいの しょうにんに あえるかも。</p>
  <p><b>そうび</b>：ダンジョンや たからばこで レシピを ひろうと、かじやで つくれるよ。Rの そうびは Nの そうびを、Eの そうびは Rの そうびを そざいに つかうよ（スキルは ひきつがない）。ちからつきると ひろった そざいは なくなるけど、そうびと「たんけんレベル」は のこるよ。きろくの レベルが あがると HPと もちものの わくが ふえる！</p></div>`,[{t:'わかった！',c:'g'}])}
