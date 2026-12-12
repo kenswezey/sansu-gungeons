@@ -485,7 +485,7 @@ const hashS=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return(h&0
 
 /* ---------- characters (96px canvas = 48 units x 2px; body on a 32-unit frame; 4 directions) ---------- */
 const SKIN_OPT={
- hs:{t:'かみがた',v:[0,1,2,3],names:['みじかめ','ツンツン','ながめ','バンダナ']},
+ hs:{t:'かみがた',v:[0,2,4,3],names:['スパイキー','ながめ','アシンメトリー','バンダナ']},
  hc:{t:'かみの いろ',v:['#5a3418','#1e1a18','#c8862a','#e8d070','#b8402e','#4a6ad0']},
  sk:{t:'はだの いろ',v:['#f2c9a0','#e8b98a','#c98e5e','#8a5a3a']},
  sh:{t:'ふく（シャツ）',v:['#3c7d3c','#2f6fb8','#c0392b','#e8b020','#7a4ab0','#e8e8e8']},
@@ -819,9 +819,9 @@ function heroC(m,dir,fr){
    R('#f0a0a0',cx+4,43,3,2);R('#a04040',cx+8,46,3,1);return}
   for(const ex of[cx-9,cx+4]){R(dk(h,.5),ex,37,5,1);R('#fff',ex,38,5,5);R(IR,ex+1,38,3,5);R('#1a1a40',ex+1,39,2,3);R('#fff',ex+1,38,1,1);R(hd,ex,34,5,2)}
   R(skd,cx-1,44,2,1);R('#a04040',cx-2,47,4,1);R('#c85a5a',cx-1,48,2,1);R('#f0a0a0',cx-11,44,3,2);R('#f0a0a0',cx+8,44,3,2)};
- const hair=()=>{
+ const poly=(col,P)=>{const ys=P.map(q=>q[1]);for(let y=Math.floor(Math.min(...ys));y<=Math.ceil(Math.max(...ys));y++){const xs=[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];if((A[1]<=y+.5&&B[1]>y+.5)||(B[1]<=y+.5&&A[1]>y+.5))xs.push(A[0]+(y+.5-A[1])/(B[1]-A[1])*(B[0]-A[0]))}xs.sort((p,q)=>p-q);for(let k=0;k+1<xs.length;k+=2){const x0=Math.round(xs[k]),x1=Math.round(xs[k+1]);R(col,x0,y,Math.max(1,x1-x0),1)}}};
+ const hairA=()=>{
   const long=hs===2;
-  const poly=(col,P)=>{const ys=P.map(q=>q[1]);for(let y=Math.floor(Math.min(...ys));y<=Math.ceil(Math.max(...ys));y++){const xs=[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];if((A[1]<=y+.5&&B[1]>y+.5)||(B[1]<=y+.5&&A[1]>y+.5))xs.push(A[0]+(y+.5-A[1])/(B[1]-A[1])*(B[0]-A[0]))}xs.sort((p,q)=>p-q);for(let k=0;k+1<xs.length;k+=2){const x0=Math.round(xs[k]),x1=Math.round(xs[k+1]);R(col,x0,y,Math.max(1,x1-x0),1)}}};
   /* かみの かたまり（ふぞろいな トゲ）。ねもとは あたまに うめこむ */
   const crown=()=>{if(m.helm||m.hood||m.hat)return;for(const[b1,b2,tp]of[[[-13,30],[-2,25],[-10,14]],[[-5,26],[5,26],[0,11]],[[2,25],[13,30],[9,13]]]){poly(h,[[cx+b1[0],b1[1]],[cx+b2[0],b2[1]],[cx+tp[0],tp[1]]]);poly(hl,[[cx+tp[0]-1,tp[1]+3],[cx+tp[0]+1,tp[1]+3],[cx+tp[0],tp[1]+1]])}};
   const hideTop=m.helm||m.hood||m.hat;
@@ -844,6 +844,28 @@ function heroC(m,dir,fr){
   poly(h,[[cx+2,27],[cx-14,28],[cx-14,37],[cx-9,39],[cx-3,35]]);poly(h,[[cx+3,28],[cx+9,28],[cx+8,33]]);poly(h,[[cx+8,28],[cx+14,28],[cx+14,33],[cx+11,31]]);
   R(h,cx-14,28,3,12);poly(h,[[cx-14,38],[cx-11,38],[cx-13,44]]);R(h,cx+11,28,3,6);
   R(hd,cx-9,29,1,7);R(hd,cx-4,29,1,5);R(hd,cx+6,29,1,3);R(hd,cx-13,30,1,9);R(hl,cx-3,22,4,1);R(hl,cx+6,18,1,3)};
+ const spk=(b1,b2,t)=>{if(t[1]<20)t=[Math.round(t[0]*.88),Math.round(10+(t[1]-3)*.65)];if(Math.abs(b2[0]-b1[0])<9){const w=(b2[0]-b1[0])<0?-1:1;b1=[b1[0]-w,b1[1]];b2=[b2[0]+w,b2[1]]}poly(h,[[cx+b1[0],b1[1]],[cx+b2[0],b2[1]],[cx+t[0],t[1]]]);const mx=(b1[0]+b2[0])/2,my=(b1[1]+b2[1])/2;for(let k=.35;k<.8;k+=.1)R(hd,cx+mx+(t[0]-mx)*k+((b2[0]-b1[0])>0?1:-1)*.8*(1-k),my+(t[1]-my)*k,1,1);R(hl,cx+b1[0]+(t[0]-b1[0])*.5,b1[1]+(t[1]-b1[1])*.5,1,2)};
+ const hairS=()=>{
+  const hideTop=m.helm||m.hood||m.hat;
+  if(back){ell(h,cx,35,14,15);ell(hd,cx,35,14,15,(dy,hw)=>dy>=11?[-hw,hw]:null);
+   if(!hideTop){for(const[b1,b2,t]of[[[-12,28],[-8,20],[-22,18]],[[-9,24],[-3,18],[-15,6]],[[-5,20],[3,18],[-4,3]],[[1,19],[8,21],[10,4]],[[6,21],[12,26],[21,10]],[[10,26],[14,32],[25,22]]])spk(b1,b2,t)}
+   for(const[x0,y0,tx,ty]of[[-14,32,-24,31],[-14,38,-23,43],[14,32,23,34],[13,38,22,42],[-12,46,-17,55],[-5,48,-6,57],[3,48,6,55],[10,46,16,53]])poly(h,[[cx+x0,y0-4],[cx+x0+(x0<0?3:-3),y0+5],[cx+tx,ty]]);
+   for(let i=0;i<5;i++)for(let j=0;j<12;j++)R(hd,cx-8+i*4,30+j,1,1);R(hl,cx-8,24,4,1);return}
+  if(side){
+   ell(h,cx-1,32,14,13,(dy,hw)=>dy<=0?[-hw,hw-1]:dy<=6?[-hw,hw-2]:null);
+   poly(h,[[cx-4,24],[cx-14,28],[cx-8,44],[cx-2,38],[cx-1,30]]);
+   for(const[b1,b2,t]of[[[-13,36],[-9,44],[-23,46]],[[-14,31],[-11,40],[-26,36]],[[-12,26],[-13,34],[-27,25]],[[-8,22],[-12,29],[-24,15]]])spk(b1,b2,t);
+   if(!hideTop){for(const[b1,b2,t]of[[[-10,24],[-3,20],[-14,6]],[[-5,21],[3,18],[0,3]],[[1,19],[9,21],[14,6]],[[7,21],[13,27],[22,13]]])spk(b1,b2,t);
+    for(const[b1,b2,t]of[[[3,25],[11,27],[17,34]],[[8,26],[14,31],[20,40]]])spk(b1,b2,t)}
+   for(let i=0;i<8;i++)R(hd,cx-4-i,26+Math.floor(i*.5),1,1);R(hl,cx-3,21,5,1);return}
+  ell(h,cx,32,14,12,(dy,hw)=>dy<=-1?[-hw,hw]:null);
+  if(!hideTop){for(const[b1,b2,t]of[[[-14,28],[-7,22],[-21,13]],[[-10,24],[-2,20],[-10,6]],[[-4,21],[5,20],[2,3]],[[2,21],[10,23],[15,8]],[[8,24],[14,29],[22,17]]])spk(b1,b2,t)}
+  /* 前髪：おでこに かかる トゲ */
+  if(!hideTop)for(const[b1,b2,t]of[[[-13,26],[-6,28],[-10,37]],[[-7,27],[0,28],[-3,34]],[[-1,27],[7,28],[5,35]],[[5,27],[13,28],[11,38]]])spk(b1,b2,t);
+  /* 横の トゲ */
+  if(!hideTop)for(const[b1,b2,t]of[[[-14,30],[-12,38],[-22,41]],[[14,30],[12,37],[21,42]],[[-14,25],[-14,31],[-24,29]],[[14,25],[14,31],[24,27]]])spk(b1,b2,t);
+  R(hl,cx-4,23,5,1)};
+ const hair=()=>{if(hs===2||hs===3||hs===4)hairA();else hairS()};
  const gear=()=>{
   if(m.hood){R(m.hood,cx-15,18,30,12);R(dk(m.hood,.2),cx-15,28,30,2);if(!side){R(m.hood,cx-16,28,5,20);R(m.hood,cx+11,28,5,20)}else R(m.hood,cx-15,26,14,18)}
   if(m.helm){const hm=m.helm;R(hm,cx-15,18,30,13);R(lt(hm,.25),cx-15,18,30,2);R(dk(hm,.3),cx-15,29,30,2);
