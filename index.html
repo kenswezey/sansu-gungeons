@@ -770,7 +770,8 @@ function heroC(m,dir,fr){
  const c=mk(96,96),x=c.getContext('2d');x.imageSmoothingEnabled=false;
  const R=(col,X,Y,W,H)=>{x.fillStyle=col;x.fillRect(Math.round(X),Math.round(Y),Math.round(W),Math.round(H))};
  if(dir==='left'){x.translate(96,0);x.scale(-1,1)}
- const side=dir==='left'||dir==='right',back=dir==='up',sw=fr===1?1:fr===2?-1:0,cx=48;
+ if(fr&&Math.abs(Math.sin((fr-1)/6*2*Math.PI))<.4)x.translate(0,-1);
+ const side=dir==='left'||dir==='right',back=dir==='up',cx=48,ph=fr?(fr-1)/6*2*Math.PI:0,sn=Math.sin(ph),cs=Math.cos(ph),sw=Math.abs(sn)<.4?0:sn>0?1:-1;
  const sk=m.skin,skd=dk(sk,.16),h=m.hair,hd=dk(h,.28),hl=lt(h,.32),ar=m.armor,st=ar&&ar.st,hs=m.hs||0;
  const robe=!!m.robe||st==='robe'||st==='cloth'||st==='assassin';
  const metal=ar&&['plate','chain','scale','chest','bone','crystal','samurai'].includes(st);
@@ -782,7 +783,7 @@ function heroC(m,dir,fr){
  /* ---- あし ---- */
  const legs=()=>{
   if(robe){R(m.shoes,cx-8,77,6,3);R(m.shoes,cx+2,77,6,3);return}
-  const L=side?[[-5+sw*3,0],[-1-sw*3,0]]:[[-8,sw>0?2:0],[2,sw<0?2:0]];
+  const lf=v=>Math.max(0,Math.round(4*v)),L=side?[[-3+Math.round(sn*5),lf(cs)],[-3-Math.round(sn*5),lf(-cs)]]:[[-8,Math.min(3,lf(cs))],[2,Math.min(3,lf(-cs))]];
   for(const[sx,lift]of L){const b=80-lift;R(m.pants,cx+sx,68,6,b-68);R(dk(m.pants,.25),cx+sx+4,68,2,b-71);R(m.shoes,cx+sx-(side?0:1),b-3,side?8:8,3);R(lt(m.shoes,.3),cx+sx-(side?0:1),b-3,side?8:8,1)}};
  /* ---- どうたい ---- */
  const torso=()=>{
@@ -1550,7 +1551,7 @@ function drawTown(now){const W=cv.width,H=cv.height,{ox,oy,rp}=view(now);
  const smf=Math.floor(now/320)%2;for(const n of NPCS){if(n.obj){ds.push([n.y+.5,()=>{shadow(ox+n.x*TS,oy+n.y*TS);ctx.drawImage(GACHA_ART,ox+n.x*TS,oy+n.y*TS-TS*.5,TS,TS*1.5);bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*.95,'★',now)}]);continue}const m=NPCM[n.id];ds.push([n.deco?n.y+2:n.y+.5,()=>{drawChar(charC(m,n.id==='smithy'?'right':n.dir,n.id==='smithy'?smf:0),ox+n.x*TS,oy+n.y*TS-(n.id==='smithy'&&smf?TS*.05:0));if(n.id==='mama')bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.2,'♥',now);if(n.id==='papa')bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.2,'?',now);if(n.id==='teacher')bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.2,'✎',now);if(n.id==='jw'&&S.jw.q<20)bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.2,'!',now)}])}
  for(const k of KIDS){const r=rpos(k,now);ds.push([r.y+.5,()=>{drawChar(charC(NPCM[k.id],k.dir,frameOf(k,r.p)),ox+r.x*TS,oy+r.y*TS,.85);if((S.kidQ||[]).length<3)bubble(ox+r.x*TS+TS/2,oy+r.y*TS-TS*.9,'?',now)}])}
  if(pet){const r=rpos(pet,now);ds.push([r.y+.4,()=>drawChar(charC(petModel(petStage()),pet.dir,frameOf(pet,r.p)),ox+r.x*TS,oy+r.y*TS-(petStage()>=4?TS*.15+Math.sin(now/300)*TS*.06:0),1.05)])}
- ds.push([rp.y+.5,()=>drawChar(heroImg(P.dir,frameOf(P,rp.p)),ox+rp.x*TS,oy+rp.y*TS)]);
+ ds.push([rp.y+.5,()=>drawChar(heroImg(P.dir,heroFr(P,rp.p)),ox+rp.x*TS,oy+rp.y*TS)]);
  ds.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
  townAtmos(now,W,H);vignette(.3)}
 function bldFx(b,X,Y,now){const fl=Math.floor(now/140)%2;
@@ -2372,6 +2373,7 @@ addEventListener('resize',()=>{fit();if(P)snapCam()});
 function shadow(x,y,s=.32){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x+TS/2,y+TS*.9,TS*s,TS*.09,0,0,7);ctx.fill()}
 function drawChar(img,x,y,sc=1.05){shadow(x,y);const s=TS*sc*1.5;ctx.drawImage(img,x+(TS-s)/2,y+TS*.95-s*41/48,s,s)}
 const frameOf=(e,p)=>p<1?(e.n%2?1:2):0;
+const heroFr=(e,p)=>p<1?1+(e.n%2)*3+Math.min(2,Math.floor(p*3)):0;
 function view(now){const rp=rpos(P,now);cam.x=rp.x*TS+TS/2;cam.y=rp.y*TS+TS/2;return{ox:Math.round(cv.width/2-cam.x),oy:Math.round(cv.height/2-cam.y),rp}}
 function vignette(a){const W=cv.width,H=cv.height,g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.32,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
 function nearFloor(x,y){for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(isFloor(x+i,y+j))return true;return false}
@@ -2400,7 +2402,7 @@ function drawDun(now){const W=cv.width,H=cv.height,th=THEMES[TH];let{ox,oy,rp}=v
  for(const e of M.enemies)if(M.vis[e.y*MW+e.x]){const r=rpos(e,now);ds.push([r.y,()=>{drawChar(charC(e.m,e.dir,frameOf(e,r.p)),ox+r.x*TS,oy+r.y*TS,e.boss?1.8:e.oni?1.45:1.05);if(e.metal&&fr)glow(ox+r.x*TS+TS/2,oy+r.y*TS+TS*.5,TS*.7,'rgba(255,255,255,A)',.35);if(e.boss)glow(ox+r.x*TS+TS/2,oy+r.y*TS-TS*.3,TS*1.6,'rgba(40,240,230,A)',.18+.1*Math.sin(now/300))}])}
  if(M.npc){const n=M.npc;ds.push([n.y,()=>{drawChar(charC(NPC_TR,'down',0),ox+n.x*TS,oy+n.y*TS-TS*.25);bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.3,'＄',now)}])}
  if(pet){const r=rpos(pet,now),st=petStage();ds.push([r.y-.01,()=>drawChar(charC(petModel(st),pet.dir,frameOf(pet,r.p)),ox+r.x*TS,oy+r.y*TS-(st>=4?TS*.15+Math.sin(now/300)*TS*.06:0),1)])}
- if(!P.fall)ds.push([rp.y+.01,()=>drawChar(heroImg(P.dir,frameOf(P,rp.p)),ox+rp.x*TS,oy+rp.y*TS)]);
+ if(!P.fall)ds.push([rp.y+.01,()=>drawChar(heroImg(P.dir,heroFr(P,rp.p)),ox+rp.x*TS,oy+rp.y*TS)]);
  ds.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
  for(const[X,Y,k]of lights){const fl=.28+.06*Math.sin(now/90+X);glow(X,Y,TS*2.2,k==='soulw'||k==='soulfire'?'rgba(60,200,255,A)':k==='lava'?'rgba(255,110,20,A)':lc,fl)}
  drawAnims(now,ox,oy,rp);
