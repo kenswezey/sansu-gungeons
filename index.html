@@ -403,6 +403,15 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 .spw{position:absolute;inset:0;pointer-events:none}.spk{position:absolute;color:#ffe680;font-style:normal;font-size:24px;text-shadow:0 0 8px #fff;animation:tw 1s ease-in-out infinite}@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}
 #telop{position:fixed;left:50%;top:18%;transform:translate(-50%,-30px);z-index:99999;background:rgba(20,16,13,.94);border:4px solid #ffd23f;color:#ffe9a0;font-size:26px;padding:14px 26px;opacity:0;pointer-events:none;transition:.4s;text-align:center;max-width:88vw}#telop.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:600px){.egc,.pc{grid-template-columns:76px minmax(0,1fr)}.egc>img,.pc>img{width:76px;height:76px}.pc .bt,.egc>.btn{grid-column:1/-1;grid-template-columns:1fr 1fr}.henc{grid-template-columns:64px minmax(0,1fr)}.henc img{width:64px;height:64px}}
+
+/* ---- status ---- */
+#stBtn{min-height:40px;font-size:18px;padding:4px 8px}
+.stp{display:grid;gap:14px;max-width:900px;width:100%;margin:0 auto}.stp>.card{width:100%;box-sizing:border-box;justify-self:stretch}.sthd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:24px}.sthd .lvbadge{font-size:22px}
+.stmain{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}.stmain .pic{background:rgba(255,255,255,.06);border:3px solid var(--line);text-align:center;padding:6px}.stmain .pic img{width:100%;max-width:200px;image-rendering:pixelated}
+.sttb{display:grid;gap:4px;font-size:20px}.str{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 10px;background:rgba(255,255,255,.05);border-left:5px solid #ffd23f}.str b{color:#ffe9a0;text-align:right}
+.steq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.steq>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;background:rgba(255,255,255,.05);padding:6px;border:2px solid #4a4038}.steq img{width:44px;height:44px;image-rendering:pixelated}.steq .t{font-size:13px;color:#b8a888}.steq .n{font-size:16px}
+.stpets{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.stpets>div{flex:0 0 112px;text-align:center;background:rgba(255,255,255,.05);border:2px solid #4a4038;padding:6px 4px;font-size:14px}.stpets img{width:96px;height:96px;image-rendering:pixelated;object-fit:contain}.stpets .in{border-color:#ffd23f}
+@media (max-width:600px){.stmain{grid-template-columns:1fr}.stmain .pic img{max-width:150px}.steq{grid-template-columns:1fr}.sttb{font-size:17px}}
 </style>
 </head>
 <body>
@@ -423,7 +432,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
   </div>
   <div id="view">
     <canvas id="cv"></canvas>
-    <div class="tr" id="tr"><canvas id="mini"></canvas><div id="eqb"></div></div>
+    <div class="tr" id="tr"><canvas id="mini"></canvas><button class="btn y" id="stBtn">ステータス</button><div id="eqb"></div></div>
     <div id="toast"></div>
     <div class="lb" id="lb"></div>
     <div class="pad">
@@ -1538,9 +1547,9 @@ const BLD=[
  {id:'smith',n:'かじや',x:21,y:7,w:6,h:3,dx:24,ext:1},
  {id:'stone1',n:'',x:10,y:7,w:4,h:3,dx:-1,ext:1},
  {id:'stone2',n:'',x:17,y:7,w:3,h:3,dx:-1,ext:1},
- {id:'ench',n:'エンチャント',x:3,y:15,w:5,h:3,dx:5,ext:1},
+ {id:'ench',n:'まほうのやかた',x:3,y:15,w:5,h:3,dx:5,ext:1},
  {id:'pet',n:'ペットショップ',x:21,y:15,w:6,h:3,dx:24,ext:1},
- {id:'school',n:'関東学院',x:30,y:6,w:9,h:4,dx:34,ext:2}];
+ {id:'school',n:'がっこう',x:30,y:6,w:9,h:4,dx:34,ext:2}];
 const NPCS=[{id:'teacher',x:36,y:10,dir:'down'},{id:'smithy',x:24,y:8,dir:'down',deco:1},{id:'papa',x:12,y:10,dir:'down'},{id:'mama',x:18,y:10,dir:'down'},{id:'gacha',x:28,y:8,obj:1}];
 const NPCM={mama:{id:'npc_ma',kind:'human',skin:'#f0c8a0',hair:'#5a3020',hs:2,shirt:'#e87a9a',pants:'#e87a9a',belt:'#ffffff',shoes:'#8a3a4a'},papa:{id:'npc_pa',kind:'human',skin:'#e8b890',hair:'#4a3020',hs:0,shirt:'#3a6a8a',pants:'#5a4a3a',belt:'#3a2a1a',shoes:'#2a2018'},kid1:{id:'npc_k1',kind:'human',skin:'#f0c8a0',hair:'#3a2410',hs:0,shirt:'#ff8a2a',pants:'#2a4a8a',belt:'#2a2a2a',shoes:'#e04040'},kid2:{id:'npc_k2',kind:'human',skin:'#e8b890',hair:'#1a1410',hs:2,shirt:'#ffe060',pants:'#e06a9a',belt:'#ffffff',shoes:'#4a4ad0'},teacher:{id:'npc_te',kind:'human',skin:'#f0c8a0',hair:'#1a1410',hs:2,shirt:'#2a3a6a',pants:'#2a3a6a',belt:'#f0f0f0',shoes:'#1a1a1a',robe:'#f0f0f0'},jw:{id:'npc_jw',kind:'human',skin:'#f2c9a0',hair:'#c8562a',hs:2,shirt:'#e85a8a',pants:'#e85a8a',belt:'#ffffff',shoes:'#7a2a3a',robe:'#ffffff'},
  smithy:{id:'npc_sm',kind:'human',skin:'#c98e5e',hair:'#3a2a1a',hs:0,shirt:'#7a5a3a',pants:'#3a3030',belt:'#2a1a10',shoes:'#2a1a10',armor:{col:'#4a3a2a',trim:'#2a1a10',st:'leather'},weapon:EW('ham','hammer','#8a8a94','#5a3a22')}};
@@ -1649,7 +1658,7 @@ function enterTown(x=15,y=13,dir='down'){mode='town';M=null;run=null;P=newP(x,y,
 function lbTown(){const l=$('#lb');l.className='lb';l.innerHTML=''}
 function hudTown(){$('#hL').innerHTML=lvBadge()+'はじまりの まち <span style="font-size:.7em;color:#cfe">'+SEASON_N[townClock().season]+' '+TOD_N[townClock().tod]+'</span>'+(S.title?` <span style="color:#ffd23f;font-size:.8em">〔${S.title}〕</span>`:'');$('#hpw').style.display='none';$('#hR').innerHTML=`<img src="${matImg('em')}" alt="">${S.em}　<img src="${matImg('herb')}" alt="">${S.herbs}　<img src="${coinImg()}" alt="">${S.gc}　<span class="solvec">⚔️ ${solvedN()}もん</span>`;eqBox()}
 function openBld(id){stopHold();
- if(id==='home')openPanel('じたく',home);else if(id==='smith')openPanel('かじや',smith);else if(id==='ench')openPanel('エンチャントの テント',ench);else if(id==='pet')openPanel('ペットショップ',petShop);else if(id==='teacher')teacherTalk();else if(id==='school'){openPanel('関東学院',school);music('kanto')}else if(id==='mama')mamaTalk();else if(id==='gacha')gachaTalk();else if(id==='papa'){papaSay='やぁ、どの アイテムが ひつようなんだい？';openPanel('ものしりな パパ',papaTalk)}else if(id==='kid1'||id==='kid2')kidTalk(KIDS.find(k=>k.id===id));
+ if(id==='home')openPanel('じたく',home);else if(id==='smith')openPanel('かじや',smith);else if(id==='ench')openPanel('まほうのやかた',ench);else if(id==='pet')openPanel('ペットショップ',petShop);else if(id==='teacher')teacherTalk();else if(id==='school'){openPanel('がっこう',school);music('kanto')}else if(id==='mama')mamaTalk();else if(id==='gacha')gachaTalk();else if(id==='papa'){papaSay='やぁ、どの アイテムが ひつようなんだい？';openPanel('ものしりな パパ',papaTalk)}else if(id==='kid1'||id==='kid2')kidTalk(KIDS.find(k=>k.id===id));
  else if(id==='dun'){dialog(`<h3>どの ダンジョンに しますか？</h3><div style="display:grid;gap:10px;margin:10px 0"><button class="btn g" id="dsK" style="font-size:22px;padding:14px">かけざん　九九</button><button class="btn" disabled style="font-size:22px;padding:14px">わりざん　<small>（じゅんびちゅう）</small></button><button class="btn" disabled style="font-size:22px;padding:14px">ぶんすう　<small>（じゅんびちゅう）</small></button></div>`,[{t:'やめる'}]);$('#dsK').onclick=()=>{$('#modal').classList.remove('on');openBld('dun1')}}
  else if(id==='dun1'){const dl=daily(),ok=S.best>=dl.f-1;dialog(`<h3>ダンジョン</h3><p style="font-size:22px">ぼうけんを はじめますか？</p><div class="card" style="text-align:left"><b style="color:#ffd23f">きょうの おすすめ</b>：B${dl.f}Fから スタート　<b>${dl.n}</b><br><span class="note">${dl.d}${ok?'':`（B${dl.f-1}Fまで いくと えらべるよ）`}</span></div>${S.best>1?`<div class="sec" style="margin:8px 0 4px">いったことの ある かいから スタート</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:150px;overflow:auto">${Array.from({length:Math.min(S.best,10)},(_,i)=>i+1).map(f=>`<button class="btn ${f%10===0?'ng':''}" data-fl="${f}" style="min-width:64px;padding:8px 6px">B${f}F</button>`).join('')}</div>`:''}<p class="note">HP ${maxHP()} から スタート。10Fには ボスが いるよ！</p>`,[{t:'B1Fから',c:'g',fn:()=>openPanel('もちもの えらび',()=>packPanel(1,null))},...(ok?[{t:`おすすめ B${dl.f}F`,c:'y',fn:()=>openPanel('もちもの えらび',()=>packPanel(dl.f,dl))}]:[]),{t:'やめる'}]);
   $('#mBody').querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{$('#modal').classList.remove('on');const f=+b.dataset.fl;openPanel('もちもの えらび',()=>packPanel(f,null))})}}
@@ -1834,8 +1843,8 @@ function jobModel(id){const s=S.skin,B0={kind:'human',skin:s.sk,hair:s.hc,hs:s.h
  if(id==='jThief'){const a={col:'#2a2a3a',trim:'#c03040',gem:'#ff3050',st:'assassin'};return{...B0,hs:3,shirt:dk(a.col,.08),belt:dk(a.trim,.15),pants:dk(a.col,.15),shoes:dk(a.trim,.35),armor:a,robe:dk(a.col,.2),hood:a.col,weapon:G('sdagger')}}
  const a={col:'#b8c0cc',trim:'#5a6270',gem:'#ff4040',st:'plate'};return{...B0,shirt:s.sh,belt:dk(a.trim,.15),pants:dk(a.col,.18),shoes:dk(a.trim,.35),armor:a,helm:a.col,crest:'#ff4040',weapon:G('wsword')}}
 const jobImg=id=>portrait(jobModel(id));
-function schoolHead(msg){return`<div class="card ghead"><img class="ghi" src="${portrait(NPCM.teacher)}" alt=""><div><div class="nm" style="font-size:24px">たかどせんせい</div><p style="font-size:22px;line-height:1.5;margin:6px 0 0">${msg}</p></div></div>`}
-function school(){panBack=null;$('#pT').textContent='関東学院';const jb=Jb();
+function schoolHead(msg){return`<div class="card ghead"><img class="ghi" src="${portrait(NPCM.teacher)}" alt=""><div><div class="nm" style="font-size:24px">かしこせんせい</div><p style="font-size:22px;line-height:1.5;margin:6px 0 0">${msg}</p></div></div>`}
+function school(){panBack=null;$('#pT').textContent='がっこう';const jb=Jb();
  $('#pBody').innerHTML=`<div class="pin">${schoolHead('あら、がっこうに きて えらいね。<br>なにするの？')}
  <div class="schc"><button class="btn y" id="scT"><span class="ic">📝</span>テストを うける</button><button class="btn" id="scJ"><span class="ic">${jb?`<img src="${jobImg(jb.id)}" alt="">`:'🧒'}</span>おとなのおしごとの そうだん</button></div></div>`;
  $('#scT').onclick=schoolTest;$('#scJ').onclick=schoolJobs;$('#pBody').scrollTop=0}
@@ -1891,7 +1900,7 @@ function weakTest(){const ws=Object.entries(S.stats).filter(([,v])=>v[1]>0).sort
  const qs=shuffle(ws.map(([a,b])=>mq(a,b)));testUI('にがて もんだい テスト（60びょう）',qs,60000,qs.length+99,(pass,ok)=>{S.em+=ok;save();sfx(ok?'jajan':'ng');
   dialog(`<h3>おつかれさま！</h3><p style="font-size:22px">${ok} / ${qs.length} もん せいかい</p><p>エメラルド +${ok}</p><p class="note">せいかいすると にがて ランキングから へっていくよ</p>`,[{t:'OK',c:'g',fn:schoolTest}])},{typed:S.set.typ!==false})}
 /* zukan + titles */
-const TITLES=[['','なし',()=>true],['ぼうけんしゃ','はじめての ぼうけん',()=>S.dives>0],['モンスターはかせ','モンスター ずかん 50%',()=>dexP('m')>=.5],['モンスターマスター','モンスター ずかん 100%',()=>dexP('m')>=1],['そざいコレクター','そざい ずかん 50%',()=>dexP('i')>=.5],['そざいマスター','そざい ずかん 100%',()=>dexP('i')>=1],['かじやの でし','そうび ずかん 50%',()=>dexP('g')>=.5],['でんせつの かじや','そうび ずかん 100%',()=>dexP('g')>=1],['九九めいじん','関東学院で ぜんぶの だん ごうかく',()=>Object.keys(S.stamps).length>=9],['しんえんを こえし もの','B10Fの ボスを たおす',()=>!!S.dex.m.warden],['ずかんコンプリート','ぜんぶの ずかん 100%',()=>dexP('m')>=1&&dexP('i')>=1&&dexP('g')>=1]];
+const TITLES=[['','なし',()=>true],['ぼうけんしゃ','はじめての ぼうけん',()=>S.dives>0],['モンスターはかせ','モンスター ずかん 50%',()=>dexP('m')>=.5],['モンスターマスター','モンスター ずかん 100%',()=>dexP('m')>=1],['そざいコレクター','そざい ずかん 50%',()=>dexP('i')>=.5],['そざいマスター','そざい ずかん 100%',()=>dexP('i')>=1],['かじやの でし','そうび ずかん 50%',()=>dexP('g')>=.5],['でんせつの かじや','そうび ずかん 100%',()=>dexP('g')>=1],['九九めいじん','がっこうで ぜんぶの だん ごうかく',()=>Object.keys(S.stamps).length>=9],['しんえんを こえし もの','B10Fの ボスを たおす',()=>!!S.dex.m.warden],['ずかんコンプリート','ぜんぶの ずかん 100%',()=>dexP('m')>=1&&dexP('i')>=1&&dexP('g')>=1]];
 const DEXL={m:()=>ACTEN(),i:()=>ACTM.filter(k=>MATS[k]),g:()=>GA().map(g=>g.id)};
 const dexP=t=>{const l=DEXL[t]();return l.filter(k=>t==='g'?(S.dex.g[k]||S.owned.includes(k)):S.dex[t][k]||(t==='i'&&S.mats[k]!=null)).length/l.length};
 let dtab='m';
@@ -1913,7 +1922,7 @@ function papaHint(k){const m=MATS[k],r=m.r,how=['よく おとす','たまに �
  if(src.some(d=>d.metal))t+=`2Fより したの かいに まれに でてくる「ギンギラむし」が ${how}よ。にげあしが はやいから きをつけて！`;
  if(src.some(d=>d.boss))t+=`10Fの ボス「しんえんの ばんにん」を たおすと てに はいるよ。`;
  if(norm.length)t+=r===0?'たからばこからも ランダムで てに はいるよ。':`その てきが でる かいの たからばこからも ランダムで てに はいるよ。`;
- if(['zskull','stooth','seye','bhide','score','pgold'].includes(k))t+='まちの ほうせきてんでも かえることが あるね。';
+ if(['zskull','stooth','seye','bhide','score','pgold'].includes(k))t+='まちの おみせでも かえることが あるね。';
  return t||'うーん、それは パパにも わからないなあ。';}
 const papaSrc=k=>{const a=Object.values(EN).filter(d=>d.dr.includes(k)&&!d.oni&&ACTEN().includes(d.id));return[...a.filter(d=>!d.boss&&!d.metal),...a.filter(d=>d.metal||d.boss)]};
 function papaTalk(){const ks=ACTM.filter(k=>MATS[k]);
@@ -1922,7 +1931,7 @@ function papaTalk(){const ks=ACTM.filter(k=>MATS[k]);
  <p class="note">しりたい そざいを タップしてね</p><div class="sec">（N）ノーマル</div><div class="mats">${grp(0)}</div><div class="sec"><span class="r">（R）レア</span></div><div class="mats">${grp(1)}</div><div class="sec"><span class="e">（E）エピック</span></div><div class="mats">${grp(2)}</div></div>`;
  $('#pBody').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk;papaSay=`<span style="display:inline-flex;align-items:center;gap:6px"><img src="${matImg(k)}" alt="" style="width:28px;height:28px">${matName(k)}</span><br>${papaHint(k)}`;$('#papaS').innerHTML=papaSay;const src=papaSrc(k);if(src.length){$('#papaI').src=portrait(BASE[src[0].m]);$('#papaF').innerHTML=`<div style="width:100%;font-size:15px;color:#ffd23f">${src[0].n}</div>`+src.slice(1).map(d=>`<div style="text-align:center;font-size:11px;width:52px"><img src="${portrait(BASE[d.m])}" alt="" style="width:48px;height:48px"><br>${d.n}</div>`).join('')}else{$('#papaI').src=portrait(NPCM.papa);$('#papaF').innerHTML=''}sfx('ok');$('#pBody').scrollTop=0})}
 
-function teacherTalk(){const face=`<img src="${portrait(NPCM.teacher)}" alt="" style="width:110px;height:110px">`;sfx('happy');dialog(`${face}<h3>たかどせんせい</h3><p style="font-size:22px">「あら、さんすうがんばってるのね。ほら、なかに はいって」</p>`,[{t:'はーい',c:'g'}])}
+function teacherTalk(){const face=`<img src="${portrait(NPCM.teacher)}" alt="" style="width:110px;height:110px">`;sfx('happy');dialog(`${face}<h3>かしこせんせい</h3><p style="font-size:22px">「あら、さんすうがんばってるのね。ほら、なかに はいって」</p>`,[{t:'はーい',c:'g'}])}
 function mamaTalk(){const face=`<img src="${portrait(NPCM.mama)}" alt="" style="width:110px;height:110px">`;
  dialog(`${face}<h3>やさしい ママ</h3><p style="font-size:22px">「ねぇ、ちゃんと べんきょう したの？」</p>`,[
   {t:'はい',c:'g',fn:()=>{sfx('happy');dialog(`${face}<h3>やさしい ママ</h3><p style="font-size:22px">「えらいわね、じゃあ プリント あと 10まいね。」</p>`,[{t:'……はい'}])}},
@@ -2651,7 +2660,7 @@ cv.addEventListener('pointerdown',e=>{if(mode!=='town'||busy())return;const r=cv
  const b=BLD.find(b=>wx>=b.x-.2&&wx<=b.x+b.w+.2&&wy>=b.y-.5&&wy<=b.y+b.h);if(b)openBld(b.id)});
 
 /* ---------- panels ---------- */
-function openPanel(title,fn){$('#pT').textContent=title;$('#pBody').classList.remove('bg-pet','bg-school','bg-home','bg-ench');{const k={'ペットショップ':'pet','関東学院':'school','じたく':'home','エンチャントの テント':'ench'}[title];if(k)shopBg(k)}$('#pan').classList.add('on');$('#pBody').scrollTop=0;fn()}
+function openPanel(title,fn){$('#pT').textContent=title;$('#pBody').classList.remove('bg-pet','bg-school','bg-home','bg-ench');{const k={'ペットショップ':'pet','がっこう':'school','じたく':'home','まほうのやかた':'ench'}[title];if(k)shopBg(k)}$('#pan').classList.add('on');$('#pBody').scrollTop=0;fn()}
 let panBack=null;
 $('#pBack').onclick=()=>{if(panBack){const f=panBack;panBack=null;f();return}$('#pan').classList.remove('on');if(mode==='town'&&BG.want==='kanto')music('town');if($('#world').classList.contains('on'))hud();else renderTitle()};
 $('#eqb').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||B||$('#modal').classList.contains('on'))return;stopHold();openPanel('スキルツリー',()=>gearPanel(b.dataset.g))});
@@ -2664,7 +2673,7 @@ function gearPanel(id){const g=G(id),sk=skOf(id),own=S.owned.includes(id),need=x
   <div style="font-size:24px;margin-top:6px">スキル Lv.${sk.lv}</div><div class="xpw"><i style="width:${Math.min(100,sk.xp/need*100)}%"></i></div><div class="note">つぎの レベルまで あと ${need-sk.xp}たい</div>
   <div style="margin-top:8px"><span class="pts">ポイント ${sk.pts}</span></div>
   <div class="note" style="margin-top:6px">${sum.length?sum.join('　'):'まだ スキルが ないよ'}</div>
-  <div class="tog" style="margin-top:10px">${!own?`<span class="note">まだ もっていない（${g.k==='c'?'エンチャントで てに いれよう':knowR(g.id)?'かじやで つくろう':'レシピを ひろってね'}）</span>`:eqd?'<span class="lvup">そうび中</span>':mode==='dun'?'<span class="note">そうびの へんこうは じたくで できるよ</span>':`<button class="btn g" id="gEq">そうびする</button>`}${own&&eqd&&g.k==='c'&&mode!=='dun'?'<button class="btn" id="gUn">はずす</button>':''}</div></div></div>
+  <div class="tog" style="margin-top:10px">${!own?`<span class="note">まだ もっていない（${g.k==='c'?'まほうのやかたで てに いれよう':knowR(g.id)?'かじやで つくろう':'レシピを ひろってね'}）</span>`:eqd?'<span class="lvup">そうび中</span>':mode==='dun'?'<span class="note">そうびの へんこうは じたくで できるよ</span>':`<button class="btn g" id="gEq">そうびする</button>`}${own&&eqd&&g.k==='c'&&mode!=='dun'?'<button class="btn" id="gUn">はずす</button>':''}</div></div></div>
   <p class="note" style="margin:0">てきを 1たい たおすと そうび中の ぶき・ぼうぐ・アクセサリー・おとなのおしごとに けいけんちが 1 はいるよ（どの てきでも おなじ）。レベルが あがると ポイント+1。ポイントと そざいで スキルを かいほうしよう！ さいごの スキルは 1つだけ えらべるよ。</p>
   <div class="card"><div class="tree"><div class="tlab" style="grid-row:4">― ここから 3つの みちに わかれる ―</div>${[0,1,2].map(c=>`<div class="bl" style="grid-row:5;grid-column:${c+1}">${br[['p','t','g'][c]]}</div>`).join('')}${tr.map(node).join('')}</div></div>
   <div class="card"><button class="btn" id="gRst">スキルを リセット（エメラルド 10）</button><p class="note">ポイントは もどるけど、つかった そざいは もどらないよ。</p></div></div>`;
@@ -2681,7 +2690,7 @@ function gearPanel(id){const g=G(id),sk=skOf(id),own=S.owned.includes(id),need=x
 let hdir='down';
 function home(){
  const w=Wp(),a=Ar(),hm=heroModel();
- const slot=g=>{const own=S.owned.includes(g.id),on=S.eq[g.k]===g.id,sk=skOf(g.id);return`<button class="slot ${own?'':'lock'} ${on?'on':''}" data-eq="${g.id}" ${own?'':'disabled'}>${on?'<span class="tag">そうび中</span>':''}${own?`<span class="lvt">Lv.${sk.lv}${sk.pts?` <b style="color:#fff">+${sk.pts}</b>`:''}</span>`:''}<img src="${gearImg(g)}" alt=""><span class="${own?RCLS[gRank(g)]:''}">${own?g.n:'？？？'}</span><span class="note">${own?`${g.k==='c'?ELN[g.el]:g.k==='w'?'こうげき '+g.v:'ぼうぎょ '+g.v}<br>スキル ${sk.u.length}こ`:g.k==='c'?'エンチャントで てに いれよう':knowR(g.id)?'かじやで つくろう':'レシピを ひろってね'}</span></button>`};
+ const slot=g=>{const own=S.owned.includes(g.id),on=S.eq[g.k]===g.id,sk=skOf(g.id);return`<button class="slot ${own?'':'lock'} ${on?'on':''}" data-eq="${g.id}" ${own?'':'disabled'}>${on?'<span class="tag">そうび中</span>':''}${own?`<span class="lvt">Lv.${sk.lv}${sk.pts?` <b style="color:#fff">+${sk.pts}</b>`:''}</span>`:''}<img src="${gearImg(g)}" alt=""><span class="${own?RCLS[gRank(g)]:''}">${own?g.n:'？？？'}</span><span class="note">${own?`${g.k==='c'?ELN[g.el]:g.k==='w'?'こうげき '+g.v:'ぼうぎょ '+g.v}<br>スキル ${sk.u.length}こ`:g.k==='c'?'まほうのやかたで てに いれよう':knowR(g.id)?'かじやで つくろう':'レシピを ひろってね'}</span></button>`};
  const opt=key=>{const o=SKIN_OPT[key];return`<div class="opt"><span class="ol">${o.t}</span><div class="sws">${o.v.map((v,i)=>key==='hs'?`<button class="btn sb ${S.skin.hs===v?'g':''}" data-sk="hs" data-v="${v}">${o.names[i]}</button>`:`<button class="sw ${S.skin[key]===v?'on':''}" data-sk="${key}" data-v="${v}" style="background:${v}" aria-label="${o.t}"></button>`).join('')}</div></div>`};
  $('#pBody').innerHTML=`<div class="pin">
  <div class="card skin"><div class="pv"><img src="${portrait(hm,hdir)}" alt="じぶんの キャラクター"><div class="tog">${[['down','まえ'],['right','よこ'],['up','うしろ']].map(([d,t])=>`<button class="btn sb ${hdir===d?'g':''}" data-dir="${d}">${t}</button>`).join('')}</div></div>
@@ -2736,7 +2745,7 @@ function ench(){const have=k=>S.mats[k]||0,list=GEAR.filter(g=>g.k==='c');
   dialog(`<h3>${g.n}を てにいれた！</h3><img src="${hiImg(g)}" alt="" style="width:128px;height:128px"><p>${g.d}</p>${S.eq.c===g.id?'<p class="lvup">そうび したよ！</p>':''}`,[{t:'OK',c:'g',fn:ench}])});
  pb.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{S.eq.c=b.dataset.on;save();sfx('get');ench()});
  pb.querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{S.eq.c=null;save();ench()});
- pb.querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>{panBack=()=>{$('#pT').textContent='エンチャントの テント';ench()};$('#pT').textContent='スキルツリー';$('#pBody').scrollTop=0;gearPanel(b.dataset.tree)})}
+ pb.querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>{panBack=()=>{$('#pT').textContent='まほうのやかた';ench()};$('#pT').textContent='スキルツリー';$('#pBody').scrollTop=0;gearPanel(b.dataset.tree)})}
 const sumE=(...l)=>{const o={};for(const s of l)for(const[k,v]of Object.entries(s))o[k]=(o[k]||0)+v;return o};
 function heroChanged(){/* hero sprite cache is keyed by gear ids, nothing else to do */}
 function records(){
@@ -2766,16 +2775,29 @@ function settings(){
  $('#bgmB').onclick=()=>{S.set.bgm=!S.set.bgm;save();music();settings()};
  $('#rstB').onclick=()=>dialog('<h3>ほんとうに リセットする？</h3><p>ぶき・ぼうぐ・そざい・スキル・九九の きろくが <b style="color:#ff6a6a">ぜんぶ きえて もどせません。</b></p>',[{t:'やめる',c:'g'},{t:'ぜんぶ けす',c:'ng',fn:()=>{S=DEF();save();settings();toast('セーブデータを リセットしました')}}])}
 function help(){dialog(`<h3>あそびかた</h3><div style="text-align:left">
- <p><b>まち</b>：▲▼◀▶ で あるこう。たてものに ぶつかるか タップで はいれるよ。じたく（ずかん・しょうごう）・かじや・エンチャントの テント・ペットショップ（パンも うってる）・ほうせきてん・関東学院（九九テスト）が あるよ。まいにち ログインボーナスも もらえる！</p>
+ <p><b>まち</b>：▲▼◀▶ で あるこう。たてものに ぶつかるか タップで はいれるよ。じたく（ずかん・しょうごう）・かじや・まほうのやかた・ペットショップ（パンも うってる）・がっこう（九九テスト）が あるよ。まいにち ログインボーナスも もらえる！</p>
  <p><b>ダンジョン</b>：しゅっぱつ まえに もちもの（やくそう・パン・かえりのはね）を えらぼう。あるくと おなかが へるから パンを たべよう。HP 10 から スタート。てきに ぶつかると 九九で バトル！ ドッカンは まちがえると すぐ ばくはつ。ギンギラむしは 3びょうで にげる。B8Fからは たしざん・ひきざんも。B10Fには ボス！</p>
  <p><b>あおい かげ</b>：おなじ フロアに ながく いると、ゆっくり おいかけてくる あおい かげが でるよ。たおせないので、つかまったら 3もん せいかいして にげよう！</p>
- <p><b>わな</b>：B2Fから みえない わなが あるよ。エンチャントの テントの「わなみやぶりの めがね」で ちかくの わなが みえる。かいだんを おりると たまに さすらいの しょうにんに あえるかも。</p>
+ <p><b>わな</b>：B2Fから みえない わなが あるよ。まほうのやかたの「わなみやぶりの めがね」で ちかくの わなが みえる。かいだんを おりると たまに さすらいの しょうにんに あえるかも。</p>
  <p><b>そうび</b>：ダンジョンや たからばこで レシピを ひろうと、かじやで つくれるよ。Rの そうびは Nの そうびを、Eの そうびは Rの そうびを そざいに つかうよ（スキルは ひきつがない）。ちからつきると ひろった そざいは なくなるけど、そうびと「たんけんレベル」は のこるよ。きろくの レベルが あがると HPと もちものの わくが ふえる！</p></div>`,[{t:'わかった！',c:'g'}])}
 function renderTitle(){const hm=heroModel();$('#cast').innerHTML=[['zombie',''],['hero','hero'],['skel',''],['pig','']].map(([k,c])=>`<img class="${c}" src="${k==='hero'?portrait(hm):portrait(BASE[k])}" alt="">`).join('');tbStart()}
 $('#startB').onclick=oyakusoku;$('#tRec').onclick=()=>openPanel('九九の きろく',records);$('#tSet').onclick=()=>openPanel('せってい',settings);$('#tHelp').onclick=help;
 
 
 const packImg=()=>uri('ipack',()=>art(16,16,(x,P)=>{P('#3a1a4a',3,3,10,12);P('#7a3ab0',4,4,8,10);P('#9a5ad0',4,4,2,10);P('#5a2a8a',4,9,8,1);P('#ffd23f',7,10,2,2);P('#3a1a4a',5,1,6,1);P('#3a1a4a',5,1,1,3);P('#3a1a4a',10,1,1,3);P('#c8a0ff',12,2,1,1);P('#fff',13,5,1,1);P('#c8a0ff',2,7,1,1)}));
+/* ---------- ステータス画面 ---------- */
+function statusPanel(){const hm=heroModel(),w=Wp(),a=Ar(),c=Ac(),need=recNeed();
+ const eq=(g,t)=>g?`<div><img src="${gearImg(g)}" alt=""><div><div class="t">${t}</div><div class="n ${RCLS[gRank(g)]}">${g.n}</div><div class="t">Lv.${skOf(g.id).lv}</div></div></div>`:`<div><div></div><div><div class="t">${t}</div><div class="n">なし</div></div></div>`;
+ const row=(k,v)=>`<div class="str"><span>${k}</span><b>${v}</b></div>`;
+ const pets=[...partyPets(),...storedPets()];
+ $('#pBody').innerHTML=`<div class="pin stp">
+  <div class="card"><div class="sthd">${lvBadge()}<span>じぶん</span>${S.title?`<span style="color:#ffd23f;font-size:.8em">〔${S.title}〕</span>`:''}</div></div>
+  <div class="card stmain"><div class="pic"><img src="${portrait(hm,'down')}" alt="じぶんの すがた"></div>
+   <div class="sttb">${row('レベル',S.rec.lv)}${row('けいけんち',`${S.rec.xp} / ${need}`)}${row('さいだいHP',maxHP())}${row('こうげき',atkV())}${row('ぼうぎょ',defV())}${row('エメラルド',S.em)}${row('さいこう とうたつ','B'+(S.best||0)+'F')}${row('たおした かず',S.kills||0)}${row('ぼうけんの かいすう',S.dives||0)}</div></div>
+  <div class="card"><div class="sec" style="margin:0 0 8px">そうび</div><div class="steq">${eq(w,'ぶき')}${eq(a,'ぼうぐ')}${eq(c,'アクセサリー')}</div></div>
+  <div class="card"><div class="sec" style="margin:0 0 8px">ペット</div>${pets.length?`<div class="stpets">${pets.map(p=>{const st=petStage(p),inP=S.party.includes(p.id);return`<div class="${inP?'in':''}"><img src="${portrait(petModel(st,p.sp),'right')}" alt=""><div>${badge(p.r)}</div><div>${PETN[p.sp][st]}</div>${inP?'<div style="color:#ffd23f">いっしょ</div>':''}</div>`}).join('')}</div>`:'<div class="note">ペットは まだ いないよ</div>'}</div>
+ </div>`}
+$('#stBtn').addEventListener('click',()=>{if(B||$('#modal').classList.contains('on'))return;stopHold();openPanel('ステータス',statusPanel)});
 /* ---------- title: view from the hill — town below, oni mountain beyond ---------- */
 const TB={base:null,g:null,raf:0,stars:[],lights:[],clouds:[],emb:[],flash:0,nextF:0};
 function tbGeo(){const T=$('#title'),k=3,W=T.clientWidth,mn=$('.tmenu'),H=Math.max(T.clientHeight,mn.offsetTop+mn.offsetHeight+30),lg=$('.logo'),cs=$('#cast');
