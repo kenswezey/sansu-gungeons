@@ -78,8 +78,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 .tr{position:absolute;top:10px;right:10px;width:min(36vw,210px);display:grid;gap:6px}
 #mini{width:100%;opacity:.85;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.15)}
-#eqb{display:grid;gap:4px;background:rgba(10,8,6,.82);border:2px solid rgba(255,255,255,.15);padding:6px 8px}
-.eqr{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;align-items:center;font-size:14px;line-height:1.25}
+#eqb{display:flex;justify-content:center;gap:6px;background:rgba(10,8,6,.82);border:2px solid rgba(255,255,255,.15);padding:6px 8px}
+.eqr{display:block;font-size:14px}
 .eqr img{width:40px;height:40px;background:#1a1512;border:2px solid var(--line)}
 .eqr .st,.slot .st{color:var(--gold);letter-spacing:-1px}
 #toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(10,8,6,.88);border:3px solid var(--line);padding:6px 14px;font-size:19px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;max-width:92%;overflow:hidden;text-overflow:ellipsis}
@@ -300,7 +300,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .ans.kp{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:2px 8px}.ans.kp .btn{min-height:44px;font-size:24px}
 .bbot{padding:4px 10px 10px;gap:6px}.bbot .me{flex:1 1 150px;font-size:14px}.bbot .btn{padding:8px 10px;font-size:16px;min-height:0}
 .hud .hpw{flex:1 1 110px;min-width:110px;gap:4px}.hud .hpw .bar{min-width:40px;flex:1}.hud .hpt{font-size:12px}
-.tr{top:6px;right:6px;width:min(36vw,130px);gap:4px}#eqb{padding:4px 5px;font-size:11px}.eqr{grid-template-columns:26px minmax(0,1fr);gap:4px;font-size:11px}.eqr img{width:26px;height:26px}
+.tr{top:6px;right:6px;width:min(36vw,130px);gap:4px}#eqb{padding:4px 5px;font-size:11px}.eqr img{width:34px;height:34px}
 }
 @media (max-width:600px){.tmenu .row .btn{font-size:14px;padding:6px 2px}.oybox{padding:14px 12px}.oybox h2{font-size:clamp(20px,6vw,28px);margin-bottom:8px}.oybox .l{font-size:clamp(15px,4.4vw,19px);line-height:1.55;margin:5px 0}.oybox .q{font-size:clamp(18px,5.2vw,24px)}.oyb{gap:10px}.oyb .btn{min-width:110px;min-height:58px;font-size:24px}}
 @media (max-height:480px) and (orientation:landscape){
@@ -2144,8 +2144,8 @@ function reveal(){M.vis.fill(0);if(S.trapEye)setTimeout(()=>{for(const t of M.tr
 const bagN=()=>Object.values(run.bag).reduce((s,v)=>s+v,0),bagCap=()=>50+10*(S.bagX||0);
 const CONS={herb:'やくそう',bread:'パン',wing:'かえりのはね'};
 function addBag(k,n=1){if(CONS[k]){run.inv[k]=(run.inv[k]||0)+n;return n}const room=Math.max(0,bagCap()-bagN()),m=Math.min(n,room);if(m>0){run.bag[k]=(run.bag[k]||0)+m;S.dex.i[k]=1}if(m<n)run.lost=(run.lost||0)+n-m;return m}
-function eqRow(g,t,v){if(!g)return'';const sk=skOf(g.id);return`<button class="eqr" data-g="${g.id}"><img src="${gearImg(g)}" alt=""><div><span class="${RCLS[gRank(g)]}">${g.n}</span><br>${t}${v} <span class="st">Lv.${sk.lv}</span>${sk.pts?` <span class="ptb">+${sk.pts}</span>`:''}<i class="xpb"><i style="width:${Math.min(100,sk.xp/xpNeed(g,sk.lv)*100)}%"></i></i></div></button>`}
-function eqBox(){const c=Ac();$('#eqb').innerHTML=eqRow(Wp(),'こうげき',atkV())+eqRow(Ar(),'ぼうぎょ',defV())+(c?eqRow(c,ELN[c.el]+' ',''):'')+'<div class="note" style="font-size:12px;text-align:center">タップで スキルツリー</div>'}
+function eqRow(g){return g?`<button class="eqr" data-g="${g.id}" aria-label="${g.n}"><img src="${gearImg(g)}" alt=""></button>`:''}
+function eqBox(){const c=Ac();$('#eqb').innerHTML=eqRow(Wp())+eqRow(Ar())+eqRow(c)}
 const ELN={power:'ちから',fire:'ほのお',ice:'こおり',thunder:'かみなり',soul:'たましい',poison:'どく'};
 function hudDun(){$('#hL').innerHTML=`${lvBadge()}B${run.floor}F${run.poison>0?` <span style="color:#9aff6a">どく${run.poison}</span>`:''}`;$('#hpw').style.display='';$('#hHp').style.width=Math.max(0,run.hp/run.max*100)+'%';$('#hHpT').textContent=`${Math.max(0,run.hp)}/${run.max}`;
  const n=bagN(),fd=Math.ceil(run.food);$('#hR').innerHTML=`<span style="color:${fd<=0?'#ff5a5a':fd<=20?'#ffb040':'inherit'}"><img src="${matImg('bread')}" alt="">${fd}%</span>　<img src="${matImg('zbone')}" alt="">${n}/${bagCap()}　<img src="${matImg('herb')}" alt="">${run.inv.herb||0}　<img src="${matImg('em')}" alt="">${S.em}`;eqBox()}
