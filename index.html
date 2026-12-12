@@ -2281,7 +2281,7 @@ function endRun(safe,pre){const sv=run.solved||0;
  save();B=null;enterTown(15,5,'down');
 const tn=S.today&&S.today.d===today()?S.today.n:0;
 const icons=safe?Object.entries(kept).filter(([,n])=>n>0).map(([k,n])=>`<span class="ic ${['','rare','epic'][rk(k)]}"><img src="${matImg(k)}" alt=""><b>×${n}</b></span>`).join(''):'';
-const sum=()=>dialog(`<h3 style="margin:0 0 4px">${safe?'ぶじに かえってきた！':'ちからつきて もどった…'}</h3><p class="note" style="margin:0 0 6px;font-size:16px">B${fl}F まで たんけんした。${safe?'':pre?'そうびは ぶじだよ。':'そざいは ぜんぶ なくなった…'}</p><div class="solv"><div><div class="sl1">といた もんだい</div><div class="sl2 fi1">${sv}</div></div><div><div class="sl1">きょうは ごうけい</div><div class="sl2 fi2">${tn}<small>もん</small></div></div></div>${icons?`<div class="icr">${icons}</div>`:''}
+const sum=()=>dialog(`<h3 style="margin:0 0 4px">${safe?'ぶじに かえってきた！':'ちからつきて もどった…'}</h3><p class="note" style="margin:0 0 6px;font-size:16px">B${fl}F まで たんけんした。${safe?'':pre?'そうびは ぶじだよ。':'そざいは ぜんぶ なくなった…'}</p><div class="solv"><div><div class="sl1">といた もんだい</div><div class="sl2 fi1">${sv}<small>もん</small></div></div><div><div class="sl1">きょうは ごうけい</div><div class="sl2 fi2">${tn}<small>もん</small></div></div></div>${icons?`<div class="icr">${icons}</div>`:''}
   <div class="lvcard"><div class="lvt">たんけんレベル</div><div class="lvn">Lv.${S.rec.lv}</div>${S.rec.lv>lv0?'<div class="lvup2">★ レベルアップ！ さいだいHP +1 ★</div>':''}<div class="xpw"><i style="width:${S.rec.xp/recNeed()*100}%"></i></div><div class="lvx">けいけんち ${S.rec.xp} / ${recNeed()}　<b>+${gain}</b></div></div>`,[{t:'OK',c:'g',fn:()=>setTimeout(mamaOkoz,300)}]);pre?pre(sum):sum()}
 const recNeed=()=>10+S.rec.lv*5;
 function quiz(h,lim,cb){const q=makeQ();
