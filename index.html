@@ -385,6 +385,21 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 #cAl{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:55;pointer-events:none;display:none;text-align:center;background:rgba(10,8,6,.82);border:3px solid #6a5a40;padding:18px 34px;box-shadow:0 8px 0 rgba(0,0,0,.4)}
 #cAl.on{display:block;animation:cal 2.6s forwards}#cAl b{display:block;font-size:clamp(26px,5vw,44px);white-space:nowrap;text-shadow:3px 3px 0 #000}#cAl small{display:block;font-size:18px;color:#eee;margin-top:6px}
 @keyframes cal{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}10%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}18%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+
+/* ---- pets v2 ---- */
+.rb{display:inline-block;padding:0 8px;color:#111;font-weight:bold;border:2px solid var(--line);margin-right:4px;font-size:.8em}
+.henc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.henc img{width:96px;height:96px;image-rendering:pixelated}
+.egc,.pc{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center}.egc>img,.pc>img{width:96px;height:96px;image-rendering:pixelated;object-fit:contain}
+.pc .bt{display:grid;gap:6px}.pc .bt .btn,.egc .btn{min-height:44px;font-size:17px;padding:4px 10px}
+.gch{text-align:center;position:relative;overflow:hidden;padding:8px}.gch>img{width:150px;height:150px;image-rendering:pixelated;object-fit:contain}
+.sil{filter:brightness(0);animation:silw .5s steps(2) infinite}@keyframes silw{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
+.glow-n{filter:drop-shadow(0 0 8px #fff)}.glow-r{filter:drop-shadow(0 0 12px #6ab8ff) drop-shadow(0 0 4px #fff)}.glow-e{filter:drop-shadow(0 0 14px #c08aff) drop-shadow(0 0 6px #ffd23f)}
+.glow-big{animation:gbig .5s ease-in-out infinite alternate}@keyframes gbig{0%{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 30px #ffd23f)}100%{filter:drop-shadow(0 0 30px #fff) drop-shadow(0 0 60px #ffd23f) brightness(1.5)}}
+.shk{animation:shk .25s linear infinite}@keyframes shk{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+.born{animation:born .6s ease-out}@keyframes born{0%{transform:scale(.2);filter:brightness(4)}100%{transform:scale(1)}}
+.spw{position:absolute;inset:0;pointer-events:none}.spk{position:absolute;color:#ffe680;font-style:normal;font-size:24px;text-shadow:0 0 8px #fff;animation:tw 1s ease-in-out infinite}@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}
+#telop{position:fixed;left:50%;top:18%;transform:translate(-50%,-30px);z-index:99999;background:rgba(20,16,13,.94);border:4px solid #ffd23f;color:#ffe9a0;font-size:26px;padding:14px 26px;opacity:0;pointer-events:none;transition:.4s;text-align:center;max-width:88vw}#telop.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:600px){.egc,.pc{grid-template-columns:76px minmax(0,1fr)}.egc>img,.pc>img{width:76px;height:76px}.pc .bt,.egc>.btn{grid-column:1/-1;grid-template-columns:1fr 1fr}.henc{grid-template-columns:64px minmax(0,1fr)}.henc img{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -465,7 +480,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');
  if(o){S=Object.assign(DEF(),o);S.set=Object.assign(DEF().set,o.set||{});S.skin=Object.assign({...SKIN_DEF},o.skin||{});S.eq=Object.assign({c:null,j:null},o.eq||{});S.jw=Object.assign({q:0,met:false},o.jw||{});S.dex=Object.assign({m:{},i:{},g:{}},o.dex||{});S.rec=Object.assign({xp:0,lv:1},o.rec||{});S.pack=Object.assign({herb:3,bread:2,wing:0},o.pack||{});
   if(!o.sk){S.sk={};for(const[id,xp]of Object.entries(S.gx||{})){const l=1+[5,15,30,50].filter(v=>xp>=v).length;S.sk[id]={xp:0,lv:l,pts:l-1,u:[]}}}}
  else{const old=JSON.parse(localStorage.getItem('sansu-quest-kuku-v1')||'null');if(old){S.stats=old.stats||{};if(old.set&&old.set.dans)S.set.dans=old.set.dans}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S,function(k,v){return this===S&&(k==='pet'||k==='pet2')?undefined:v}))}catch(e){}};
 
 /* ---------- pixel helpers ---------- */
 function mix(h,t,p){const a=parseInt(h.slice(1),16),b=parseInt(t.slice(1),16);const f=s=>Math.round(((a>>s)&255)+((((b>>s)&255)-((a>>s)&255))*p));return'#'+((1<<24)+(f(16)<<16)+(f(8)<<8)+f(0)).toString(16).slice(1)}
@@ -762,7 +777,7 @@ function charC(m,dir,fr){return cache(`c${m.id}|${dir}|${fr}`,()=>{
  }
  return c})}
 const heroImg=(dir='down',fr=0)=>charC(heroModel(),dir,fr);
-const petModel=(st,sp)=>{sp=sp||(typeof S!=='undefined'&&S.pet&&S.pet.sp)||'snail';return{id:'pet'+sp+st,kind:sp==='iso'?'iso':'snail',st}};
+const petModel=(st,sp)=>{sp=sp||(typeof S!=='undefined'&&S.pet&&S.pet.sp)||'snail';return{id:'pet'+sp+st,kind:sp==='iso'||sp==='spider'||sp==='dragon'?sp:'snail',st}};
 const portrait=(m,dir='down',fr=0)=>uri('pt'+m.id+dir+(fr?'f'+fr:''),()=>{const c=mk(80,80);c.getContext('2d').drawImage(charC(m,dir,fr),8,6,80,80,0,0,80,80);return c});
 
 /* ---- 主人公：頭の大きい2Dドット絵風（1ドット=1px、96x96）。そうびは重ねぎ部品 ---- */
@@ -895,6 +910,116 @@ function heroC(m,dir,fr){
  for(let Y=0;Y<96;Y++)for(let X=0;X<96;X++){if(!A(X,Y)&&(A(X-1,Y)||A(X+1,Y)||A(X,Y-1)||A(X,Y+1))){const k=(Y*96+X)*4;o[k]=26;o[k+1]=16;o[k+2]=14;o[k+3]=255}}
  id.data.set(o);x.setTransform(1,0,0,1,0,0);x.putImageData(id,0,0);
  return c}
+/* ---- 新ペット：クモ(R)・ドラゴン(E)のえ、たまご、ニワトリ ---- */
+(()=>{
+const ell=(x,col,cx,cy,rx,ry)=>{for(let dy=-ry;dy<=ry;dy+=.5){const hw=rx*Math.sqrt(Math.max(0,1-(dy/ry)*(dy/ry)));if(hw>0)px(x,col,cx-hw,cy+dy,hw*2,.5)}};
+const seg=(x,col,x0,y0,x1,y1,w)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*2;for(let k=0;k<=n;k++){const t=k/n;px(x,col,x0+(x1-x0)*t-w/2,y0+(y1-y0)*t-w/2,w,w)}};
+const tri=(x,col,a,b,c)=>{const P=[a,b,c],ys=P.map(q=>q[1]);for(let y=Math.min(...ys);y<=Math.max(...ys);y+=.5){const xs=[];for(let i=0;i<3;i++){const A=P[i],B=P[(i+1)%3];if((A[1]<=y&&B[1]>y)||(B[1]<=y&&A[1]>y))xs.push(A[0]+(y-A[1])/(B[1]-A[1])*(B[0]-A[0]))}xs.sort((p,q)=>p-q);if(xs.length>1)px(x,col,xs[0],y,Math.max(.5,xs[xs.length-1]-xs[0]),.5)}};
+
+/* ---------- クモ ---------- */
+CUST.spider=({x,m,view,side,fr})=>{const st=m.st;
+ const T=[0,
+  {b:'#d8b48a',a:'#ecd0aa',l:'#a88458',e:'#1a1a1a',k:'#a88458'},
+  {b:'#6c5a48',a:'#8a7660',l:'#4a3c30',e:'#101010',k:'#f0f0f0'},
+  {b:'#2a2a22',a:'#e8c030',l:'#3a3224',e:'#d02020',k:'#e8c030'},
+  {b:'#3a2a5c',a:'#5c3a90',l:'#241a3a',e:'#7aff3a',k:'#7aff3a'},
+  {b:'#4a2a1a',a:'#6a3a22',l:'#2a1a10',e:'#ff3030',k:'#ff8a20'}][st];
+ const sz=[0,.5,.62,.85,.95,1.1][st],flip=fr===1;
+ x.translate(15,28);x.scale(sz,sz);x.translate(-15,-28);
+ const cxx=side?14:15;
+ /* あし：4本ずつ、ひざを まげる */
+ for(const sg of side?[1]:[-1,1])for(let i=0;i<4;i++){const up=(flip===(i%2===0))?-1.2:0;const hx=cxx+sg*3,hy=21.5;const kx=cxx+sg*(7+i*1.1),ky=15.5+i*1.7+up,fx=cxx+sg*(9.5+i*1.9),fy=27.5;
+  const col=T.l;seg(x,col,hx,hy,kx,ky,1);seg(x,col,kx,ky,fx,fy,1);if(st>=5)px(x,T.k,kx-.5,ky-.5,1.3,1.3);if(st===3&&i%2===0)px(x,T.a,kx-.4,ky-.4,1,1)}
+ if(side){for(let i=0;i<4;i++){const up=(flip===(i%2===0))?-1.2:0;const hx=cxx-4,hy=21.5;const kx=cxx-8-i*1,ky=16+i*1.7+up,fx=cxx-10-i*1.8,fy=27.5;seg(x,dk(T.l,.15),hx,hy,kx,ky,1);seg(x,dk(T.l,.15),kx,ky,fx,fy,1)}}
+ const ax=side?10:15,ay=21,hx=side?18.5:15,hy=side?19.5:17.5;
+ /* ふくぶ（おしり）*/
+ ell(x,T.b,ax,ay,side?6.2:6.4,5.4);ell(x,T.a,ax,ay-.6,side?4.8:5,3.6);
+ if(st===2){for(let k=-2;k<=2;k++)px(x,'#f0f0f0',ax+k*1.4,ay-3,.6,5)}
+ if(st===3){for(let k=-2;k<=2;k++)px(x,T.b,ax+k*1.5-.3,ay-3.4,.8,6.4);px(x,'#d02020',ax-.6,ay-1,1.4,1.4)}
+ if(st===4){px(x,'#7aff3a',ax-.5,ay-3,1,4);px(x,'#7aff3a',ax-2.5,ay-1.5,5,1);px(x,'#7aff3a',ax-1.5,ay+.5,3,.8)}
+ if(st===5){for(let k=0;k<14;k++)px(x,k%2?T.b:lt(T.a,.2),ax-5+(k*37%10),ay-4+(k*53%8),.8,.8)}
+ /* あたま（とうぶ）*/
+ if(view==='back'){ell(x,dk(T.b,.1),15,18.5,4.4,3.4);ell(x,T.b,15,22,6.6,5.8);ell(x,T.a,15,21.5,5,4);if(st===2)for(let k=-2;k<=2;k++)px(x,'#f0f0f0',15+k*1.4,19,.6,5);if(st===3)for(let k=-2;k<=2;k++)px(x,T.b,15+k*1.5-.3,19,.8,6);return}
+ ell(x,T.b,hx,hy,4.8,4);px(x,lt(T.b,.25),hx-3,hy-3,3,.8);
+ const ew=st===1?1.8:st===2?1.5:1.2;
+ if(side){px(x,T.e,hx+2.2,hy-1.6,ew,ew+.4);px(x,'#fff',hx+2.5,hy-1.5,.6,.6);if(st!==2)px(x,T.e,hx+.4,hy-2.4,.9,.9)}
+ else{px(x,T.e,hx-3.2,hy-1.6,ew,ew+.4);px(x,T.e,hx+3.2-ew,hy-1.6,ew,ew+.4);px(x,'#fff',hx-3,hy-1.5,.6,.6);px(x,'#fff',hx+2.6,hy-1.5,.6,.6);
+  if(st===2){px(x,T.e,hx-1.5,hy-2.4,1,1);px(x,T.e,hx+.7,hy-2.4,1,1)}else{px(x,T.e,hx-1.6,hy-2.6,.9,.9);px(x,T.e,hx+.8,hy-2.6,.9,.9)}}
+ if(st>=3){const fx=side?hx+3:hx;px(x,'#f8f8f0',fx-1.6,hy+2.2,.8,1.8);px(x,'#f8f8f0',fx+.9,hy+2.2,.8,1.8);if(st>=4){px(x,'#7aff3a',fx-1.6,hy+3.4,.8,.8);px(x,'#7aff3a',fx+.9,hy+3.4,.8,.8)}}
+ if(st>=5){px(x,'#2a1a10',hx-4.5,hy-3,2,2);px(x,'#2a1a10',hx+2.5,hy-3,2,2)}
+};
+
+/* ---------- ドラゴン ---------- */
+CUST.dragon=({x,m,view,side,fr})=>{const st=m.st;
+ const T=[0,
+  {b:'#9ad06a',bl:'#f4ecb4',w:'#7ab050',h:'#f4ecc4',g:'#5a9a3a'},
+  {b:'#58b8a8',bl:'#f4e8b4',w:'#3a8a88',h:'#f0e0b0',g:'#2a7a6a'},
+  {b:'#dc4a2a',bl:'#f4c880',w:'#a02a1a',h:'#f4e4b4',g:'#8a1a10'},
+  {b:'#4a5ae0',bl:'#ecd480',w:'#2a3a9a',h:'#ffe090',g:'#2a2a7a'},
+  {b:'#f2c838',bl:'#fffadc',w:'#fff0a8',h:'#ffffff',g:'#d89a18'}][st];
+ const sz=[0,.62,.76,.9,1,1.08][st],fl=fr===1?-1:0,wf=fr===1?-1.2:0;
+ x.translate(15,28);x.scale(sz,sz);x.translate(-15,-28+fl);
+ if(st===5){for(let k=0;k<9;k++){const a=k/9*6.28+(fr?.4:0),r=11+((k*7)%3);px(x,k%2?'#ffd23f':'#ff8a2a',15+Math.cos(a)*r*1.1-.5,17+Math.sin(a)*r*.9-.5,1.4,1.4)}}
+ const bw=st>=3?8:st===2?6:4;
+ if(side){
+  /* しっぽ・つばさ・からだ・あたま */
+  const tl=[[8,24],[4,26],[2,23],[3,20]];seg(x,T.b,13,23,8,25,3.2);seg(x,T.b,8,25,4,26,2.2);seg(x,T.b,4,26,2.5,23.5,1.4);if(st>=3)tri(x,T.g,[2,23],[.5,20.5],[4,21.5]);
+  tri(x,T.w,[11,13],[11-bw*.75,8+wf-(st>=3?3:0)],[15,19]);tri(x,T.w,[12,15],[9-bw*.7,17],[14,22]);tri(x,dk(T.w,.18),[11,14],[9-bw*.45,12+wf-(st>=3?2:0)],[13,20]);
+  ell(x,T.b,14,21,6.6,5.6);ell(x,T.bl,16,22.5,4,3.6);
+  if(st===4){px(x,'#ffe090',10,17,5,1);px(x,'#ffe090',10.5,16,1,1);px(x,'#ffe090',13.5,16,1,1)}
+  px(x,dk(T.b,.25),11,26.5,2.4,1.6);px(x,dk(T.b,.25),17,26.5,2.4,1.6);px(x,T.h,11,27.5,2.6,.8);px(x,T.h,17,27.5,2.6,.8);
+  ell(x,T.b,20.5,14.5,4.6,4.2);ell(x,T.b,25,16,3,2.2);px(x,dk(T.b,.35),26.6,16.6,1,.6);
+  px(x,'#1a1a1a',22.2,12.8,1.5,1.7);px(x,'#fff',22.6,12.9,.6,.6);
+  if(st>=2)tri(x,T.h,[18.5,11],[17.2,6.5-(st>=4?1.5:0)],[20.6,10.5]);if(st>=3)tri(x,T.h,[21,10.5],[21.5,5.5-(st>=4?1.5:0)],[23.4,11]);
+  if(st===1){px(x,T.h,19.5,10.4,1.3,1.3);px(x,T.h,21.6,10.3,1.3,1.3)}
+  if(st>=5){tri(x,'#ffd23f',[18,10.5],[19.5,5],[21,10.5]);px(x,'#ff4040',19.2,8.5,.9,.9)}
+  if(st>=3){px(x,'#ffd0a0',25.8,17.8,.6,.8);px(x,'#ffd0a0',27.2,17.6,.6,.8)}
+ }else{
+  const back=view==='back';
+  tri(x,T.w,[10,13],[9-bw,7+wf-(st>=3?3:0)],[11.5,21]);tri(x,T.w,[20,13],[21+bw,7+wf-(st>=3?3:0)],[18.5,21]);
+  tri(x,T.w,[10,15],[9-bw*.9,17],[11,22]);tri(x,T.w,[20,15],[21+bw*.9,17],[19,22]);tri(x,dk(T.w,.2),[10,14],[9-bw*.55,11+wf-(st>=3?2:0)],[11,20]);tri(x,dk(T.w,.2),[20,14],[21+bw*.55,11+wf-(st>=3?2:0)],[19,20]);
+  if(back){seg(x,T.b,15,24,15,27.5,3);if(st>=3)tri(x,T.g,[13.5,27.5],[15,29.6],[16.5,27.5])}
+  ell(x,T.b,15,21,7,6);if(!back)ell(x,T.bl,15,22.4,4.4,4);
+  if(st>=4)for(const sg of[-1,1])px(x,'#ffe090',15+sg*5.4-1,16.5,2.2,1.5);
+  px(x,dk(T.b,.25),9.5,26.5,3,1.6);px(x,dk(T.b,.25),17.5,26.5,3,1.6);px(x,T.h,9.5,27.6,3,.8);px(x,T.h,17.5,27.6,3,.8);
+  ell(x,T.b,15,13.6,5.8,5);
+  if(st>=2){tri(x,T.h,[10.5,10.5],[8.5,5.5-(st>=4?1.5:0)],[12.4,9.5]);tri(x,T.h,[19.5,10.5],[21.5,5.5-(st>=4?1.5:0)],[17.6,9.5])}else{px(x,T.h,10.8,8.4,1.3,1.3);px(x,T.h,17.9,8.4,1.3,1.3)}
+  if(st>=5){tri(x,'#ffd23f',[12.5,9.5],[15,4.5],[17.5,9.5]);px(x,'#ff4040',14.5,7.3,1,1)}
+  if(!back){px(x,'#1a1a1a',11.6,12.6,1.6,1.9);px(x,'#1a1a1a',16.8,12.6,1.6,1.9);px(x,'#fff',11.9,12.7,.6,.6);px(x,'#fff',17.1,12.7,.6,.6);
+   ell(x,lt(T.b,.2),15,16.2,2.6,1.4);px(x,dk(T.b,.4),14.2,16,.7,.7);px(x,dk(T.b,.4),15.7,16,.7,.7);if(st>=3){px(x,'#f8f8f0',13.2,17.4,.8,1);px(x,'#f8f8f0',16.2,17.4,.8,1)}}
+ }
+};
+
+/* ---------- たまご（レアリティで いろ、しゅるいで もよう） ---------- */
+const EGGC={n:['#f6eedb','#d9ccb0'],r:['#8fc8ff','#5a9ae0'],e:['#c09aff','#8a5ad8']};
+window.eggC=(r,sp,N=32)=>{const c=mk(32,32),x=c.getContext('2d');const[b,sh]=EGGC[r]||EGGC.n;const pat=(PETSP[sp]||{}).pat||'dots';
+ const f=(cx,cy,rx,ry,fn)=>{for(let j=0;j<32;j++)for(let i=0;i<32;i++){const dy=(j+.5-cy)/ry,t=-dy;const wd=1-.16*Math.max(0,t);const dx=(i+.5-cx)/(rx*wd);if(dx*dx+dy*dy<=1)fn(i,j,dx,dy)}};
+ const K=(col,i,j)=>{x.fillStyle=col;x.fillRect(i,j,1,1)};
+ f(16,17,9.5,12.5,(i,j,dx,dy)=>{let col=dx>.35?sh:b;if(dx<-.55&&dy<.2)col=lt(b,.35);
+  if(pat==='spots'&&((i*7+j*13)%11===0||(i*5+j*3)%17===0))col='#a87a50';
+  if(pat==='stripes'&&((j+Math.floor(dx*3))%5===0))col='#707880';
+  if(pat==='web'&&(Math.abs(((i-16)*(j-17))%23)<1.5||(j%6===0)))col='#eaf6ff';
+  if(pat==='scale'&&(((i+(j%4<2?2:0))%4===0&&j%2===0)||(i+j)%9===0))col='#ffd23f';
+  K(col,i,j)});
+ /* ふち */
+ const d=x.getImageData(0,0,32,32),o=new Uint8ClampedArray(d.data);const A=(i,j)=>i>=0&&j>=0&&i<32&&j<32&&d.data[(j*32+i)*4+3]>0;
+ for(let j=0;j<32;j++)for(let i=0;i<32;i++)if(!A(i,j)&&(A(i-1,j)||A(i+1,j)||A(i,j-1)||A(i,j+1))){const k=(j*32+i)*4;o[k]=26;o[k+1]=16;o[k+2]=14;o[k+3]=255}
+ d.data.set(o);x.putImageData(d,0,0);K('#ffffff',12,10);K('#ffffff',11,12);K('#ffffff',12,11);
+ if(N===32)return c;const c2=mk(N,N);const y=c2.getContext('2d');y.imageSmoothingEnabled=false;y.drawImage(c,0,0,N,N);return c2};
+const EGGU={};window.eggImg=(r,sp)=>{const k=r+sp;return EGGU[k]||(EGGU[k]=eggC(r,sp).toDataURL())};
+
+/* ---------- ニワトリ ---------- */
+let HEN=null;window.henImg=()=>{if(HEN)return HEN;const c=mk(48,48),x=c.getContext('2d');const R=(col,X,Y,W,H)=>{x.fillStyle=col;x.fillRect(X,Y,W,H)};
+ const E=(col,cx,cy,rx,ry)=>{for(let dy=-ry;dy<=ry;dy++){const hw=Math.round(rx*Math.sqrt(1-(dy/ry)*(dy/ry)));R(col,cx-hw,cy+dy,hw*2,1)}};
+ R('#e0a030',17,40,3,6);R('#e0a030',27,40,3,6);R('#e0a030',14,45,8,1);R('#e0a030',24,45,8,1);
+ E('#fff8ec',23,30,16,12);E('#e8dcc4',19,34,10,6);E('#fff8ec',34,24,5,5);
+ E('#fff8ec',32,17,8,8);R('#e83a3a',28,8,3,4);R('#e83a3a',31,6,3,5);R('#e83a3a',34,8,3,4);R('#e83a3a',37,22,3,5);
+ R('#f0a020',39,16,6,3);R('#d88010',39,18,5,1);R('#1a1a1a',35,14,3,3);R('#fff',35,14,1,1);
+ R('#e8dcc4',12,26,9,10);R('#d8c8a8',12,34,9,2);
+ const d=x.getImageData(0,0,48,48),o=new Uint8ClampedArray(d.data);const A=(i,j)=>i>=0&&j>=0&&i<48&&j<48&&d.data[(j*48+i)*4+3]>0;
+ for(let j=0;j<48;j++)for(let i=0;i<48;i++)if(!A(i,j)&&(A(i-1,j)||A(i+1,j)||A(i,j-1)||A(i,j+1))){const k=(j*48+i)*4;o[k]=26;o[k+1]=16;o[k+2]=14;o[k+3]=255}
+ d.data.set(o);x.putImageData(d,0,0);HEN=c.toDataURL();return HEN};
+})();
 /* ---------- icons (16x16) ---------- */
 const ICON={
 thread:["................","................",".....oooooo.....","...oohbbhbboo...","..ohbbhbbbhbbo..","..obhbbbhbbbbo..",".obbbhbbbbhbbdo.",".obhbbbhbbbbbdo.",".obbbbbbhbbbbdo.",".obbhbbbbbbhbdo.","..obbbhbbbbbdo..","..obbbbbhbbddo..","...oobbbbddoo...",".....oooooo.....","................","................"],
@@ -1402,9 +1527,8 @@ const BLD=[
  {id:'stone2',n:'',x:17,y:7,w:3,h:3,dx:-1,ext:1},
  {id:'ench',n:'エンチャント',x:3,y:15,w:5,h:3,dx:5,ext:1},
  {id:'pet',n:'ペットショップ',x:21,y:15,w:6,h:3,dx:24,ext:1},
- {id:'jewel',n:'',x:12,y:15,w:5,h:3,dx:-1,ext:1},
  {id:'school',n:'関東学院',x:30,y:6,w:9,h:4,dx:34,ext:2}];
-const NPCS=[{id:'jw',x:17,y:18,dir:'down'},{id:'teacher',x:36,y:10,dir:'down'},{id:'smithy',x:24,y:8,dir:'down',deco:1},{id:'papa',x:12,y:10,dir:'down'},{id:'mama',x:18,y:10,dir:'down'},{id:'gacha',x:28,y:8,obj:1}];
+const NPCS=[{id:'teacher',x:36,y:10,dir:'down'},{id:'smithy',x:24,y:8,dir:'down',deco:1},{id:'papa',x:12,y:10,dir:'down'},{id:'mama',x:18,y:10,dir:'down'},{id:'gacha',x:28,y:8,obj:1}];
 const NPCM={mama:{id:'npc_ma',kind:'human',skin:'#f0c8a0',hair:'#5a3020',hs:2,shirt:'#e87a9a',pants:'#e87a9a',belt:'#ffffff',shoes:'#8a3a4a'},papa:{id:'npc_pa',kind:'human',skin:'#e8b890',hair:'#4a3020',hs:0,shirt:'#3a6a8a',pants:'#5a4a3a',belt:'#3a2a1a',shoes:'#2a2018'},kid1:{id:'npc_k1',kind:'human',skin:'#f0c8a0',hair:'#3a2410',hs:0,shirt:'#ff8a2a',pants:'#2a4a8a',belt:'#2a2a2a',shoes:'#e04040'},kid2:{id:'npc_k2',kind:'human',skin:'#e8b890',hair:'#1a1410',hs:2,shirt:'#ffe060',pants:'#e06a9a',belt:'#ffffff',shoes:'#4a4ad0'},teacher:{id:'npc_te',kind:'human',skin:'#f0c8a0',hair:'#1a1410',hs:2,shirt:'#2a3a6a',pants:'#2a3a6a',belt:'#f0f0f0',shoes:'#1a1a1a',robe:'#f0f0f0'},jw:{id:'npc_jw',kind:'human',skin:'#f2c9a0',hair:'#c8562a',hs:2,shirt:'#e85a8a',pants:'#e85a8a',belt:'#ffffff',shoes:'#7a2a3a',robe:'#ffffff'},
  smithy:{id:'npc_sm',kind:'human',skin:'#c98e5e',hair:'#3a2a1a',hs:0,shirt:'#7a5a3a',pants:'#3a3030',belt:'#2a1a10',shoes:'#2a1a10',armor:{col:'#4a3a2a',trim:'#2a1a10',st:'leather'},weapon:EW('ham','hammer','#8a8a94','#5a3a22')}};
 const TOWN=(()=>{const t=new Uint8Array(TW*THh);const set=(x,y,v)=>{if(x>=0&&y>=0&&x<TW&&y<THh)t[y*TW+x]=v};
@@ -1508,44 +1632,14 @@ const jwStage=()=>S.jw.q>=20?5:Math.min(4,Math.floor(S.jw.q/4));
 /* ---- town state ---- */
 let pet=null;
 function placePet(){if(!S.pet){pet=null;return}const ok=(x,y)=>mode==='town'?townWalk(x,y):isFloor(x,y);let q=[P.x,P.y];for(const[a,b]of[[0,1],[0,-1],[-1,0],[1,0]])if(ok(P.x+a,P.y+b)&&!(mode==='dun'&&(enemyAt(P.x+a,P.y+b)||(M.npc&&M.npc.x===P.x+a&&M.npc.y===P.y+b)))){q=[P.x+a,P.y+b];break}pet=newP(q[0],q[1],P.dir)}
-function enterTown(x=15,y=13,dir='down'){mode='town';M=null;run=null;P=newP(x,y,dir);placePet();show('world');fit();snapCam();hudTown();lbTown();$('#tr').style.display='';$('#mini').style.display='none';hud();music('town');setTimeout(loginBonus,400)}
+function enterTown(x=15,y=13,dir='down'){mode='town';M=null;run=null;P=newP(x,y,dir);placePet();show('world');fit();snapCam();hudTown();lbTown();$('#tr').style.display='';$('#mini').style.display='none';hud();music('town');setTimeout(loginBonus,400);setTimeout(eggTelop,1400)}
 function lbTown(){const l=$('#lb');l.className='lb';l.innerHTML=''}
 function hudTown(){$('#hL').innerHTML=lvBadge()+'はじまりの まち <span style="font-size:.7em;color:#cfe">'+SEASON_N[townClock().season]+' '+TOD_N[townClock().tod]+'</span>'+(S.title?` <span style="color:#ffd23f;font-size:.8em">〔${S.title}〕</span>`:'');$('#hpw').style.display='none';$('#hR').innerHTML=`<img src="${matImg('em')}" alt="">${S.em}　<img src="${matImg('herb')}" alt="">${S.herbs}　<img src="${coinImg()}" alt="">${S.gc}　<span class="solvec">⚔️ ${solvedN()}もん</span>`;eqBox()}
 function openBld(id){stopHold();
- if(id==='home')openPanel('じたく',home);else if(id==='smith')openPanel('かじや',smith);else if(id==='ench')openPanel('エンチャントの テント',ench);else if(id==='pet')openPanel('ペットショップ',petShop);else if(id==='jewel'||id==='jw')jewelTalk();else if(id==='teacher')teacherTalk();else if(id==='school'){openPanel('関東学院',school);music('kanto')}else if(id==='mama')mamaTalk();else if(id==='gacha')gachaTalk();else if(id==='papa'){papaSay='やぁ、どの アイテムが ひつようなんだい？';openPanel('ものしりな パパ',papaTalk)}else if(id==='kid1'||id==='kid2')kidTalk(KIDS.find(k=>k.id===id));
+ if(id==='home')openPanel('じたく',home);else if(id==='smith')openPanel('かじや',smith);else if(id==='ench')openPanel('エンチャントの テント',ench);else if(id==='pet')openPanel('ペットショップ',petShop);else if(id==='teacher')teacherTalk();else if(id==='school'){openPanel('関東学院',school);music('kanto')}else if(id==='mama')mamaTalk();else if(id==='gacha')gachaTalk();else if(id==='papa'){papaSay='やぁ、どの アイテムが ひつようなんだい？';openPanel('ものしりな パパ',papaTalk)}else if(id==='kid1'||id==='kid2')kidTalk(KIDS.find(k=>k.id===id));
  else if(id==='dun'){dialog(`<h3>どの ダンジョンに しますか？</h3><div style="display:grid;gap:10px;margin:10px 0"><button class="btn g" id="dsK" style="font-size:22px;padding:14px">かけざん　九九</button><button class="btn" disabled style="font-size:22px;padding:14px">わりざん　<small>（じゅんびちゅう）</small></button><button class="btn" disabled style="font-size:22px;padding:14px">ぶんすう　<small>（じゅんびちゅう）</small></button></div>`,[{t:'やめる'}]);$('#dsK').onclick=()=>{$('#modal').classList.remove('on');openBld('dun1')}}
  else if(id==='dun1'){const dl=daily(),ok=S.best>=dl.f-1;dialog(`<h3>ダンジョン</h3><p style="font-size:22px">ぼうけんを はじめますか？</p><div class="card" style="text-align:left"><b style="color:#ffd23f">きょうの おすすめ</b>：B${dl.f}Fから スタート　<b>${dl.n}</b><br><span class="note">${dl.d}${ok?'':`（B${dl.f-1}Fまで いくと えらべるよ）`}</span></div>${S.best>1?`<div class="sec" style="margin:8px 0 4px">いったことの ある かいから スタート</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:150px;overflow:auto">${Array.from({length:Math.min(S.best,10)},(_,i)=>i+1).map(f=>`<button class="btn ${f%10===0?'ng':''}" data-fl="${f}" style="min-width:64px;padding:8px 6px">B${f}F</button>`).join('')}</div>`:''}<p class="note">HP ${maxHP()} から スタート。10Fには ボスが いるよ！</p>`,[{t:'B1Fから',c:'g',fn:()=>openPanel('もちもの えらび',()=>packPanel(1,null))},...(ok?[{t:`おすすめ B${dl.f}F`,c:'y',fn:()=>openPanel('もちもの えらび',()=>packPanel(dl.f,dl))}]:[]),{t:'やめる'}]);
   $('#mBody').querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{$('#modal').classList.remove('on');const f=+b.dataset.fl;openPanel('もちもの えらび',()=>packPanel(f,null))})}}
-/* ---- jewel shop quest: 20 deliveries build the shop step by step ---- */
-const JW_REQ=[['zbone',5],['sbone',5],['sthread',4],['pbone',4],['sjelly',4],['hsand',4],['powder',4],['zskull',1],['dkelp',4],['cthread',4],['stooth',1],['viron',3],['seye',1],['ibone',4],['pgold',1],['parrow',4],['hamber',1],['wbone',4],['score',1],['zfang',1]];
-function jewelTalk(){const q=S.jw.q,np=`<img src="${portrait(NPCM.jw)}" alt="" style="width:120px;height:120px">`;
- if(!S.jw.met)return dialog(`${np}<h3>おねえさん</h3><p style="font-size:21px">ここに ほうせきてんを たてたいんだけど、てつだって くれない？</p>`,[{t:'はい',c:'g',fn:()=>{S.jw.met=true;save();sfx('happy');jewelTalk()}},{t:'いいえ',fn:()=>dialog(`${np}<p>そっか…。きが むいたら こえを かけてね！</p>`,[{t:'OK'}])}]);
- if(q>=20)return openPanel('ほうせきてん',jewelShop);
- const[k,n]=JW_REQ[q],have=S.mats[k]||0;
- dialog(`${np}<h3>ほうせきてん づくり ${q}/20</h3><div class="xpw"><i style="width:${q/20*100}%"></i></div><p style="font-size:20px">${q?'ありがとう！ すこしずつ できてきたよ。':'やったー！ ありがとう！'}<br>つぎは ${matName(k)} が ${n}こ ほしいな！</p><div class="loot"><span class="chip ${['','rare','epic'][rk(k)]} ${have<n?'short':''}"><img src="${matImg(k)}" alt="">${matName(k)} ${have}/${n}</span></div><p class="note">わたすと おれいに エメラルドを ${5+q}こ くれるよ</p>`,
-  [{t:'わたす',c:'y',dis:have<n,fn:()=>{S.mats[k]-=n;S.jw.q++;S.em+=5+q;save();sfx(S.jw.q>=20?'jajan':'happy');hud();
-    dialog(`${np}<h3>${S.jw.q>=20?'ほうせきてん かんせい！！':'たてものが すこし できた！'}</h3><p>${S.jw.q>=20?'ほんとうに ありがとう！ これからは ほうせきてんで レアそざいを うるね！':`エメラルドを ${4+S.jw.q}こ もらった！`}</p>`,[{t:'OK',c:'g'}])}},{t:'またこんど'}])}
-function jewelShop(){const pool=['zskull','stooth','seye','bhide','score','pgold'],price=25;
- $('#pBody').innerHTML=`<div class="pin"><div class="card rc"><img src="${portrait(NPCM.jw)}" alt=""><div><div class="nm">ほうせきてん</div><div class="note">いらっしゃいませ！ レアそざいを エメラルド ${price}こで うってるよ。</div></div><span class="emb"><img src="${matImg('em')}" alt="">${S.em}</span></div>
- ${pool.map(k=>`<div class="card rc"><img src="${matImg(k)}" alt=""><div><div class="nm">${matName(k)}</div><div class="note">もっている かず ${S.mats[k]||0}</div></div><button class="btn y" data-buy="${k}" ${S.em<price?'disabled':''}>${price}で かう</button></div>`).join('')}</div>`;
- $('#pBody').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{if(S.em<price)return;S.em-=price;S.mats[b.dataset.buy]=(S.mats[b.dataset.buy]||0)+1;save();sfx('get');jewelShop()})}
-/* ---- pet ---- */
-const PETN={snail:['','ちびカタツムリ','カタツムリ','おおカタツムリ','はねカタツムリ','カタツムリGOD'],iso:['','あかちゃんダンゴムシ','オカダンゴムシ','スカーレット','ゼブラダンゴムシ','アンバーダッキー']};let PET_N=PETN.snail;const PET_T=[0,0,1,6,16,36];
-const petStage=()=>{if(!S.pet)return 0;PET_N=PETN[S.pet.sp||'snail'];let s=1;for(let i=2;i<=5;i++)if(S.pet.feed>=PET_T[i])s=i;return s};
-function farmShop(){return`<div class="sec">のうじょうの うりもの</div><div class="card rc"><img src="${matImg('bread')}" alt=""><div><div class="nm">パン</div><div class="note">ダンジョンで おなかを 50% かいふく（いえに ${S.bread}こ）</div></div><button class="btn y" data-fb="bread" ${S.em<5?'disabled':''}>5で かう</button></div><div class="card rc"><img src="${matImg('herb')}" alt=""><div><div class="nm">やくそう</div><div class="note">HPを かいふく（いえに ${S.herbs}こ）</div></div><button class="btn y" data-fb="herb" ${S.em<8?'disabled':''}>8で かう</button></div>`}
-function farmBind(){$('#pBody').querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{const k=b.dataset.fb,c=k==='bread'?5:8;if(S.em<c)return;S.em-=c;k==='bread'?S.bread++:S.herbs++;save();sfx('get');petShop()})}
-function petShop(){const st=petStage();shopBg('pet');
- const other=!S.pet?null:(S.pet.sp==='iso'?'snail':'iso'),offo=S.petOff,SPN={snail:'カタツムリ',iso:'ダンゴムシ'};
- const buyCard=sp=>`<div class="card ghead"><img class="ghi" data-pst="1" data-psp="${sp}" src="${portrait(petModel(1,sp),'right')}" alt=""><div><div class="nm" style="font-size:26px">${PETN[sp][1]}</div><p>ぼうけんに ついてくる なかま！ ダンジョンの たからばこから でる <span class="r">ペットのエサ（R）</span>を あげると、どんどん しんかするよ。</p><p class="note">しんか：${PETN[sp].slice(1).join(' → ')}</p><button class="btn y" data-buy="${sp}" ${S.em<100?'disabled':''}>エメラルド 100で かう（いま ${S.em}）</button></div></div>`;
- const doBuy=sp=>{if(S.em<100)return;S.em-=100;if(S.pet)S.petOff=Object.assign(S.petOff||{},{[S.pet.sp||'snail']:S.pet});S.pet={feed:0,sp};save();sfx('jajan');placePet();petShop()};
- const bindBuy=()=>$('#pBody').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>doBuy(b.dataset.buy));
- if(!S.pet){$('#pBody').innerHTML=`<div class="pin">${buyCard('snail')}${buyCard('iso')}${farmShop()}</div>`;farmBind();bindBuy();return}
- const nx=st<5?PET_T[st+1]:0,pbase=PET_T[st],food=S.mats.petfood||0;
- $('#pBody').innerHTML=`<div class="pin"><div class="card ghead"><img class="ghi" data-pst="${st}" src="${portrait(petModel(st),'right')}" alt=""><div><div class="nm" style="font-size:26px">${PET_N[st]}</div><div class="note">しんか ${st} / 5</div>
-  ${st<5?`<div class="xpw"><i style="width:${Math.min(100,(S.pet.feed-pbase)/(nx-pbase)*100)}%"></i></div><div class="note">つぎの しんかまで エサ あと ${nx-S.pet.feed}こ</div>`:'<p class="lvup">さいごの すがた！ かみさまに なった！</p>'}
-  <div class="tog" style="margin-top:10px"><button class="btn y" id="feedB" ${food&&st<5?'':'disabled'}>エサを あげる（もっている ${food}）</button></div></div></div>
-  <div class="card"><div class="sec" style="margin:0 0 8px">しんかの ずかん</div><div class="loot">${[1,2,3,4,5].map(i=>`<div style="text-align:center"><img ${i<=st?`data-pst="${i}"`:''} src="${portrait(petModel(i),'right')}" alt="" style="width:96px;height:96px;${i>st?'filter:brightness(0);opacity:.4':''}"><div class="note">${i>st?'？？？':PET_N[i]}</div></div>`).join('')}</div></div>${offo&&offo[other]?`<div class="card ghead"><img class="ghi" src="${portrait(petModel(1,other),'right')}" alt=""><div><div class="nm">${SPN[other]}を もっている</div><div class="note">しんか ${(function(){let q=1;for(let i=2;i<=5;i++)if(offo[other].feed>=PET_T[i])q=i;return q})()} / 5</div><button class="btn y" id="swPet">${SPN[other]}と こうたい</button></div></div>`:buyCard(other)}${farmShop()}</div>`;farmBind();bindBuy();const sw=$('#swPet');if(sw)sw.onclick=()=>{const cur=S.pet;S.pet=S.petOff[other];S.petOff[cur.sp||'snail']=cur;delete S.petOff[other];save();sfx('get');placePet();petShop()};
- $('#feedB').onclick=()=>{if(!(S.mats.petfood>0))return;S.mats.petfood--;S.pet.feed++;const ns=petStage();save();if(ns>st){evolveFx(st,ns,petShop)}else{sfx('get');petShop()}}}
 /* ---- draw ---- */
 function drawTown(now){const W=cv.width,H=cv.height,{ox,oy,rp}=view(now);
  ctx.fillStyle='#2f6e1a';ctx.fillRect(0,0,W,H);
@@ -1621,6 +1715,76 @@ const BGD={};function shopBg(k){$('#pBody').classList.add('bg-'+k);if(BGD[k])ret
   floor=art(128,120,(x,P)=>{P('#1a1020',0,0,128,4);P('#5a2a6a',0,4,128,116);P('#ffd23f',0,10,128,3);P('#ffd23f',0,110,128,2);for(let i=0;i<128;i+=16){P('#7a3a8a',i+4,30,8,8);P('#c08a20',i+7,33,2,2);P('#7a3a8a',i+12,70,8,8)}})}
  const L=[[floor,'repeat-x','left bottom','256px 240px']];if(top)L.push([top,'repeat-x','center 8px','512px 240px']);
  const st=document.createElement('style');st.textContent=`#pBody.bg-${k}{background-image:${L.map(l=>`url(${l[0].toDataURL()})`).join(',')},linear-gradient(rgba(10,8,6,${dim}),rgba(10,8,6,${dim})),url(${wall.toDataURL()})!important;background-repeat:${L.map(l=>l[1]).join(',')},no-repeat,repeat!important;background-position:${L.map(l=>l[2]).join(',')},0 0,0 0!important;background-size:${L.map(l=>l[3]).join(',')},100% 100%,256px 256px!important;image-rendering:pixelated}`;document.head.appendChild(st)}
+/* ---------- ペット：たまご・ふか・なかま・あずかり ---------- */
+const PETSP={snail:{r:'n',nm:'カタツムリ',pat:'spots'},iso:{r:'n',nm:'ダンゴムシ',pat:'stripes'},spider:{r:'r',nm:'クモ',pat:'web'},dragon:{r:'e',nm:'ドラゴン',pat:'scale'}};
+const PETN={snail:['','ちびカタツムリ','カタツムリ','おおカタツムリ','はねカタツムリ','カタツムリGOD'],iso:['','あかちゃんダンゴムシ','オカダンゴムシ','スカーレット','ゼブラダンゴムシ','アンバーダッキー'],
+ spider:['','あかちゃんグモ','ハエトリグモ','ジョロウグモ','どくグモ','タランチュラ'],dragon:['','ドラゴンベビー','ドラゴンキッズ','ドラゴン','マスタードラゴン','レジェンドドラゴン']};
+let PET_N=PETN.snail;const PET_T=[0,0,1,6,16,36];
+const RAR={n:{nm:'N',q:300,c:'#d0d0d0'},r:{nm:'R',q:1000,c:'#6ab8ff'},e:{nm:'E',q:3000,c:'#c08aff'}},RORD=['n','r','e'];
+const EGG_PRICE=100,NEST_MAX=3,PARTY_MAX=2,STORE_MAX=10,FOSTER=20;
+const rollR=()=>{const x=Math.random();return x<.8?'n':x<.95?'r':'e'};
+const spOf=r=>Object.keys(PETSP).filter(k=>PETSP[k].r===r);
+const petStage=(p=S.pet)=>{if(!p)return 0;PET_N=PETN[p.sp||'snail'];let s=1;for(let i=2;i<=5;i++)if(p.feed>=PET_T[i])s=i;return s};
+const getP=id=>S.pets.find(p=>p.id===id)||null;
+function syncParty(){S.party=S.party.filter(id=>getP(id)&&!getP(id).pend).slice(0,PARTY_MAX);S.pet=getP(S.party[0]);S.pet2=getP(S.party[1])}
+function petInit(){S.pets=S.pets||[];S.party=S.party||[];S.eggs=S.eggs||[];S.pid=S.pid||1;
+ if(!S.petv2){const add=(sp,feed)=>{const p={id:S.pid++,sp:sp||'snail',r:'n',feed:feed||0};S.pets.push(p);return p};
+  if(S.pet){S.party.push(add(S.pet.sp,S.pet.feed).id)}
+  if(S.petOff)for(const[sp,q]of Object.entries(S.petOff))if(q)add(q.sp||sp,q.feed);
+  delete S.petOff;S.petv2=1}
+ syncParty()}
+petInit();
+const partyPets=()=>[S.pet,S.pet2].filter(Boolean);
+const storedPets=()=>S.pets.filter(p=>!S.party.includes(p.id)&&!p.pend);
+const nestEggs=()=>S.eggs.filter(e=>e.nest);
+const badge=r=>`<span class="rb" style="background:${RAR[r].c}">${RAR[r].nm}</span>`;
+/* バトルで せいかいするたびに、ふかちゅうの たまごが すすむ */
+function eggProg(){let rd=0;for(const e of S.eggs){if(!e.nest||e.ready)continue;e.prog++;if(e.prog>=e.need){e.ready=true;rd=1}}if(rd||(S.eggs.length&&S.eggs[0].prog%10===0))save()}
+function eggTelop(){if(mode!=='town'||!S.eggs.some(e=>e.ready))return;let t=$('#telop');if(!t){t=document.createElement('div');t.id='telop';document.body.appendChild(t)}
+ t.textContent='もうすぐ たまごが うまれそうだ！';t.className='';void t.offsetWidth;t.className='on';sfx('happy');setTimeout(()=>t.className='',4200)}
+/* ---- たまごを こうにゅう（ガチャ） ---- */
+function buyEgg(){if(S.em<EGG_PRICE||S.eggs.length>=10)return;S.em-=EGG_PRICE;const r=rollR(),sp=pick(spOf(r));const e={id:S.pid++,r,sp,need:RAR[r].q,prog:0,nest:false,ready:false};S.eggs.push(e);save();sfx('pipi');
+ dialog(`<div class="gch"><img class="sil" src="${eggImg(r,sp)}" alt=""><h3 id="gchT">どんな たまごかな…</h3></div>`,[]);
+ setTimeout(()=>{sfx('jajan');const full=nestEggs().length>=NEST_MAX;
+  dialog(`<div class="gch"><img class="glow-${r}" src="${eggImg(r,sp)}" alt=""><h3>${badge(r)}の たまごが でた！</h3><p style="font-size:21px">あと <b style="color:#ffd23f">${e.need}</b> もん とくと ふかするよ！</p><p style="font-size:21px">このまま ふかさせる？</p></div>`,
+   [{t:full?'ふかそうち いっぱい':'ふかさせる',c:'y',dis:full,fn:()=>{e.nest=true;save();petShop()}},{t:'あとで',fn:petShop}])},1700)}
+/* ---- ふか ---- */
+function hatchEgg(id){const e=S.eggs.find(q=>q.id===id);if(!e||!e.ready)return;if(partyPets().length>=PARTY_MAX&&storedPets().length>=STORE_MAX)return toast('ペットが いっぱいだよ。さとおやに だしてね');
+ const sparks=n=>Array.from({length:n},(_,i)=>`<i class="spk" style="left:${5+Math.random()*90}%;top:${5+Math.random()*90}%;animation-delay:${(Math.random()*1.2).toFixed(2)}s">✦</i>`).join('');
+ dialog(`<div class="gch hatch"><div class="spw">${sparks(10)}</div><img class="shk glow-${e.r}" src="${eggImg(e.r,e.sp)}" alt=""><h3>…うまれる！</h3></div>`,[]);sfx('pipi');
+ setTimeout(()=>sfx('pipi',1.3),600);setTimeout(()=>sfx('pipi',1.6),1100);
+ setTimeout(()=>{const r2=rollR(),up=RORD.indexOf(r2)>RORD.indexOf(e.r);let r=e.r,sp=e.sp;if(up){r=r2;sp=pick(spOf(r2))}
+  const fin=()=>{const p={id:e.id,sp,r,feed:0,pend:1};S.eggs=S.eggs.filter(q=>q!==e);S.pets.push(p);save();sfx('jajan');hatchPick(p,up)};
+  if(up){dialog(`<div class="gch hatch"><div class="spw">${sparks(40)}</div><img class="shk glow-big glow-${r2}" src="${eggImg(r2,sp)}" alt=""><h3 style="color:#ffd23f;font-size:34px">レアリティ アップ！！</h3><p>${badge(e.r)} → ${badge(r2)}</p></div>`,[]);sfx('jajan');setTimeout(fin,2300)}else fin()},1900)}
+function hatchPick(p,up){const nm=PETN[p.sp][1],can2=partyPets().length<PARTY_MAX,canS=storedPets().length<STORE_MAX;
+ const btns=[];if(can2)btns.push({t:'つれていく',c:'y',fn:()=>{delete p.pend;S.party.push(p.id);syncParty();save();placePet();petShop()}});
+ if(canS)btns.push({t:'あずける',fn:()=>{delete p.pend;save();syncParty();petShop()}});
+ if(!btns.length)btns.push({t:`さとおやに だす（+${FOSTER}）`,c:'y',fn:()=>{S.em+=FOSTER;S.pets=S.pets.filter(q=>q!==p);save();petShop()}});
+ dialog(`<div class="gch hatch"><div class="spw">${Array.from({length:up?30:12},(_,i)=>`<i class="spk" style="left:${5+Math.random()*90}%;top:${5+Math.random()*90}%;animation-delay:${(Math.random()*1.2).toFixed(2)}s">✦</i>`).join('')}</div><img class="born glow-${p.r}" src="${portrait(petModel(1,p.sp),'right')}" alt="" style="width:160px;height:160px"><h3>${badge(p.r)} ${nm} が うまれた！</h3><p style="font-size:20px">${can2?'いっしょに つれていく？':canS?'あずけておく？':'いっぱいなので さとおやに だすよ'}</p></div>`,btns)}
+function releasePet(id){const p=getP(id);if(!p)return;dialog(`<div class="gch"><img src="${portrait(petModel(petStage(p),p.sp),'right')}" alt="" style="width:120px;height:120px"><h3>${PETN[p.sp][petStage(p)]} を さとおやに だす？</h3><p style="font-size:20px">エメラルドを ${FOSTER}まい もらえるよ。もう あえないよ。</p></div>`,
+ [{t:`だす（+${FOSTER}）`,c:'y',fn:()=>{S.em+=FOSTER;S.pets=S.pets.filter(q=>q!==p);syncParty();save();sfx('get');placePet();petShop()}},{t:'やめる'}])}
+/* ---- ペットショップ ---- */
+function petShop(){shopBg('pet');syncParty();const pend=S.pets.find(p=>p.pend);if(pend)setTimeout(()=>hatchPick(pend,0),50);
+ const eggCard=e=>`<div class="card egc"><img src="${eggImg(e.r,e.sp)}" alt="" class="${e.ready?'shk':''}"><div class="mid"><div class="nm">${badge(e.r)} たまご</div>${e.nest?(e.ready?'<div class="note" style="color:#ffd23f">もうすぐ うまれそう！</div>':`<div class="xpw"><i style="width:${Math.min(100,e.prog/e.need*100)}%"></i></div><div class="note">あと ${e.need-e.prog} もん</div>`):'<div class="note">まだ ふかさせていない</div>'}</div>${e.nest?(e.ready?`<button class="btn y" data-hatch="${e.id}">うまれる！</button>`:''):`<button class="btn" data-nest="${e.id}" ${nestEggs().length>=NEST_MAX?'disabled':''}>ふかさせる</button>`}</div>`;
+ const petCard=(p,inParty)=>{const st=petStage(p),food=S.mats.petfood||0,nx=st<5?PET_T[st+1]:0,pb=PET_T[st];
+  return`<div class="card pc"><img data-pst="${st}" data-psp="${p.sp}" src="${portrait(petModel(st,p.sp),'right')}" alt=""><div class="mid"><div class="nm">${badge(p.r)} ${PETN[p.sp][st]}</div>${st<5?`<div class="xpw"><i style="width:${Math.min(100,(p.feed-pb)/(nx-pb)*100)}%"></i></div><div class="note">しんかまで エサ あと ${nx-p.feed}こ</div>`:'<div class="note" style="color:#ffd23f">さいごの すがた！</div>'}</div>
+  <div class="bt">${inParty?`<button class="btn y" data-feed="${p.id}" ${food&&st<5?'':'disabled'}>エサ（${food}）</button><button class="btn" data-keep="${p.id}">あずける</button>`:`<button class="btn y" data-take="${p.id}" ${partyPets().length>=PARTY_MAX?'disabled':''}>つれていく</button>`}<button class="btn" data-rel="${p.id}">さとおや</button></div></div>`};
+ const nest=nestEggs(),bag=S.eggs.filter(e=>!e.nest),stored=storedPets();
+ $('#pBody').innerHTML=`<div class="pin">
+  <div class="card henc"><img src="${henImg()}" alt=""><div><p style="font-size:21px;line-height:1.5">いらっしゃい！ ここでは ペットの たまごを かったり、ふかさせたり できるよ。</p>
+   <button class="btn y" id="buyE" ${S.em<EGG_PRICE||S.eggs.length>=10?'disabled':''}>たまごを こうにゅう　<img src="${matImg('em')}" alt="" style="width:22px;height:22px;vertical-align:-4px"> ${EGG_PRICE}</button><div class="note">もっている エメラルド ${S.em}</div></div></div>
+  <div class="sec">ふかちゅう ${nest.length} / ${NEST_MAX}</div>${nest.length?nest.map(eggCard).join(''):'<div class="card note">ふかちゅうの たまごは ないよ</div>'}
+  ${bag.length?`<div class="sec">もっている たまご</div>${bag.map(eggCard).join('')}`:''}
+  <div class="sec">いっしょに いく なかま ${partyPets().length} / ${PARTY_MAX}</div>${partyPets().length?partyPets().map(p=>petCard(p,1)).join(''):'<div class="card note">なかまが いないよ</div>'}
+  <div class="sec">あずけている ペット ${stored.length} / ${STORE_MAX}</div>${stored.length?stored.map(p=>petCard(p,0)).join(''):'<div class="card note">あずけている ペットは いないよ</div>'}
+  </div>`;
+ const B=$('#pBody');B.querySelector('#buyE').onclick=buyEgg;
+ B.querySelectorAll('[data-nest]').forEach(b=>b.onclick=()=>{const e=S.eggs.find(q=>q.id===+b.dataset.nest);if(e&&nestEggs().length<NEST_MAX){e.nest=true;save();sfx('get');petShop()}});
+ B.querySelectorAll('[data-hatch]').forEach(b=>b.onclick=()=>hatchEgg(+b.dataset.hatch));
+ B.querySelectorAll('[data-feed]').forEach(b=>b.onclick=()=>{const p=getP(+b.dataset.feed);if(!p||!(S.mats.petfood>0))return;const st=petStage(p);S.mats.petfood--;p.feed++;const ns=petStage(p);save();if(ns>st)evolveFx(st,ns,petShop,p.sp);else{sfx('get');petShop()}});
+ B.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{if(storedPets().length>=STORE_MAX)return toast('あずけるのが いっぱいだよ');S.party=S.party.filter(i=>i!==+b.dataset.keep);syncParty();save();placePet();petShop()});
+ B.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{if(partyPets().length>=PARTY_MAX)return;S.party.push(+b.dataset.take);syncParty();save();placePet();petShop()});
+ B.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>releasePet(+b.dataset.rel))}
 /* ---------- login bonus / daily dungeon / pack / school / zukan ---------- */
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const DAILY=[{n:'レアそざいの日',d:'レアそざいが でやすい（+5%）',e:{rare:.05}},{n:'エメラルドの日',d:'てきが エメラルドを おとす（30%）',e:{em:.3}},{n:'けいけんち2ばいの日',d:'そうびの スキルけいけんちが 2ばい',e:{xpx:2}},{n:'たからばこの日',d:'フロアに たからばこが 1こ ふえる',e:{},chest:1},{n:'ドロップの日',d:'てきが そざいを おとしやすい（+20%）',e:{drop:.2}}];
@@ -2147,7 +2311,7 @@ function bagDialog(){if(busy()&&!$('#modal').classList.contains('on'))return;con
  $('#mBody').querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{const k=b.dataset.drop;if(bagArm!==k){bagArm=k;bagDialog();return}run.bag[k]--;if(!run.bag[k])delete run.bag[k];bagArm='';hud();bagDialog()})}
 /* ---------- battle (one shared timer per battle) ---------- */
 const limOf=e=>{const h=1-EF().haste;return Math.round((e.oni?6000:e.metal?3000:e.bomb?5000:e.boss?6000+EF().time*200:e.fast?Math.max(4000,(S.set.time+EF().time)*350):(S.set.time+EF().time)*500)*(e.metal||e.bomb?1:h))};
-function fxReset(){const img=$('#enImg');img.classList.remove('hit','frz','elunge');['#heroImg','#petImg'].forEach(k=>$(k).classList.remove('lunge','guard','hurtA'));$('#pop').classList.remove('on');$('#slash').classList.remove('on');$('#bat').classList.remove('hurt','boom','zap')}
+function fxReset(){const img=$('#enImg');img.classList.remove('hit','frz','elunge');['#heroImg','#petImg','#ally3'].forEach(k=>$(k).classList.remove('lunge','guard','hurtA'));$('#pop').classList.remove('on');$('#slash').classList.remove('on');$('#bat').classList.remove('hurt','boom','zap')}
 function startBattle(e){if(B)return;stopHold();fxReset();const lim=limOf(e);B={e,q:null,lock:true,streak:0,raf:0,lim,left:lim,run0:0,q0:0,que:[],got:{},ups:[],kills:[],calls:0,qn:0,em:0};
  if(run.floor>=8&&!e.boss&&!e.metal&&!e.oni&&Math.random()<.35){B.que.push(mkEnemy(rollTypeNoMetal(run.floor),run.floor,e))}
  music(e.boss?'boss':'battle');if(e.boss)sfx('roar');$('#bat').classList.add('on');$('#bat').classList.toggle('bossb',!!e.boss);sceneSet();showFoe();
@@ -2185,7 +2349,7 @@ function answer(v,btn){if(!B||B.lock)return;const fast=performance.now()-B.q0<cr
  if(ok&&e.oni)return oniHit(fast);
  if(ok&&e.mama)return mamaHit(fast);
  const ef=EF();
- if(ok){B.streak++;let d=atkV()*(fast?1.5:1)*(1+Math.min(B.streak-1,5)*.1);d=Math.max(1,Math.round(d)+ef.fire-e.def)+ef.mag;let th=0;if(ef.thCh&&Math.random()<ef.thCh){th=ef.thDmg;d+=th}
+ if(ok){eggProg();B.streak++;let d=atkV()*(fast?1.5:1)*(1+Math.min(B.streak-1,5)*.1);d=Math.max(1,Math.round(d)+ef.fire-e.def)+ef.mag;let th=0;if(ef.thCh&&Math.random()<ef.thCh){th=ef.thDmg;d+=th}
   if(e.metal)d=e.hp;if(e.boss){d=th?2:1;B.left=B.lim}const pa=e.metal?0:petAssist();e.hp-=d+pa;if(ef.burn)e.burning=1;if(ef.psn)e.poisoned=1;
   heroAtk(d,fast,th);if(pa)setTimeout(()=>petAtk(pa),520);
   if(th){setTimeout(()=>{if(!B)return;sfx('zap');const bt=$('#bat');bt.classList.remove('zap');void bt.offsetWidth;bt.classList.add('zap')},250)}
@@ -2281,13 +2445,16 @@ let PETIV=0,bpF=0;
 function sceneSet(){const T=run&&run.mama?DOJO:THEMES[(M&&M.th!=null)?M.th:themeOf(run.floor)];
  $('#arena').style.backgroundImage=`url(${batBg(T)})`;
  const hi=$('#heroImg');hi.src=portrait(heroModel(),'left');hi.className='';
- const pi=$('#petImg');clearInterval(PETIV);pi.className='';
- if(S.pet&&!(run&&run.mama)){const st=petStage();bpF=0;pi.src=portrait(petModel(st),'left');PETIV=setInterval(()=>{if(!B){clearInterval(PETIV);return}bpF^=1;pi.src=portrait(petModel(petStage()),'left',bpF)},1000)}else pi.removeAttribute('src')}
+ clearInterval(PETIV);bpF=0;const SL=['#petImg','#ally3'],PP=run&&run.mama?[]:partyPets();
+ SL.forEach((k,i)=>{const el=$(k);el.className='';const p=PP[i];if(p)el.src=portrait(petModel(petStage(p),p.sp),'left');else el.removeAttribute('src')});
+ if(PP.length)PETIV=setInterval(()=>{if(!B){clearInterval(PETIV);return}bpF^=1;SL.forEach((k,i)=>{const p=PP[i];if(p)$(k).src=portrait(petModel(petStage(p),p.sp),'left',bpF)})},1000)}
 /* pet assist: guard chance, extra attack chance and damage grow with the pet's stage */
 const PETF={guard:[0,.10,.15,.20,.30,.40],atk:[0,.15,.25,.35,.50,.70],dmg:[0,1,1,2,2,3]};
 const petOn=()=>!!(S.pet&&B&&run&&!B.e.mama&&!run.mama);
-const petGuard=()=>petOn()&&Math.random()<PETF.guard[petStage()];
-const petAssist=()=>petOn()&&Math.random()<PETF.atk[petStage()]?PETF.dmg[petStage()]:0;
+const PRB={n:{a:1,d:0},r:{a:1.2,d:0},e:{a:1.4,d:1}};
+let PAI=[],PGI=0;
+const petGuard=()=>{if(!petOn())return false;const L=partyPets(),w=L.map(p=>PETF.guard[petStage(p)]*(PRB[p.r||'n'].a)),t=w.reduce((a,b)=>a+b,0);if(Math.random()<Math.min(.5,t)){PGI=Math.random()*t<w[0]?0:1;if(!L[PGI])PGI=0;return true}return false};
+const petAssist=()=>{if(!petOn())return 0;let d=0;PAI=[];partyPets().forEach((p,i)=>{const st=petStage(p),b=PRB[p.r||'n'];if(Math.random()<Math.min(.9,PETF.atk[st]*b.a)){d+=PETF.dmg[st]+b.d;PAI.push(i)}});return d};
 /* effects canvas */
 const AF=[];let AFon=0;
 function afxAdd(dur,draw,delay=0){AF.push({t0:performance.now()+delay,dur,draw});if(!AFon){AFon=1;requestAnimationFrame(afxLoop)}}
@@ -2311,9 +2478,9 @@ function weaponFx(t,col,crit){const g=afxTarget(),k=crit?1.35:1,L=g.s*.95*k,W='#
 function heroAtk(d,fast,th){const hi=$('#heroImg'),w=Wp();hi.classList.remove('lunge','hurtA');void hi.offsetWidth;hi.classList.add('lunge');
  {const T=[[0,11],[110,12],[190,13],[290,14],[430,0]];T.forEach(([t,f])=>setTimeout(()=>{if(!B)return;hi.src=f?portrait(heroModel(),'left',f):portrait(heroModel(),'left')},t))}
  setTimeout(()=>{if(!B)return;const img=$('#enImg');img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('hit');pop(d,th?'#ffe040':fast?'#ffd23f':'#fff');sfx('slash');weaponFx(w.t||'sword',w.col||'#ffffff',fast)},210)}
-function petAtk(n){const pi=$('#petImg');pi.classList.remove('lunge','guard');void pi.offsetWidth;pi.classList.add('lunge');
+function petAtk(n){for(const i of PAI){const pi=$(i?'#ally3':'#petImg');pi.classList.remove('lunge','guard');void pi.offsetWidth;pi.classList.add('lunge')}
  setTimeout(()=>{if(!B)return;const img=$('#enImg');img.classList.remove('hit');void img.offsetWidth;img.classList.add('hit');pop('+'+n,'#8aff8a','52%','34%');sfx('slash');const g=afxTarget();afxAdd(380,(x,p)=>{for(let i=0;i<3;i++){seg(x,[g.x-g.s*.3,g.y-g.s*.2+i*10],[g.x+g.s*.3,g.y+g.s*.1+i*10],Math.min(1,p/.4),7*(1-p),`rgba(255,255,255,${1-p})`)}});parts(g.x,g.y,['#8aff8a','#ffffff','#ff9ad0'],10,6,.2,480,4)},230)}
-function petGuardFx(){const pi=$('#petImg'),hi=$('#heroImg'),img=$('#enImg');img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('elunge');pi.classList.remove('lunge','guard');void pi.offsetWidth;pi.classList.add('guard');
+function petGuardFx(){const pi=$(PGI?'#ally3':'#petImg'),hi=$('#heroImg'),img=$('#enImg');img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('elunge');pi.classList.remove('lunge','guard');void pi.offsetWidth;pi.classList.add('guard');
  setTimeout(()=>{if(!B)return;sfx('poof');pop('かばった！','#8aff8a','62%','24%');const a=$('#arena').getBoundingClientRect(),r=pi.getBoundingClientRect();parts(r.left-a.left+r.width/2,r.top-a.top+r.height/2,['#ffffff','#8aff8a'],12,6,.3,500,4)},250)}
 function heroHurtFx(){const hi=$('#heroImg'),img=$('#enImg');if(!img.classList.contains('frz')){img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('elunge')}setTimeout(()=>{hi.classList.remove('lunge','hurtA');void hi.offsetWidth;hi.classList.add('hurtA')},230)}
 /* typed answers */
@@ -2325,12 +2492,12 @@ function typePad(box,q,onChange,onDone){const len=String(q.ans).length;let s='',
  PADK=e=>{if(/^[0-9]$/.test(e.key))push(e.key);else if(e.key==='Backspace')push('b')};onChange('')}
 const padShow=(q,s)=>`${q.s||q.a+' × '+q.b} = <span class="cur">${s.padEnd(String(q.ans).length,'＿')}</span>`;
 /* evolution screen */
-function evolveFx(a,b,cb){const el=$('#evo'),im=$('#evI'),ok=$('#evOk'),cv=$('#evoc');el.classList.add('on');el.classList.remove('go');im.className='';im.src=portrait(petModel(a),'right');$('#evT').textContent='…おや？ ようすが…';$('#evN').textContent=PET_N[a];ok.classList.remove('show');
+function evolveFx(a,b,cb,sp){sp=sp||(S.pet&&S.pet.sp)||'snail';PET_N=PETN[sp];const PM=st=>petModel(st,sp);const el=$('#evo'),im=$('#evI'),ok=$('#evOk'),cv=$('#evoc');el.classList.add('on');el.classList.remove('go');im.className='';im.src=portrait(PM(a),'right');$('#evT').textContent='…おや？ ようすが…';$('#evN').textContent=PET_N[a];ok.classList.remove('show');
  cv.width=innerWidth;cv.height=innerHeight;const x=cv.getContext('2d');let on=1,mode=0;const P=[];
  setTimeout(()=>{el.classList.add('go');im.classList.add('charge');mode=1},350);
  for(let i=0;i<6;i++)setTimeout(()=>on&&sfx('pipi',1+i*.18),500+i*330);
  setTimeout(()=>{if(!on)return;const f=$('#evF');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');sfx('jajan');mode=2;for(let i=0;i<90;i++){const an=Math.random()*6.28,s=3+Math.random()*9;P.push({x:cv.width/2,y:cv.height*.45,vx:Math.cos(an)*s,vy:Math.sin(an)*s,l:1,c:['#fff','#ffe9a0','#ffd23f','#ff9ad0','#8ae0ff'][i%5],z:3+Math.random()*5})}},2700);
- setTimeout(()=>{if(!on)return;im.className='';im.src=portrait(petModel(b),'right');void im.offsetWidth;im.classList.add('born');$('#evT').textContent='しんか した！！';$('#evN').innerHTML=`${PET_N[a]} → <b style="color:#ffd23f">${PET_N[b]}</b>`},2850);
+ setTimeout(()=>{if(!on)return;im.className='';im.src=portrait(PM(b),'right');void im.offsetWidth;im.classList.add('born');$('#evT').textContent='しんか した！！';$('#evN').innerHTML=`${PET_N[a]} → <b style="color:#ffd23f">${PET_N[b]}</b>`},2850);
  setTimeout(()=>on&&ok.classList.add('show'),4300);
  const loop=()=>{if(!on)return;x.clearRect(0,0,cv.width,cv.height);if(mode===1&&Math.random()<.6)P.push({x:cv.width/2+(Math.random()-.5)*cv.width*.5,y:cv.height*.8,vx:0,vy:-2-Math.random()*3,l:1,c:'#ffe9a0',z:3});
   if(mode===2&&Math.random()<.5)P.push({x:cv.width/2+(Math.random()-.5)*240,y:cv.height*.5+(Math.random()-.5)*120,vx:0,vy:-1,l:1,c:'#fff',z:3});
