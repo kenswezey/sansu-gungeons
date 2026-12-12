@@ -423,7 +423,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v165</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v166</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -2406,7 +2406,7 @@ function answer(v,btn){if(!B||B.lock)return;const fast=performance.now()-B.q0<cr
   if(e.metal)d=e.hp;if(e.boss){d=th?2:1;B.left=B.lim}const pa=e.metal?0:petAssist();e.hp-=d+pa;if(ef.burn)e.burning=1;if(ef.psn)e.poisoned=1;
   heroAtk(d,fast,th);setTimeout(()=>dmgPop(d+pa,fast),200);if(pa)setTimeout(()=>petPhase(pa),900);
   if(th){setTimeout(()=>{if(!B)return;sfx('zap');const bt=$('#bat');bt.classList.remove('zap');void bt.offsetWidth;bt.classList.add('zap')},250)}
-  $('#bmsg').innerHTML=`ズバッ！ ${fast?'<b style="color:#ffd23f">はやい！クリティカル！</b> ':''}${th?'<b style="color:#ffe040">かみなり！ </b>':''}${ef.fire&&!e.boss?' <span style="color:#ff7a2a">（ほのお+'+ef.fire+'）</span>':''}${ef.mag&&!e.boss?' <span style="color:#c08aff">（まほう+'+ef.mag+'）</span>':''}${e.boss?` <span class="note">（あと ${Math.max(0,e.hp)}もん）</span>`:''}${e.def?` <span class="note">（ぼうぎょ −${e.def}）</span>`:''}`;bhud();
+  $('#bmsg').innerHTML=`ズバッ！ ${fast?'<b style="color:#ffd23f">はやい！クリティカル！</b>':''}${e.boss?` <span class="note">（あと ${Math.max(0,e.hp)}もん）</span>`:''}`;bhud();
   setTimeout(e.hp<=0?win:nextQ,(th?1400:1100)+(pa?1300:0))}
  else{B.streak=0;B.left=B.lim;
   if(ef.freeze&&Math.random()<ef.freeze){$('#enImg').classList.add('frz');sfx('ng');$('#bmsg').innerHTML=`${v===null?'じかんぎれ！':'ざんねん！'} こたえは <b style="color:#ffd23f;font-size:26px">${q.s} = ${q.ans}</b><br><b style="color:#8ad0ff">${e.nm}は こおりで うごけない！</b>`;setTimeout(()=>{if(B)drawTimer(B.left)},600);setTimeout(nextQ,2100);return}
