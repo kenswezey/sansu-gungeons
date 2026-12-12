@@ -306,25 +306,25 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media (max-height:480px) and (orientation:landscape){
 .hud{padding:3px 8px;font-size:14px}.btop{padding:3px 10px 0}.btop .nm{font-size:16px;margin-bottom:2px}.arena{min-height:60px}.qq{font-size:32px}.tline{margin:2px 0}.bmsg{font-size:13px;min-height:1.6em}.ans{grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 10px}.ans .btn{min-height:44px;font-size:26px}.bbot{padding:2px 10px 4px}
 }
-/* FF6風：ゆかの あしもと基準で ならべる（ちへいせん=アリーナの55%）
-   なかま：うしろ(右上) / ま中 / まえ(左下)の3スロット。キャラは かたむけて ななめに。 */
+/* FF6風：あしもと(feet)の たて位置%を スロットごとに きめる。ちへいせんは 18%。
+   --h=キャラの大きさ、 bottom = 100% - feet - .29*h（はこの したの よはく分） */
 #allies{left:0;top:0;right:auto;bottom:auto;width:100%;height:100%;display:block}
-#heroImg,#petImg,#ally3{position:absolute;aspect-ratio:1;object-fit:contain;max-width:none;margin:0;width:auto;translate:-50% 0}
-#heroImg{left:72%;bottom:9.6%;height:36%;max-height:none}
-#petImg{left:86%;bottom:22.7%;height:32%;max-height:none}
-#ally3{left:58%;bottom:1.5%;height:38%;max-height:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4))}
+#heroImg,#petImg,#ally3,#enImg,#en2 img{position:absolute;aspect-ratio:1;object-fit:contain;max-width:none;max-height:none;margin:0;width:auto;translate:-50% 0;height:var(--h)}
+#ally3{filter:drop-shadow(0 6px 0 rgba(0,0,0,.4))}
 #ally3:not([src]),#ally3[src='']{display:none}
+.sB{--h:min(34%,24vw)}.sA{--h:min(30%,21vw)}.sC{--h:min(38%,27vw)}
+#petImg{--h:min(30%,21vw);left:88%;bottom:calc(45% - .29*var(--h))}
+#heroImg{--h:min(34%,24vw);left:78%;bottom:calc(27% - .29*var(--h))}
+#ally3{--h:min(38%,27vw);left:68%;bottom:calc(9% - .29*var(--h))}
 #ew{left:0;top:0;width:100%;height:100%;bottom:auto;display:block;pointer-events:none}
-#enImg,#en2 img{position:absolute;aspect-ratio:1;object-fit:contain;max-width:none;max-height:none;width:auto;translate:-50% 0}
-#enImg{left:26%;bottom:8%;height:44%}
-#ew.two #enImg{left:16%;bottom:23.3%;height:30%}
-#ew.two #en2 img:nth-child(1){left:36%;bottom:1%;height:38%}
-#ew.two #enImg,#ew.two #en2 img,#ew.three #enImg,#ew.three #en2 img{max-height:none;max-width:none}
-#ew.three #enImg{left:14%;bottom:23.3%;height:30%}
-#ew.three #en2 img:nth-child(1){left:27%;bottom:12.1%;height:34%}
-#ew.three #en2 img:nth-child(2){left:40%;bottom:1%;height:38%}
-#enImg.boss{max-height:none;height:70%;left:28%}
-@media (max-width:600px){.arena{min-height:170px}#heroImg{left:72%;bottom:13.6%;height:min(29%,24vw)}#petImg{left:88%;bottom:24.5%;height:min(26%,21vw)}#ally3{left:56%;bottom:2.7%;height:min(32%,27vw)}#enImg{left:25%;bottom:12%;height:min(38%,32vw)}#ew.two #enImg{left:14%;bottom:24.5%;height:min(26%,21vw)}#ew.two #en2 img:nth-child(1){left:36%;bottom:2.7%;height:min(32%,27vw)}#ew.three #enImg{left:12%;bottom:24.5%;height:min(26%,21vw)}#ew.three #en2 img:nth-child(1){left:26%;bottom:13.6%;height:min(29%,24vw)}#ew.three #en2 img:nth-child(2){left:40%;bottom:2.7%;height:min(32%,27vw)}#enImg.boss{height:min(62%,52vw);left:27%}}
+#enImg{--h:min(44%,34vw);left:24%;bottom:calc(27% - .29*var(--h))}
+#ew.two #enImg{--h:min(30%,21vw);left:10%;bottom:calc(45% - .29*var(--h))}
+#ew.two #en2 img:nth-child(1){--h:min(38%,27vw);left:28%;bottom:calc(9% - .29*var(--h))}
+#ew.three #enImg{--h:min(30%,21vw);left:10%;bottom:calc(45% - .29*var(--h))}
+#ew.three #en2 img:nth-child(1){--h:min(34%,24vw);left:19%;bottom:calc(27% - .29*var(--h))}
+#ew.three #en2 img:nth-child(2){--h:min(38%,27vw);left:28%;bottom:calc(9% - .29*var(--h))}
+#enImg.boss{--h:min(62%,52vw);left:24%;bottom:calc(25% - .29*var(--h))}
+@media (max-width:600px){.arena{min-height:170px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #fxR{position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;opacity:0;transition:opacity .35s;pointer-events:none;mix-blend-mode:screen;animation:spin 45s linear infinite;--rc:rgba(255,255,255,.07);background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 30deg)}
@@ -2126,15 +2126,15 @@ document.addEventListener('click',ev=>{if(!ev.target.closest||!ev.target.closest
 /* ---------- battle scene: themed background, hero + pet on the right, weapon effects, pet help ---------- */
 const BBG={};
 const DOJO={id:'dojo',wall:'#d8c8a8',mort:'#b09870',floor:'#a8723c',fl2:'#b88248',acc:'#c84040',light:'#ffe0a0',dark:'#2a1a10'};
-function batBg(T){if(BBG[T.id])return BBG[T.id];const W=200,H=112,hz=62,c=mk(W,H),x=c.getContext('2d'),R=rng(T.id.length*31+T.id.charCodeAt(0));
+function batBg(T){if(BBG[T.id])return BBG[T.id];const W=200,H=112,hz=20,c=mk(W,H),x=c.getContext('2d'),R=rng(T.id.length*31+T.id.charCodeAt(0));
  const P=(col,X,Y,w=1,h=1)=>{x.fillStyle=col;x.fillRect(Math.round(X),Math.round(Y),Math.round(w),Math.round(h))};
  for(let j=0;j<hz;j+=8){const off=(j/8%2)*10;for(let i=-10;i<W;i+=20){const r=R();P(r<.3?lt(T.wall,.07):r<.55?dk(T.wall,.1):T.wall,i+off,j,19,7)}P(T.mort,0,j+7,W,1);for(let i=-10;i<W;i+=20)P(T.mort,i+off+19,j,1,8)}
  let g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,.08)');x.fillStyle=g;x.fillRect(0,0,W,hz);
  P(T.floor,0,hz,W,H-hz);
- const RB=[0,.1,.22,.37,.55,.77,1];for(let k=0;k<6;k++){const ya=hz+(H-hz)*RB[k],yb=hz+(H-hz)*RB[k+1];x.fillStyle=k%2?T.fl2:T.floor;x.fillRect(0,Math.round(ya),W,Math.ceil(yb-ya))}
+ const RB=[0,.06,.14,.25,.4,.58,.78,1];for(let k=0;k<7;k++){const ya=hz+(H-hz)*RB[k],yb=hz+(H-hz)*RB[k+1];x.fillStyle=k%2?T.fl2:T.floor;x.fillRect(0,Math.round(ya),W,Math.ceil(yb-ya))}
  x.strokeStyle=T.mort;x.globalAlpha=.45;x.lineWidth=1;for(let i=-7;i<=7;i++){x.beginPath();x.moveTo(W/2+i*9,hz);x.lineTo(W/2+i*40,H);x.stroke()}x.globalAlpha=1;
  P(dk(T.wall,.55),0,hz-1,W,2);
- const torch=X=>{P('#2a1a10',X-1,24,2,10);P('#4a3a2a',X-2,23,4,2);P(T.light,X-2,17,4,6);P('#fff0b0',X-1,19,2,4);const gl=x.createRadialGradient(X,22,0,X,22,38);gl.addColorStop(0,T.light+'66');gl.addColorStop(1,T.light+'00');x.fillStyle=gl;x.fillRect(X-40,0,80,70)};
+ const torch=X=>{P('#2a1a10',X-1,12,2,7);P('#4a3a2a',X-2,11,4,2);P(T.light,X-2,5,4,6);P('#fff0b0',X-1,7,2,4);const gl=x.createRadialGradient(X,10,0,X,10,34);gl.addColorStop(0,T.light+'66');gl.addColorStop(1,T.light+'00');x.fillStyle=gl;x.fillRect(X-40,0,80,50)};
  const id=T.id;
  if(id==='moss'){torch(34);torch(W-34);for(let i=0;i<9;i++){const X=10+R()*180,l=8+R()*18;x.fillStyle=T.acc;x.fillRect(Math.round(X),0,1,l);P(lt(T.acc,.3),X+1,l-2,1,2)}for(let i=0;i<5;i++){const X=8+R()*184,Y=hz+6+R()*36;P('#e8dcc0',X,Y,1,3);P('#d85a4a',X-2,Y-2,5,2)}}
  else if(id==='deep'){torch(30);torch(W-30);for(let i=0;i<6;i++){const X=15+R()*170,h=8+R()*14,Y=hz-1;x.fillStyle=T.acc;x.beginPath();x.moveTo(X,Y);x.lineTo(X+3,Y-h);x.lineTo(X+6,Y);x.fill();x.fillStyle=lt(T.acc,.5);x.fillRect(Math.round(X+2),Math.round(Y-h+2),1,h-3);const gl=x.createRadialGradient(X+3,Y-h/2,0,X+3,Y-h/2,16);gl.addColorStop(0,T.acc+'55');gl.addColorStop(1,T.acc+'00');x.fillStyle=gl;x.fillRect(X-14,Y-h-14,34,h+28)}}
