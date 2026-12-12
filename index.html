@@ -423,7 +423,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v168</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v169</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -825,21 +825,29 @@ function heroC(m,dir,fr){
   if(side){one(-1,.55)}else{one(-1,back?1:.9);one(1,back?1:.9)}};
  const wingsFront=()=>{if(AID==='angelrobe'&&back)wings()};
  /* ガイコツの かぶと／V字の かざり／みかづき */
+ const dia=(x0,y0,w,h)=>{/* ダイヤモンドカット：上の だいけい＋下の さんかく */const ch=Math.round(h*.38);
+  for(let i=0;i<h;i++){const t=i<ch?(.62+.38*i/ch):(1-(i-ch)/(h-ch));const ww=Math.max(1,Math.round(w*t));const col=i<ch?(i<2?'#f4feff':'#bdf4ff'):(i%2?'#4ad8e0':'#7ee8f4');R(col,x0+Math.round((w-ww)/2),y0+i,ww,1)}
+  R('#ffffff',x0+Math.round(w*.3),y0+1,Math.max(1,Math.round(w*.18)),1);R('#2aa8c0',x0+Math.round(w/2),y0+ch,1,h-ch-1)};
  const helmDesign=()=>{if(!m.helm||!AID)return;const hm=m.helm;
-  if(AID==='witherarm'){const B='#e6e4d6',Bd='#b8b6a6',K='#14101a',RB='#ff2a3a';
-   if(back){R(Bd,cx-12,12,24,8);R(B,cx-12,12,24,2);return}
-   if(side){R(B,cx-14,12,24,16);R(Bd,cx-14,26,24,2);R(K,cx-4,19,6,6);R(RB,cx-3,20,3,3);R('#ffffff',cx-3,20,1,1);R(K,cx+8,26,3,2);R(K,cx-8,28,13,2);for(let i=0;i<13;i+=3)R(B,cx-8+i,28,1,2);R(RB,cx-14,12,3,3);return}
-   R(B,cx-12,12,24,16);R(B,cx-9,10,18,3);R(Bd,cx-12,26,24,2);
-   R(K,cx-9,18,7,7);R(K,cx+2,18,7,7);R(RB,cx-7,20,3,3);R(RB,cx+4,20,3,3);R('#fff',cx-7,20,1,1);R('#fff',cx+4,20,1,1);
-   R(K,cx-1,24,2,3);R(RB,cx-1,11,2,3);R('#ffb0b8',cx-1,11,1,1);
-   R(B,cx-8,28,16,3);for(let i=0;i<16;i+=3)R(K,cx-8+i,28,1,3);R(Bd,cx-8,30,16,1);return}
-  if(AID==='legend'){const g=ar.trim,L=ar.gem;
-   if(side){for(let i=0;i<11;i++){R(g,cx-5+i,17-Math.floor(i*.9),3,2)}R(L,cx-1,17,4,3);R('#fff',cx,17,1,1);return}
+  if(AID==='witherarm'){const K='#1c1c24',Ke='#4a4a56',Kd='#0a0a10',RB='#ff2a3a',T='#5e5e6a';
+   if(back){R(K,cx-13,12,26,18);R(Ke,cx-13,12,26,1);R(Ke,cx-1,14,1,6);R(Ke,cx-5,17,1,4);R(Ke,cx+4,16,1,5);return}
+   if(side){R(K,cx-14,12,26,34);R(Ke,cx-14,12,26,1);R(Ke,cx-14,12,1,22);R(Kd,cx-2,35,7,7);R(RB,cx-1,37,4,3);R('#ff8a90',cx,37,1,1);R(Kd,cx+10,41,3,3);R(T,cx+2,43,12,4);for(let i=0;i<12;i+=3)R(Kd,cx+2+i,43,1,4);R(K,cx+1,47,12,2);R(Ke,cx+1,49,12,1);return}
+   R(K,cx-13,12,26,34);R(K,cx-10,10,20,3);R(Ke,cx-10,10,20,1);R(Ke,cx-13,13,1,26);R(Ke,cx+12,13,1,26);
+   R(Ke,cx-1,13,2,5);R(Ke,cx-6,16,1,4);R(Ke,cx+5,16,1,4);
+   R(Kd,cx-10,34,8,8);R(Kd,cx+2,34,8,8);R(RB,cx-8,36,4,4);R(RB,cx+4,36,4,4);R('#ff9aa0',cx-8,36,1,1);R('#ff9aa0',cx+4,36,1,1);
+   R(Ke,cx-11,42,10,1);R(Ke,cx+1,42,10,1);R(Kd,cx-2,41,4,4);
+   R(T,cx-9,45,18,4);for(let i=0;i<18;i+=3)R(Kd,cx-9+i,45,1,4);R(Ke,cx-9,45,18,1);R(K,cx-8,49,16,2);R(Ke,cx-8,51,16,1);return}
+  if(AID==='legend'){const g='#ffd23f',dr='#7a1010',L=ar.gem;
+   if(side){R(dr,cx-15,27,6,12);R(dr,cx+3,24,10,2);R(g,cx-15,27,6,1);for(let i=0;i<10;i++){R(g,cx-5+i,17-Math.floor(i*.9),3,2)}R(g,cx-1,19,5,2);return}
+   if(back){R(dr,cx-14,27,28,10);for(let i=0;i<28;i+=4)R(g,cx-14+i,28,1,8);R(g,cx-14,27,28,1);for(let i=0;i<12;i++){R(g,cx-3-i,17-Math.floor(i*.85),3,2);R(g,cx+1+i,17-Math.floor(i*.85),3,2)}return}
+   R(dr,cx-16,27,6,13);R(dr,cx+10,27,6,13);R(g,cx-16,27,6,1);R(g,cx+10,27,6,1);R(g,cx-15,32,4,1);R(g,cx+11,32,4,1);
+   R(dr,cx-12,25,24,3);R(g,cx-12,24,24,1);R(g,cx-6,28,12,1);
    for(let i=0;i<12;i++){R(g,cx-3-i,17-Math.floor(i*.85),3,2);R(g,cx+1+i,17-Math.floor(i*.85),3,2)}
-   R(dk(g,.2),cx-16,7,3,2);R(dk(g,.2),cx+13,7,3,2);R(L,cx-2,15,4,4);R('#fff',cx-2,15,1,1);R(hm,cx-1,12,2,3);return}
-  if(AID==='diaarm'){const g='#ffd23f';x.save();if(side){x.translate(cx-3,0);x.scale(.42,1)}else x.translate(cx,0);
-   x.fillStyle=g;x.beginPath();x.arc(0,9,13,0,Math.PI,false);x.arc(0,3,10,Math.PI,0,true);x.closePath();x.fill();
-   x.fillStyle='#fff3a0';x.beginPath();x.arc(0,9,13,Math.PI*.2,Math.PI*.55,false);x.arc(0,3,10,Math.PI*.55,Math.PI*.2,true);x.closePath();x.fill();x.restore()}};
+   R(g,cx-3,16,6,5);R(g,cx-1,13,2,3);R(L,cx-1,17,2,2);return}
+  if(AID==='diaarm'){const g='#ffd23f';
+   if(side){R(g,cx+3,13,9,12);dia(cx+4,14,7,10);return}
+   if(back){R(g,cx-4,14,8,9);dia(cx-3,15,6,7);return}
+   R(g,cx-8,11,16,18);R(g,cx-6,9,12,2);dia(cx-7,12,14,16);R(g,cx-9,15,1,4);R(g,cx+8,15,1,4)}};
  
  /* ---- あし ---- */
  const legs=()=>{
@@ -867,9 +875,9 @@ function heroC(m,dir,fr){
    if(ar.gem)R(ar.gem,cx-1,57,2,3);R(lt(ar.gem||trim,.4),cx-1,57,1,1)}
   if(ar&&st==='leather'&&!side&&!back){for(let i=0;i<14;i++){R(dk(body,.45),cx-7+i,53+Math.floor(i*.8),1,2);R(dk(body,.45),cx+6-i,53+Math.floor(i*.8),1,2)}}
   if(metal&&back)R(trim,cx-6,54,12,1);
-  if(!side&&!back&&AID==='witherarm'){const B='#e6e4d6',K='#14101a',RB='#ff2a3a';R(B,cx-5,53,10,9);R(B,cx-4,52,8,1);R(K,cx-4,55,3,3);R(K,cx+1,55,3,3);R(RB,cx-3,56,2,2);R(RB,cx+2,56,2,2);R(K,cx-1,58,2,2);R(K,cx-4,60,8,1);for(let i=0;i<8;i+=2)R(K,cx-4+i,60,1,2);R(RB,cx-1,53,2,2)}
-  if(!side&&!back&&AID==='diaarm'){const D='#ffffff',D2='#bdf4ff',D3='#4ad8e0',D4='#1a9aae';R(trim,cx-7,53,14,11);
-   R(D2,cx-5,54,10,1);R(D,cx-4,55,8,2);R(D2,cx-5,55,1,2);R(D2,cx+4,55,1,2);R(D3,cx-5,57,10,1);R(D2,cx-4,58,8,1);R(D3,cx-3,59,6,1);R(D4,cx-2,60,4,1);R(D4,cx-1,61,2,1);R(D,cx-4,56,2,1);R(D,cx-1,54,2,1)}
+  if(!side&&!back&&AID==='witherarm'){const K='#1c1c24',Ke='#55555f',Kd='#0a0a10',RB='#ff2a3a';R(Ke,cx-6,52,12,11);R(K,cx-5,53,10,9);R(K,cx-4,52,8,1);R(Kd,cx-4,55,3,3);R(Kd,cx+1,55,3,3);R(RB,cx-3,56,2,2);R(RB,cx+2,56,2,2);R(Kd,cx-1,58,2,2);R(Ke,cx-4,60,8,1);for(let i=0;i<8;i+=2)R(Kd,cx-4+i,60,1,2)}
+  if(!side&&!back&&AID==='legend'){const g='#ffd23f',dr='#7a1010';R(dr,cx-7,53,14,11);for(let y=54;y<64;y+=3)R(g,cx-7,y,14,1);for(let x=-6;x<7;x+=4)R(dr,cx+x,53,1,11);R(g,cx-1,53,2,11)}
+  if(!side&&!back&&AID==='diaarm'){R(trim,cx-7,53,14,11);dia(cx-5,53,10,11)}
  };
  /* ---- うで ---- */
  const arms=()=>{
@@ -1214,9 +1222,9 @@ const GEAR=[
  {id:'garmor',old:1,k:'a',n:'おうごんのよろい',v:7,col:'#f0c030',trim:'#a06a10',st:'plate',gem:'#ff4040',helm:1,need:{pgold:1,zskull:1},em:40},
  {id:'frostarm',old:1,k:'a',n:'こおりのよろい',v:7,col:'#a8d8f0',trim:'#4a7ab0',st:'crystal',gem:'#40c0ff',helm:1,need:{ibone:4,ishard:1},em:40},
  {id:'archar',k:'a',n:'アーチャーのよろい',v:7,col:'#3e6a4a',trim:'#c08a3a',st:'leather',gem:'#b46cff',need:{zbone:6,sbone:6,zskull:1,stooth:1},r:1,from:'leathchest',em:25},
- {id:'witherarm',k:'a',n:'くろホネのよろい',v:12,col:'#3a3a40',trim:'#a8a8b0',st:'bone',gem:'#9a40ff',helm:1,need:{stooth:5,sjaw:1},r:2,from:'tarmor',em:50},
+ {id:'witherarm',k:'a',n:'くろホネのよろい',v:12,col:'#26262e',trim:'#55555f',st:'bone',gem:'#ff2a3a',helm:1,need:{stooth:5,sjaw:1},r:2,from:'tarmor',em:50},
  {id:'blazearm',old:1,k:'a',n:'ほのおのよろい',v:10,col:'#e86a1a',trim:'#ffd040',st:'plate',gem:'#ffe040',helm:1,need:{brod:4,mcore:1,mheart:1},em:70},
- {id:'legend',k:'a',n:'でんせつのよろい',v:14,col:'#6a4ab8',trim:'#ffd23f',st:'plate',gem:'#e0ff70',helm:1,need:{zskull:5,stooth:5,zfang:1},r:2,from:'archar',em:60},
+ {id:'legend',k:'a',n:'さむらいのよろい',v:14,col:'#c42222',trim:'#ffd23f',st:'plate',gem:'#ffd23f',helm:1,need:{zskull:5,stooth:5,zfang:1},r:2,from:'archar',em:60},
  {id:'diaarm',k:'a',n:'ダイヤのよろい',v:19,col:'#4ad8e0',trim:'#1a7a8a',st:'plate',gem:'#ffffff',helm:1,need:{seye:5,bhide:5,pgold:5,bheart:1,pfang:1,sjrain:1},r:2,from:'samurai',em:90},
  {id:'leathchest',k:'a',n:'かわの むねあて',v:3,col:'#8a5a32',trim:'#c89a5a',st:'chest',need:{zbone:3,sbone:3},r:0,em:10},
  {id:'magerobe',k:'a',n:'まほうつかいの ローブ',v:2,col:'#2a4a9a',trim:'#ffd23f',st:'robe',gem:'#7ad0ff',need:{sthread:5},r:0,em:8},
