@@ -423,7 +423,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v163</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v164</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1199,12 +1199,12 @@ const GEAR=[
  {id:'angelrobe',k:'a',n:'てんしの ローブ',v:16,col:'#eef0fa',trim:'#e0b030',st:'robe',gem:'#ffe060',need:{zskull:5,stooth:5,seye:5,svenom:1},r:2,from:'assassin',em:70},
  {id:'mithchain',old:1,k:'a',n:'ミスリルの くさりかたびら',v:12,col:'#cfe8ff',trim:'#6a8ab0',st:'chain',gem:'#9ad8ff',need:{mtscale:2,mithril:1},em:100},
  {id:'wardenarm',old:1,k:'a',n:'しんえんのよろい',v:16,col:'#123c48',trim:'#2ad0c0',st:'crystal',gem:'#30fff0',helm:1,need:{wdheart:1,wdshard:4},em:150},
- {id:'aPower',k:'c',n:'ちからの うでわ',el:'power',v:0,r:0,ic:'ring',col:'#c88a4a',gem:'#ff7a3a',need:{sbone:2,sthread:2},em:10,d:'こうげきが +1 される'},
- {id:'aFire',k:'c',r:1,n:'ほのおの ゆびわ',el:'fire',v:0,ic:'ring',col:'#e8b040',gem:'#ff3a1a',need:{sbone:4,powder:2},em:30,d:'こたえると ほのおで ついかダメージ'},
- {id:'aIce',k:'c',r:1,n:'こおりの ペンダント',el:'ice',v:0,ic:'drop',col:'#8ad8ff',gem:'#ffffff',need:{zbone:4,sthread:2},em:30,d:'バトルの じかんが のびる。てきを ひやして よわくする'},
- {id:'aThunder',k:'c',r:1,n:'かみなりの うでわ',el:'thunder',v:0,ic:'ring',col:'#ffe040',gem:'#4a8aff',need:{sbone:3,powder:3},em:40,d:'ときどき かみなりが おちて おおダメージ'},
- {id:'aSoul',k:'c',r:1,n:'たましいの ランタン',el:'soul',v:0,ic:'bottle',col:'#40e0f0',gem:'#a0ffff',need:{zskull:1,zbone:3},em:40,d:'てきを たおすと たましいで HPかいふく'},
- {id:'aPoison',k:'c',r:1,n:'どくの ツボ',el:'poison',v:0,ic:'bottle',col:'#6ad040',gem:'#c0ff60',need:{sthread:3,sjelly:2},em:40,d:'てきに どくを あびせて まいかい ダメージ'}];
+ {id:'aPower',k:'c',n:'ちからの うでわ',el:'power',v:0,r:0,ic:'ring',col:'#c88a4a',gem:'#ff7a3a',need:{zskull:2,sjaw:1},em:10,d:'こうげきが +1 される'},
+ {id:'aFire',k:'c',r:1,n:'ほのおの ゆびわ',el:'fire',v:0,ic:'ring',col:'#e8b040',gem:'#ff3a1a',need:{bdust:2,mheart:1},em:30,d:'こたえると ほのおで ついかダメージ'},
+ {id:'aIce',k:'c',r:1,n:'こおりの ペンダント',el:'ice',v:0,ic:'drop',col:'#8ad8ff',gem:'#ffffff',need:{ishard:2,igem:1},em:30,d:'バトルの じかんが のびる。てきを ひやして よわくする'},
+ {id:'aThunder',k:'c',r:1,n:'かみなりの うでわ',el:'thunder',v:0,ic:'ring',col:'#ffe040',gem:'#4a8aff',need:{mtscale:2,sjrain:1},em:40,d:'ときどき かみなりが おちて おおダメージ'},
+ {id:'aSoul',k:'c',r:1,n:'たましいの ランタン',el:'soul',v:0,ic:'bottle',col:'#40e0f0',gem:'#a0ffff',need:{wskull:2,wcurse:1},em:40,d:'てきを たおすと たましいで HPかいふく'},
+ {id:'aPoison',k:'c',r:1,n:'どくの ツボ',el:'poison',v:0,ic:'bottle',col:'#6ad040',gem:'#c0ff60',need:{cdrop:2,cgem:1},em:40,d:'てきに どくを あびせて まいかい ダメージ'}];
 const JOBS=[
  {id:'jMage',k:'j',n:'まほうつかい',v:0,ic:'staff',col:'#8a5ad8',gem:'#ffd23f',need:{},d:'こうげきに まほうダメージが のる。でも うける ダメージが ふえる'},
  {id:'jThief',k:'j',n:'シーフ',v:0,ic:'sword',col:'#6a6a74',gem:'#40e080',need:{},d:'てきが アイテムを おとす かくりつ +10%'},
