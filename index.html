@@ -426,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v152</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v153</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1055,6 +1055,7 @@ let NEST=null;window.nestImg=()=>{if(NEST)return NEST;const c=mk(48,28),x=c.getC
  d.data.set(o);x.putImageData(d,0,0);NEST=c.toDataURL();return NEST};
 })();/* ---------- icons (16x16) ---------- */
 const ICON={
+bobbin:["................","..oooooooooooo..","..oFfffffffffo..","..oooooooooooo..","....obbhbbdo....","....obhbbbdo....","....obbbhbdo.bb.","....ohbbbbdobb..","....obbhbbdo....","....obbbhbdo....","....obhbbbdo....","..oooooooooooo..","..oFfffffffffo..","..oooooooooooo..","................","................"],
 thread:["................","................",".....oooooo.....","...oohbbhbboo...","..ohbbhbbbhbbo..","..obhbbbhbbbbo..",".obbbhbbbbhbbdo.",".obhbbbhbbbbbdo.",".obbbbbbhbbbbdo.",".obbhbbbbbbhbdo.","..obbbhbbbbbdo..","..obbbbbhbbddo..","...oobbbbddoo...",".....oooooo.....","................","................"],
 eye:["................","................","................","....oooooooo....","..oowwwwwwwwoo..",".owwwwbbbbwwwwo.","owwwwbbkkbbwwwwo","owwwbbkkhkbbwwwo","owwwbbkkkkbbwwwo","owwwwbbkkbbwwwwo",".owwwwbbbbwwwwo.","..oowwwwwwwwoo..","....oooooooo....","................","................","................"],
 gem:["................","................","....oooooooo....","...ohhbhhbbdo...","..ohhbbhbbbbdo..",".oooooooooooooo.",".ohbbbbbbbbbbdo.","..ohbbbbbbbbdo..","...ohbbbbbbdo...","....ohbbbbdo....",".....ohbbdo.....","......obdo......",".......oo.......","................","................","................"],
@@ -1133,7 +1134,7 @@ for(const[id,n,r,ic,c,m]of[
  ['petfood','ペットのエサ',1,'food','#c8a070','#7ad040']])MATS[id]={n,r,ic,pal:Object.assign(MP(c,m),ic==='food'?{g:'#e05a3a'}:{})};
 const breadC=()=>{const c=mk(16,16),x=c.getContext('2d');px(x,'#5a3010',2,6,12,7);px(x,'#c8803a',2,5,12,7);px(x,'#e8a858',3,4,10,4);px(x,'#ffd090',4,4,7,1);for(const i of[4,7,10])px(x,'#9a5a20',i,6,1,3);px(x,'#7a4418',2,11,12,1);return c};
 const wingC=()=>{const c=mk(16,16),x=c.getContext('2d');for(let i=0;i<6;i++){px(x,'#e8f0ff',3+i,10-i,3,2+i*.6);px(x,'#9ab0e0',3+i,11-i+i*.6,3,1)}px(x,'#ffffff',8,3,4,3);px(x,'#ffd23f',2,11,2,3);return c};
-const matImgC=k=>k==='rcpI'?cache('ircp',()=>spr(ICON.scroll,MP('#f0e0b0','#c04040'))):k==='bread'?cache('ibread',breadC):k==='wing'?cache('iwing',wingC):k==='herb'?cache('iherb',()=>spr(ICON.herb,{o:'#1a2a4a',g:'#d8eef8',c:'#a0703a',b:'#2f7de0',l:'#8fc4ff',d:'#1f4fa0'})):k==='em'?cache('iem',()=>spr(ICON.emerald,{o:'#07381a',h:'#9af7b0',l:'#4fe07a',g:'#17b350',b:'#0e8a3a',d:'#0a6a2c',w:'#eafff0'})):cache('i'+k,()=>spr(ICON[MATS[k].ic],MATS[k].pal));
+const matImgC=k=>k==='sthread'?cache('ithread',()=>spr(ICON.bobbin,{o:'#140c10',F:'#d9a666',f:'#a8743c',b:'#e4e4ec',h:'#ffffff',d:'#a8a8b8'})):k==='rcpI'?cache('ircp',()=>spr(ICON.scroll,MP('#f0e0b0','#c04040'))):k==='bread'?cache('ibread',breadC):k==='wing'?cache('iwing',wingC):k==='herb'?cache('iherb',()=>spr(ICON.herb,{o:'#1a2a4a',g:'#d8eef8',c:'#a0703a',b:'#2f7de0',l:'#8fc4ff',d:'#1f4fa0'})):k==='em'?cache('iem',()=>spr(ICON.emerald,{o:'#07381a',h:'#9af7b0',l:'#4fe07a',g:'#17b350',b:'#0e8a3a',d:'#0a6a2c',w:'#eafff0'})):cache('i'+k,()=>spr(ICON[MATS[k].ic],MATS[k].pal));
 const matImg=k=>uri('u'+k,()=>matImgC(k));
 const rk=k=>MATS[k]?MATS[k].r:0;
 const isRare=k=>rk(k)>0;
