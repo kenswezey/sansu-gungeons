@@ -243,7 +243,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .eqr{border:0;background:none;color:inherit;padding:0;text-align:left;font-family:inherit}
 .ptb{background:var(--gold);color:#3a2600;padding:0 5px;font-size:12px}
 .xpb{display:block;height:5px;background:#2a2420;margin-top:3px}.xpb>i{display:block;height:100%;background:#7ad0ff}
-#fx{z-index:38;background:#080614}
+#fx{z-index:38;background:#080614;overflow:hidden}
 #gaR{position:relative;width:300px;height:300px;margin:4px auto}.gl{position:absolute;width:42px;height:42px;border-radius:50%;border:3px solid #1a1020;opacity:.3;transition:opacity .05s}.gl.on{opacity:1;box-shadow:0 0 18px currentColor,0 0 4px #fff inset;transform:scale(1.18)}
 .gcap{position:relative;width:110px;height:110px;margin:6px auto;border-radius:50%;overflow:hidden;border:4px solid #1a1020;animation:gcp .5s ease-out}.gcap i{position:absolute;inset:0 0 50% 0;background:var(--c)}.gcap b{position:absolute;inset:50% 0 0 0;background:#f4f4f4}.gcap.pink{box-shadow:0 0 30px #ff6ac8,0 0 60px #ffd23f;animation:gcp .5s ease-out,gpk 1s linear infinite}@keyframes gcp{0%{transform:scale(.2) rotate(-90deg)}70%{transform:scale(1.15)}}@keyframes gpk{50%{box-shadow:0 0 40px #b46cff,0 0 80px #3aa0ff}}
 #fxc{position:absolute;inset:0;width:100%;height:100%}
@@ -327,7 +327,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media (max-width:600px){.arena{min-height:170px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-#fxR{position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;opacity:0;transition:opacity .35s;pointer-events:none;mix-blend-mode:screen;animation:spin 45s linear infinite;--rc:rgba(255,255,255,.07);background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 30deg)}
+#fxR{position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;opacity:0;transition:opacity .35s;pointer-events:none;will-change:transform;animation:spin 45s linear infinite;--rc:rgba(255,255,255,.07);background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 30deg)}
 #fxR.on{opacity:1}#fxR.r2{--rc:rgba(60,160,255,.14);animation-duration:35s}#fxR.r3{--rc:rgba(255,215,70,.2);animation-duration:25s}
 @keyframes spin{to{transform:rotate(360deg)}}
 #fxT .hype{display:block;white-space:nowrap;font-size:clamp(34px,7.2vw,78px);font-style:italic;letter-spacing:-.02em;animation:hype .09s steps(2) infinite}
@@ -388,7 +388,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 
 /* ---- pets v2 ---- */
 .nests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.nst{background:rgba(20,16,13,.88);border:3px solid var(--line);box-shadow:inset 0 0 0 3px #4a4038;padding:8px 6px;text-align:center;display:grid;gap:4px;justify-items:center;align-content:start}
-.nsw{position:relative;width:min(160px,100%);aspect-ratio:48/40}.nsw .nb{position:absolute;left:0;right:0;bottom:0;width:100%;image-rendering:pixelated}.nsw .ne{position:absolute;left:50%;bottom:30%;width:46%;transform:translateX(-50%);image-rendering:pixelated;z-index:1}.nsw .ne.shk{animation:shk2 .25s linear infinite}@keyframes shk2{0%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}100%{transform:translateX(-50%) rotate(-8deg)}}
+.nsw{position:relative;width:min(160px,100%);aspect-ratio:48/40}.nsw .nb{position:absolute;left:0;right:0;bottom:0;width:100%;image-rendering:pixelated}.nsw .ne{position:absolute;left:50%;bottom:30%;width:46%;transform:translateX(-50%);image-rendering:pixelated;z-index:1}.nsw .ne.eshk{animation:shk2 .25s linear infinite}@keyframes shk2{0%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}100%{transform:translateX(-50%) rotate(-8deg)}}
 .solv{text-align:center;margin:8px 0;padding:10px;background:rgba(0,0,0,.35);border:3px solid #ffd23f}.solv .sl1{font-size:18px;color:#ffd23f}.solv .sl2{font-size:56px;line-height:1.1;font-weight:bold;color:#fff;text-shadow:0 0 14px #ffd23f;letter-spacing:4px;margin-bottom:6px}.solv .sl2 small{font-size:26px;letter-spacing:0;margin-left:4px}.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gt{position:relative;background:rgba(20,16,13,.88);border:3px solid var(--line);box-shadow:inset 0 0 0 3px #4a4038;padding:8px 4px;text-align:center;display:grid;gap:4px;justify-items:center;align-content:start;color:inherit;font:inherit;cursor:pointer}.gt.on{border-color:#ffd23f}.gt .gn{font-size:15px;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap}.gt .gn .rb{font-size:12px;padding:0 6px;margin:0}@media (max-width:600px){.gt .gn{font-size:12px;letter-spacing:-.5px}}.gt img{width:72px;height:72px;image-rendering:pixelated}.gt .gs{font-size:15px}.gt img[data-psp]{transform:scale(1.5) translateY(-10%);margin:10px 0 14px}.gt .gx{font-size:13px;color:var(--dim);line-height:1.3}.gt .tag{position:absolute;top:2px;left:2px;background:#ffd23f;color:#2a1a00;font-size:11px;padding:1px 4px}.nst .btn{min-height:44px;font-size:17px;padding:4px 8px;width:100%}.nst .xpw{width:100%}
 .rb{display:inline-block;padding:0 8px;color:#111;font-weight:bold;border:2px solid var(--line);margin-right:4px;font-size:.8em}
 .henc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.henc img{width:96px;height:96px;image-rendering:pixelated}
@@ -398,7 +398,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 .sil{filter:brightness(0);animation:silw .5s steps(2) infinite}@keyframes silw{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
 .glow-n{filter:drop-shadow(0 0 8px #fff)}.glow-r{filter:drop-shadow(0 0 12px #6ab8ff) drop-shadow(0 0 4px #fff)}.glow-e{filter:drop-shadow(0 0 14px #c08aff) drop-shadow(0 0 6px #ffd23f)}
 .glow-big{animation:gbig .5s ease-in-out infinite alternate}@keyframes gbig{0%{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 30px #ffd23f)}100%{filter:drop-shadow(0 0 30px #fff) drop-shadow(0 0 60px #ffd23f) brightness(1.5)}}
-.shk{animation:shk .25s linear infinite}@keyframes shk{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+.eshk{animation:eshk .25s linear infinite}@keyframes eshk{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
 .born{animation:born .6s ease-out}@keyframes born{0%{transform:scale(.2);filter:brightness(4)}100%{transform:scale(1)}}
 .spw{position:absolute;inset:0;pointer-events:none}.spk{position:absolute;color:#ffe680;font-style:normal;font-size:24px;text-shadow:0 0 8px #fff;animation:tw 1s ease-in-out infinite}@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}
 #telop{position:fixed;left:50%;top:18%;transform:translate(-50%,-30px);z-index:99999;background:rgba(20,16,13,.94);border:4px solid #ffd23f;color:#ffe9a0;font-size:26px;padding:14px 26px;opacity:0;pointer-events:none;transition:.4s;text-align:center;max-width:88vw}#telop.on{opacity:1;transform:translate(-50%,0)}
@@ -1776,11 +1776,11 @@ function buyEgg(){if(S.em<EGG_PRICE||S.eggs.length>=10)return;S.em-=EGG_PRICE;co
 /* ---- ふか ---- */
 function hatchEgg(id){const e=S.eggs.find(q=>q.id===id);if(!e||!e.ready)return;if(partyPets().length>=PARTY_MAX&&storedPets().length>=STORE_MAX)return toast('ペットが いっぱいだよ。さとおやに だしてね');
  const sparks=n=>Array.from({length:n},(_,i)=>`<i class="spk" style="left:${5+Math.random()*90}%;top:${5+Math.random()*90}%;animation-delay:${(Math.random()*1.2).toFixed(2)}s">✦</i>`).join('');
- dialog(`<div class="gch hatch"><div class="spw">${sparks(10)}</div><img class="shk glow-${e.r}" src="${eggImg(e.r,e.sp)}" alt=""><h3>…うまれる！</h3></div>`,[]);sfx('pipi');
+ dialog(`<div class="gch hatch"><div class="spw">${sparks(10)}</div><img class="eshk glow-${e.r}" src="${eggImg(e.r,e.sp)}" alt=""><h3>…うまれる！</h3></div>`,[]);sfx('pipi');
  setTimeout(()=>sfx('pipi',1.3),600);setTimeout(()=>sfx('pipi',1.6),1100);
  setTimeout(()=>{const r2=rollR(),up=RORD.indexOf(r2)>RORD.indexOf(e.r);let r=e.r,sp=e.sp;if(up){r=r2;sp=pick(spOf(r2))}
   const fin=()=>{const p={id:e.id,sp,r,feed:0,pend:1};S.eggs=S.eggs.filter(q=>q!==e);S.pets.push(p);save();sfx('jajan');hatchPick(p,up)};
-  if(up){dialog(`<div class="gch hatch"><div class="spw">${sparks(40)}</div><img class="shk glow-big glow-${r2}" src="${eggImg(r2,sp)}" alt=""><h3 style="color:#ffd23f;font-size:34px">レアリティ アップ！！</h3><p>${badge(e.r)} → ${badge(r2)}</p></div>`,[]);sfx('jajan');setTimeout(fin,2300)}else fin()},1900)}
+  if(up){dialog(`<div class="gch hatch"><div class="spw">${sparks(40)}</div><img class="eshk glow-big glow-${r2}" src="${eggImg(r2,sp)}" alt=""><h3 style="color:#ffd23f;font-size:34px">レアリティ アップ！！</h3><p>${badge(e.r)} → ${badge(r2)}</p></div>`,[]);sfx('jajan');setTimeout(fin,2300)}else fin()},1900)}
 function hatchPick(p,up){const nm=PETN[p.sp][1],can2=partyPets().length<PARTY_MAX,canS=storedPets().length<STORE_MAX;
  const btns=[];if(can2)btns.push({t:'つれていく',c:'y',fn:()=>{delete p.pend;S.party.push(p.id);syncParty();save();placePet();petShop()}});
  if(canS)btns.push({t:'あずける',fn:()=>{delete p.pend;save();syncParty();petShop()}});
@@ -1794,7 +1794,7 @@ function petShop(){petShop0();if(!S.seen)S.seen={};if(S.seen.pet)return;S.seen.p
 function petShop0(){shopBg('pet');syncParty();const pend=S.pets.find(p=>p.pend);if(pend)setTimeout(()=>hatchPick(pend,0),50);
  const eggTile=e=>`<button class="gt" data-egt="${e.id}"><div class="gn">${badge(e.r)}<span>たまご</span></div><img src="${eggImg(e.r,e.sp)}" alt=""><div class="gs">まだ ふかさせてない</div></button>`;
  const petTile=(p,inParty)=>{const st=petStage(p),nx=st<5?PET_T[st+1]:0;return`<button class="gt" data-pt="${p.id}" data-party="${inParty}"><div class="gn">${badge(p.r)}<span>${PETN[p.sp][st]}</span></div><img data-pst="${st}" data-psp="${p.sp}" src="${portrait(petModel(st,p.sp),'right')}" alt=""><div class="gs">${st<5?`しんかまで エサ あと ${nx-p.feed}こ`:'さいごの すがた！'}</div></button>`};
- const nestCard=e=>`<div class="nst"><div class="nsw">${e?`<img class="ne ${e.ready?'shk':''}" src="${eggImg(e.r,e.sp)}" alt="">`:''}<img class="nb" src="${nestImg()}" alt=""></div>${e?(e.ready?`<div class="note" style="color:#ffd23f">もうすぐ うまれそう！</div><button class="btn y" data-hatch="${e.id}">うまれる！</button>`:`<div class="nm">${badge(e.r)}</div><div class="xpw"><i style="width:${Math.min(100,e.prog/e.need*100)}%"></i></div><div class="note">あと ${e.need-e.prog} もん</div>`):'<div class="note">あき</div>'}</div>`;
+ const nestCard=e=>`<div class="nst"><div class="nsw">${e?`<img class="ne ${e.ready?'eshk':''}" src="${eggImg(e.r,e.sp)}" alt="">`:''}<img class="nb" src="${nestImg()}" alt=""></div>${e?(e.ready?`<div class="note" style="color:#ffd23f">もうすぐ うまれそう！</div><button class="btn y" data-hatch="${e.id}">うまれる！</button>`:`<div class="nm">${badge(e.r)}</div><div class="xpw"><i style="width:${Math.min(100,e.prog/e.need*100)}%"></i></div><div class="note">あと ${e.need-e.prog} もん</div>`):'<div class="note">あき</div>'}</div>`;
  const nest=nestEggs(),bag=S.eggs.filter(e=>!e.nest),stored=storedPets();
  $('#pBody').innerHTML=`<div class="pin">
   <div class="card henc"><img src="${henImg()}" alt=""><div><p style="font-size:21px;line-height:1.5">いらっしゃい！ ここでは ペットの たまごを かったり、ふかさせたり できるよ。</p>
