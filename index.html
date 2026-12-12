@@ -784,7 +784,14 @@ function heroC(m,dir,fr){
  /* ---- あし ---- */
  const legs=()=>{
   if(robe){R(m.shoes,cx-8,77,6,3);R(m.shoes,cx+2,77,6,3);return}
-  if(ap){const w=atk>=2&&atk<=4;for(const[sx,lift]of[[w?-8:-5,0],[w?3:-1,0]]){const b=80;R(m.pants,cx+sx,68,6,b-68);R(dk(m.pants,.25),cx+sx+4,68,2,b-71);R(m.shoes,cx+sx,b-3,8,3);R(lt(m.shoes,.3),cx+sx,b-3,8,1)}return}
+  if(ap){
+   const seg=(col,x0,y0,x1,y1,w)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*1.5;for(let k=0;k<=n;k++){const t=k/n;R(col,x0+(x1-x0)*t-w/2,y0+(y1-y0)*t-w/2,w,w)}};
+   const pd=dk(m.pants,.25),foot=(X,Y,long)=>{R(m.shoes,X,Y-3,long?8:7,3);R(lt(m.shoes,.3),X,Y-3,long?8:7,1)};
+   /* pose: 1,5=たち 2=ため 3,4=ふみこみ（まえ足は ひざを まげ、うしろ足は ななめに のびる） */
+   const P=[null,[[-1,68,-2,74,-3,79],[3,68,4,74,5,79]],[[-2,68,0,73,2,78],[-3,68,-9,73,-12,78]],[[2,68,8,73,5,79],[-2,68,-9,73,-14,79]],[[2,68,8,73,5,79],[-2,68,-9,73,-14,79]],[[0,68,3,74,4,79],[-2,68,-5,74,-8,79]]][atk];
+   for(let q=0;q<2;q++){const[a,b,c,d,e,f]=P[q];seg(m.pants,cx+a,b,cx+c,d,6);seg(m.pants,cx+c,d,cx+e,f,5)}
+   for(let q=0;q<2;q++){const[a,b,c,d,e,f]=P[q];R(dk(m.pants,.3),cx+c,d,2,2);foot(cx+e-3,f+1,q===1&&atk>=3)}
+   return}
   const lf=v=>Math.max(0,Math.round(4*v)),L=side?[[-3+Math.round(sn*5),lf(cs)],[-3-Math.round(sn*5),lf(-cs)]]:[[-8,Math.min(3,lf(cs))],[2,Math.min(3,lf(-cs))]];
   for(const[sx,lift]of L){const b=80-lift;R(m.pants,cx+sx,68,6,b-68);R(dk(m.pants,.25),cx+sx+4,68,2,b-71);R(m.shoes,cx+sx-(side?0:1),b-3,side?8:8,3);R(lt(m.shoes,.3),cx+sx-(side?0:1),b-3,side?8:8,1)}};
  /* ---- どうたい ---- */
