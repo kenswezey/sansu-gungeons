@@ -485,7 +485,7 @@ const hashS=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return(h&0
 
 /* ---------- characters (96px canvas = 48 units x 2px; body on a 32-unit frame; 4 directions) ---------- */
 const SKIN_OPT={
- hs:{t:'かみがた',v:[0,2,4,3],names:['スパイキー','ながめ','アシンメトリー','バンダナ']},
+ hs:{t:'かみがた',v:[0,4,2,3],names:['アシンメトリー','スパイキー','ながめ','バンダナ']},
  hc:{t:'かみの いろ',v:['#5a3418','#1e1a18','#c8862a','#e8d070','#b8402e','#4a6ad0']},
  sk:{t:'はだの いろ',v:['#f2c9a0','#e8b98a','#c98e5e','#8a5a3a']},
  sh:{t:'ふく（シャツ）',v:['#3c7d3c','#2f6fb8','#c0392b','#e8b020','#7a4ab0','#e8e8e8']},
@@ -863,7 +863,7 @@ function heroC(m,dir,fr){
    for(const[b1,b2,t]of[[[-13,26],[-4,28],[-11,41]],[[-4,27],[5,28],[3,33]],[[6,27],[13,28],[12,32]]])spk(b1,b2,t);
    for(const[b1,b2,t]of[[[-14,29],[-12,38],[-26,43]],[[14,29],[13,33],[18,35]]])spk(b1,b2,t)}
   R(hl,cx-4,23,5,1)};
- const hair=()=>{if(hs===2||hs===3||hs===4)hairA();else hairS()};
+ const hair=()=>{if(hs===4||hs===1)hairS();else hairA()};
  const gear=()=>{
   if(m.hood){R(m.hood,cx-15,18,30,12);R(dk(m.hood,.2),cx-15,28,30,2);if(!side){R(m.hood,cx-16,28,5,20);R(m.hood,cx+11,28,5,20)}else R(m.hood,cx-15,26,14,18)}
   if(m.helm){const hm=m.helm;R(hm,cx-15,18,30,13);R(lt(hm,.25),cx-15,18,30,2);R(dk(hm,.3),cx-15,29,30,2);
