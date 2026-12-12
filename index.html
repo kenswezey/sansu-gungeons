@@ -421,7 +421,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v146</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v147</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1752,7 +1752,7 @@ const PETSP={snail:{r:'n',nm:'カタツムリ',pat:'spots'},iso:{r:'n',nm:'ダ�
 const PETN={snail:['','ちびカタツムリ','カタツムリ','おおカタツムリ','はねカタツムリ','カタツムリGOD'],iso:['','あかちゃんダンゴムシ','オカダンゴムシ','スカーレット','ゼブラダンゴムシ','アンバーダッキー'],
  spider:['','あかちゃんグモ','ハエトリグモ','ジョロウグモ','どくグモ','タランチュラ'],dragon:['','ドラゴンベビー','ドラゴンキッズ','ドラゴン','マスタードラゴン','レジェンドドラゴン']};
 let PET_N=PETN.snail;const PET_T=[0,0,1,6,16,36];
-const RAR={n:{nm:'N',q:300,c:'#d0d0d0'},r:{nm:'R',q:1000,c:'#6ab8ff'},e:{nm:'E',q:3000,c:'#c08aff'}},RORD=['n','r','e'];
+const RAR={n:{nm:'N',q:300,c:'#d0d0d0'},r:{nm:'R',q:500,c:'#6ab8ff'},e:{nm:'E',q:1000,c:'#c08aff'}},RORD=['n','r','e'];
 const EGG_PRICE=100,NEST_MAX=3,PARTY_MAX=2,STORE_MAX=10,FOSTER=20;
 const rollR=()=>{const x=Math.random();return x<.8?'n':x<.95?'r':'e'};
 const spOf=r=>Object.keys(PETSP).filter(k=>PETSP[k].r===r);
@@ -1766,6 +1766,7 @@ function petInit(){S.pets=S.pets||[];S.party=S.party||[];S.eggs=S.eggs||[];S.pid
   delete S.petOff;S.petv2=1}
  syncParty()}
 petInit();
+S.eggs.forEach(e=>{if(!e.ready)e.need=RAR[e.r].q});
 const partyPets=()=>[S.pet,S.pet2].filter(Boolean);
 const storedPets=()=>S.pets.filter(p=>!S.party.includes(p.id)&&!p.pend);
 const nestEggs=()=>S.eggs.filter(e=>e.nest);
