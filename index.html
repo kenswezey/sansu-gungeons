@@ -2371,7 +2371,7 @@ function nextQ(){if(!B)return;if(B.qn++&&dot())return;
  else{$('#ans').innerHTML=q.ch.map(v=>`<button class="btn" data-v="${v}">${v}</button>`).join('');
  $('#ans').querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.v,b))}
  B.run0=B.q0=performance.now();$('#tbw').classList.remove('stop');bhud();tick()}
-function dmgPop(n,crit){const ar=$('#arena'),im=$('#enImg');if(!ar||!im||!B)return;const a=ar.getBoundingClientRect(),b=im.getBoundingClientRect();const d=document.createElement('div');d.className='dpop'+(crit?' crit':'');d.textContent=n;d.style.left=(b.left-a.left+b.width/2)+'px';d.style.top=(b.top-a.top+b.height*.15)+'px';ar.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function dmgPop(n,crit){const ar=$('#arena'),im=$('#enImg');if(!ar||!im||!B)return;const a=ar.getBoundingClientRect(),b=im.getBoundingClientRect();const d=document.createElement('div');d.className='dpop'+(crit?' crit':'');d.textContent=n;d.style.left=(b.left-a.left+b.width/2)+'px';d.style.top=Math.max(4,b.top-a.top-b.height*.12-34)+'px';ar.appendChild(d);setTimeout(()=>d.remove(),1000)}
 function tick(){if(!B||B.lock)return;const left=B.left-(performance.now()-B.run0);drawTimer(left);if(left<=0)answer(null);else B.raf=requestAnimationFrame(tick)}
 function pop(t,c){const p=$('#pop');p.textContent=t;p.style.color=c;p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
 function hurt(d){run.hp-=d;if(run.hp<=0&&run.guts>0){run.guts--;run.hp=1;return'<br><b style="color:#ffd23f">ふんばった！ HP1で たえた！</b>'}return''}
