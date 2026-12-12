@@ -405,7 +405,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 @media (max-width:600px){.egc,.pc{grid-template-columns:76px minmax(0,1fr)}.egc>img,.pc>img{width:76px;height:76px}.pc .bt,.egc>.btn{grid-column:1/-1;grid-template-columns:1fr 1fr}.henc{grid-template-columns:64px minmax(0,1fr)}.henc img{width:64px;height:64px}}
 
 /* ---- status ---- */
-#stBtn{min-height:40px;font-size:18px;padding:4px 8px}
+#stBtn{min-height:34px;font-size:14px;padding:2px 4px 2px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#ffd23f;background:#241d17;border-color:#5a4a38}#stFace{width:28px;height:28px;image-rendering:pixelated;background:#1a1512;border:2px solid var(--line);flex:none}
 .stp{display:grid;gap:14px;max-width:900px;width:100%;margin:0 auto}.stp>.card{width:100%;box-sizing:border-box;justify-self:stretch}.sthd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:24px}.sthd .lvbadge{font-size:22px}
 .stmain{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}.stmain .pic{background:rgba(255,255,255,.06);border:3px solid var(--line);text-align:center;padding:6px}.stmain .pic img{width:100%;max-width:200px;image-rendering:pixelated}
 .sttb{display:grid;gap:4px;font-size:20px}.str{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,.05);border-left:5px solid #ffd23f}.str img{width:32px;height:32px;image-rendering:pixelated}.str b{color:#ffe9a0;text-align:right}
@@ -432,7 +432,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
   </div>
   <div id="view">
     <canvas id="cv"></canvas>
-    <div class="tr" id="tr"><canvas id="mini"></canvas><button class="btn y" id="stBtn">ステータス</button><div id="eqb"></div></div>
+    <div class="tr" id="tr"><canvas id="mini"></canvas><button class="btn" id="stBtn"><span>ステータス</span><img id="stFace" alt=""></button><div id="eqb"></div></div>
     <div id="toast"></div>
     <div class="lb" id="lb"></div>
     <div class="pad">
@@ -2145,7 +2145,8 @@ const bagN=()=>Object.values(run.bag).reduce((s,v)=>s+v,0),bagCap=()=>50+10*(S.b
 const CONS={herb:'やくそう',bread:'パン',wing:'かえりのはね'};
 function addBag(k,n=1){if(CONS[k]){run.inv[k]=(run.inv[k]||0)+n;return n}const room=Math.max(0,bagCap()-bagN()),m=Math.min(n,room);if(m>0){run.bag[k]=(run.bag[k]||0)+m;S.dex.i[k]=1}if(m<n)run.lost=(run.lost||0)+n-m;return m}
 function eqRow(g){return g?`<button class="eqr" data-g="${g.id}" aria-label="${g.n}"><img src="${gearImg(g)}" alt=""></button>`:''}
-function eqBox(){const c=Ac();$('#eqb').innerHTML=eqRow(Wp())+eqRow(Ar())+eqRow(c)}
+function stFace(){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const n=im.naturalWidth,k=n/96;x.drawImage(im,24*k,8*k,48*k,48*k,0,0,32,32);const e=$('#stFace');if(e)e.src=c.toDataURL()};im.src=portrait(heroModel(),'down')}
+function eqBox(){stFace();const c=Ac();$('#eqb').innerHTML=eqRow(Wp())+eqRow(Ar())+eqRow(c)}
 const ELN={power:'ちから',fire:'ほのお',ice:'こおり',thunder:'かみなり',soul:'たましい',poison:'どく'};
 function hudDun(){$('#hL').innerHTML=`${lvBadge()}B${run.floor}F${run.poison>0?` <span style="color:#9aff6a">どく${run.poison}</span>`:''}`;$('#hpw').style.display='';$('#hHp').style.width=Math.max(0,run.hp/run.max*100)+'%';$('#hHpT').textContent=`${Math.max(0,run.hp)}/${run.max}`;
  const n=bagN(),fd=Math.ceil(run.food);$('#hR').innerHTML=`<span style="color:${fd<=0?'#ff5a5a':fd<=20?'#ffb040':'inherit'}"><img src="${matImg('bread')}" alt="">${fd}%</span>　<img src="${matImg('zbone')}" alt="">${n}/${bagCap()}　<img src="${matImg('herb')}" alt="">${run.inv.herb||0}　<img src="${matImg('em')}" alt="">${S.em}`;eqBox()}
