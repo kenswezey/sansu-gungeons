@@ -387,6 +387,9 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 @keyframes cal{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}10%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}18%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 
 /* ---- pets v2 ---- */
+.nests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.nst{background:rgba(20,16,13,.88);border:3px solid var(--line);box-shadow:inset 0 0 0 3px #4a4038;padding:8px 6px;text-align:center;display:grid;gap:4px;justify-items:center;align-content:start}
+.nsw{position:relative;width:min(160px,100%);aspect-ratio:48/40}.nsw .nb{position:absolute;left:0;right:0;bottom:0;width:100%;image-rendering:pixelated}.nsw .ne{position:absolute;left:50%;bottom:30%;width:46%;transform:translateX(-50%);image-rendering:pixelated;z-index:1}.nsw .ne.shk{animation:shk2 .25s linear infinite}@keyframes shk2{0%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}100%{transform:translateX(-50%) rotate(-8deg)}}
+.nst .btn{min-height:44px;font-size:17px;padding:4px 8px;width:100%}.nst .xpw{width:100%}
 .rb{display:inline-block;padding:0 8px;color:#111;font-weight:bold;border:2px solid var(--line);margin-right:4px;font-size:.8em}
 .henc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.henc img{width:96px;height:96px;image-rendering:pixelated}
 .egc,.pc{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center}.egc>img,.pc>img{width:96px;height:96px;image-rendering:pixelated;object-fit:contain}
@@ -1019,8 +1022,18 @@ let HEN=null;window.henImg=()=>{if(HEN)return HEN;const c=mk(48,48),x=c.getConte
  const d=x.getImageData(0,0,48,48),o=new Uint8ClampedArray(d.data);const A=(i,j)=>i>=0&&j>=0&&i<48&&j<48&&d.data[(j*48+i)*4+3]>0;
  for(let j=0;j<48;j++)for(let i=0;i<48;i++)if(!A(i,j)&&(A(i-1,j)||A(i+1,j)||A(i,j-1)||A(i,j+1))){const k=(j*48+i)*4;o[k]=26;o[k+1]=16;o[k+2]=14;o[k+3]=255}
  d.data.set(o);x.putImageData(d,0,0);HEN=c.toDataURL();return HEN};
-})();
-/* ---------- icons (16x16) ---------- */
+
+/* ---------- わらの す ---------- */
+let NEST=null;window.nestImg=()=>{if(NEST)return NEST;const c=mk(48,28),x=c.getContext('2d');const R=(col,X,Y,W,H)=>{x.fillStyle=col;x.fillRect(X,Y,W,H)};
+ const E=(col,cx,cy,rx,ry,f)=>{for(let dy=-ry;dy<=ry;dy++){const hw=Math.round(rx*Math.sqrt(1-(dy/ry)*(dy/ry)));R(col,cx-hw,cy+dy,hw*2,1)}};
+ E('#7a5428',24,16,23,10);E('#a9792f',24,14,22,8);E('#4a3018',24,12,17,4);
+ const straw=['#d8b050','#c49a3c','#e8c868','#8a5e24','#b88a34'];
+ for(let i=0;i<46;i++){const a=(i*47)%360*Math.PI/180,r=.55+((i*13)%7)/16;const X=Math.round(24+Math.cos(a)*22*r),Y=Math.round(16+Math.sin(a)*9*r);R(straw[i%5],X-2,Y,5,1);if(i%3===0)R(straw[(i+2)%5],X-1,Y+1,3,1)}
+ E('#5a3a1a',24,11,14,3);for(let i=0;i<14;i++)R(straw[(i*3)%5],12+i*2,10+(i%2),2,1);
+ const d=x.getImageData(0,0,48,28),o=new Uint8ClampedArray(d.data);const A=(i,j)=>i>=0&&j>=0&&i<48&&j<28&&d.data[(j*48+i)*4+3]>0;
+ for(let j=0;j<28;j++)for(let i=0;i<48;i++)if(!A(i,j)&&(A(i-1,j)||A(i+1,j)||A(i,j-1)||A(i,j+1))){const k=(j*48+i)*4;o[k]=26;o[k+1]=16;o[k+2]=14;o[k+3]=255}
+ d.data.set(o);x.putImageData(d,0,0);NEST=c.toDataURL();return NEST};
+})();/* ---------- icons (16x16) ---------- */
 const ICON={
 thread:["................","................",".....oooooo.....","...oohbbhbboo...","..ohbbhbbbhbbo..","..obhbbbhbbbbo..",".obbbhbbbbhbbdo.",".obhbbbhbbbbbdo.",".obbbbbbhbbbbdo.",".obbhbbbbbbhbdo.","..obbbhbbbbbdo..","..obbbbbhbbddo..","...oobbbbddoo...",".....oooooo.....","................","................"],
 eye:["................","................","................","....oooooooo....","..oowwwwwwwwoo..",".owwwwbbbbwwwwo.","owwwwbbkkbbwwwwo","owwwbbkkhkbbwwwo","owwwbbkkkkbbwwwo","owwwwbbkkbbwwwwo",".owwwwbbbbwwwwo.","..oowwwwwwwwoo..","....oooooooo....","................","................","................"],
@@ -1769,11 +1782,12 @@ function petShop(){shopBg('pet');syncParty();const pend=S.pets.find(p=>p.pend);i
  const petCard=(p,inParty)=>{const st=petStage(p),food=S.mats.petfood||0,nx=st<5?PET_T[st+1]:0,pb=PET_T[st];
   return`<div class="card pc"><img data-pst="${st}" data-psp="${p.sp}" src="${portrait(petModel(st,p.sp),'right')}" alt=""><div class="mid"><div class="nm">${badge(p.r)} ${PETN[p.sp][st]}</div>${st<5?`<div class="xpw"><i style="width:${Math.min(100,(p.feed-pb)/(nx-pb)*100)}%"></i></div><div class="note">しんかまで エサ あと ${nx-p.feed}こ</div>`:'<div class="note" style="color:#ffd23f">さいごの すがた！</div>'}</div>
   <div class="bt">${inParty?`<button class="btn y" data-feed="${p.id}" ${food&&st<5?'':'disabled'}>エサ（${food}）</button><button class="btn" data-keep="${p.id}">あずける</button>`:`<button class="btn y" data-take="${p.id}" ${partyPets().length>=PARTY_MAX?'disabled':''}>つれていく</button>`}<button class="btn" data-rel="${p.id}">さとおや</button></div></div>`};
+ const nestCard=e=>`<div class="nst"><div class="nsw">${e?`<img class="ne ${e.ready?'shk':''}" src="${eggImg(e.r,e.sp)}" alt="">`:''}<img class="nb" src="${nestImg()}" alt=""></div>${e?(e.ready?`<div class="note" style="color:#ffd23f">もうすぐ うまれそう！</div><button class="btn y" data-hatch="${e.id}">うまれる！</button>`:`<div class="nm">${badge(e.r)}</div><div class="xpw"><i style="width:${Math.min(100,e.prog/e.need*100)}%"></i></div><div class="note">あと ${e.need-e.prog} もん</div>`):'<div class="note">あき</div>'}</div>`;
  const nest=nestEggs(),bag=S.eggs.filter(e=>!e.nest),stored=storedPets();
  $('#pBody').innerHTML=`<div class="pin">
   <div class="card henc"><img src="${henImg()}" alt=""><div><p style="font-size:21px;line-height:1.5">いらっしゃい！ ここでは ペットの たまごを かったり、ふかさせたり できるよ。</p>
    <button class="btn y" id="buyE" ${S.em<EGG_PRICE||S.eggs.length>=10?'disabled':''}>たまごを こうにゅう　<img src="${matImg('em')}" alt="" style="width:22px;height:22px;vertical-align:-4px"> ${EGG_PRICE}</button><div class="note">もっている エメラルド ${S.em}</div></div></div>
-  <div class="sec">ふかちゅう ${nest.length} / ${NEST_MAX}</div>${nest.length?nest.map(eggCard).join(''):'<div class="card note">ふかちゅうの たまごは ないよ</div>'}
+  <div class="sec">ふかちゅう ${nest.length} / ${NEST_MAX}</div><div class="nests">${Array.from({length:NEST_MAX},(_,i)=>nestCard(nest[i])).join('')}</div>
   ${bag.length?`<div class="sec">もっている たまご</div>${bag.map(eggCard).join('')}`:''}
   <div class="sec">いっしょに いく なかま ${partyPets().length} / ${PARTY_MAX}</div>${partyPets().length?partyPets().map(p=>petCard(p,1)).join(''):'<div class="card note">なかまが いないよ</div>'}
   <div class="sec">あずけている ペット ${stored.length} / ${STORE_MAX}</div>${stored.length?stored.map(p=>petCard(p,0)).join(''):'<div class="card note">あずけている ペットは いないよ</div>'}
