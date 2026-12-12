@@ -421,7 +421,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v147</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v148</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1772,9 +1772,9 @@ const storedPets=()=>S.pets.filter(p=>!S.party.includes(p.id)&&!p.pend);
 const nestEggs=()=>S.eggs.filter(e=>e.nest);
 const badge=r=>`<span class="rb" style="background:${RAR[r].c}">${RAR[r].nm}</span>`;
 /* バトルで せいかいするたびに、ふかちゅうの たまごが すすむ */
-function eggProg(){let rd=0;for(const e of S.eggs){if(!e.nest||e.ready)continue;e.prog++;if(e.prog>=e.need){e.ready=true;rd=1}}if(rd||(S.eggs.length&&S.eggs[0].prog%10===0))save()}
-function eggTelop(){if(mode!=='town'||!S.eggs.some(e=>e.ready))return;let t=$('#telop');if(!t){t=document.createElement('div');t.id='telop';document.body.appendChild(t)}
- t.textContent='もうすぐ たまごが うまれそうだ！';t.className='';void t.offsetWidth;t.className='on';sfx('happy');setTimeout(()=>t.className='',4200)}
+function eggProg(){let rd=0;for(const e of S.eggs){if(!e.nest||e.ready||e.done)continue;e.prog++;if(e.prog>=e.need){e.done=today();rd=1}}if(rd||(S.eggs.length&&S.eggs[0].prog%10===0))save()}
+function eggTelop(){if(mode!=='town')return;let ch=0;for(const e of S.eggs)if(e.done&&!e.ready&&e.done!==today()){e.ready=true;ch=1}if(ch)save();if(!S.eggs.some(e=>e.ready))return;let t=$('#telop');if(!t){t=document.createElement('div');t.id='telop';document.body.appendChild(t)}
+ t.innerHTML='たまごが うまれる！<br><span style="font-size:.8em">ペットショップに いそげ！</span>';t.className='';void t.offsetWidth;t.className='on';sfx('happy');setTimeout(()=>t.className='',4200)}
 /* ---- たまごを こうにゅう（ガチャ） ---- */
 function dropEgg(){if(S.eggs.length>=10)return null;const r=rollR(),sp=pick(spOf(r));const e={id:S.pid++,r,sp,need:RAR[r].q,prog:0,nest:false,ready:false};S.eggs.push(e);save();return e}
 function buyEgg(){if(S.em<EGG_PRICE||S.eggs.length>=10)return;S.em-=EGG_PRICE;const r=rollR(),sp=pick(spOf(r));const e={id:S.pid++,r,sp,need:RAR[r].q,prog:0,nest:false,ready:false};S.eggs.push(e);save();sfx('pipi');
@@ -1803,7 +1803,7 @@ function petShop(){petShop0();if(!S.seen)S.seen={};if(S.seen.pet)return;S.seen.p
 function petShop0(){shopBg('pet');syncParty();const pend=S.pets.find(p=>p.pend);if(pend)setTimeout(()=>hatchPick(pend,0),50);
  const eggTile=e=>`<button class="gt" data-egt="${e.id}"><div class="gn">${badge(e.r)}<span>たまご</span></div><img src="${eggImg(e.r,e.sp)}" alt=""><div class="gs">まだ ふかさせてない</div></button>`;
  const petTile=(p,inParty)=>{const st=petStage(p),nx=st<5?PET_T[st+1]:0;return`<button class="gt" data-pt="${p.id}" data-party="${inParty}"><div class="gn">${badge(p.r)}<span>${PETN[p.sp][st]}</span></div><img data-pst="${st}" data-psp="${p.sp}" src="${portrait(petModel(st,p.sp),'right')}" alt=""><div class="gs">${st<5?`しんかまで エサ あと ${nx-p.feed}こ`:'さいごの すがた！'}</div></button>`};
- const nestCard=e=>`<div class="nst"><div class="nsw">${e?`<img class="ne ${e.ready?'eshk':''}" src="${eggImg(e.r,e.sp)}" alt="">`:''}<img class="nb" src="${nestImg()}" alt=""></div>${e?(e.ready?`<div class="note" style="color:#ffd23f">もうすぐ うまれそう！</div><button class="btn y" data-hatch="${e.id}">うまれる！</button>`:`<div class="nm">${badge(e.r)}</div><div class="xpw"><i style="width:${Math.min(100,e.prog/e.need*100)}%"></i></div><div class="note">あと ${e.need-e.prog} もん</div>`):'<div class="note">あき</div>'}</div>`;
+ const nestCard=e=>`<div class="nst"><div class="nsw">${e?`<img class="ne ${e.ready?'eshk':''}" src="${eggImg(e.r,e.sp)}" alt="">`:''}<img class="nb" src="${nestImg()}" alt=""></div>${e?(e.done&&!e.ready?`<div class="nm">${badge(e.r)}</div><div class="note" style="color:#ffd23f">あした うまれるよ</div>`:e.ready?`<div class="note" style="color:#ffd23f">もうすぐ うまれそう！</div><button class="btn y" data-hatch="${e.id}">うまれる！</button>`:`<div class="nm">${badge(e.r)}</div><div class="xpw"><i style="width:${Math.min(100,e.prog/e.need*100)}%"></i></div><div class="note">あと ${e.need-e.prog} もん</div>`):'<div class="note">あき</div>'}</div>`;
  const nest=nestEggs(),bag=S.eggs.filter(e=>!e.nest),stored=storedPets();
  $('#pBody').innerHTML=`<div class="pin">
   <div class="card henc"><img src="${henImg()}" alt=""><div><p style="font-size:21px;line-height:1.5">いらっしゃい！ ここでは ペットの たまごを かったり、ふかさせたり できるよ。</p>
