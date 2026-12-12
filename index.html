@@ -832,7 +832,7 @@ function heroC(m,dir,fr){
    ell(h,cx-1,32,14,13,(dy,hw)=>dy<=0?[-hw,hw-1]:dy<=6?[-hw,hw-2]:null);
    poly(h,[[cx-6,22],[cx-14,26],[cx-18,31],[cx-13,34],[cx-17,40],[cx-11,41],[cx-12,46],[cx-7,43],[cx-3,38],[cx-1,30]]);
    if(!m.helm&&!m.hood&&!m.hat){poly(h,[[cx-2,22],[cx+6,22],[cx-8,16]]);poly(h,[[cx-8,23],[cx,23],[cx-15,20]])}
-   /* まえがみ：ひたいに ながれおちる */ poly(h,[[cx-2,23],[cx+10,26],[cx+13,34],[cx+5,31],[cx-2,31]]);poly(h,[[cx+3,27],[cx+11,29],[cx+7,36]]);
+   /* まえがみ：ひたいに ながれおちる */ poly(h,[[cx-2,23],[cx+10,26],[cx+13,34],[cx+5,31],[cx-2,31]]);poly(h,[[cx+3,25],[cx+12,27],[cx+19,33]]);poly(h,[[cx+5,28],[cx+14,31],[cx+17,38],[cx+9,35]]);if(!m.helm&&!m.hood&&!m.hat)poly(h,[[cx+3,22],[cx+10,23],[cx+15,19]]);R(hd,cx+7,29,1,1);R(hd,cx+10,31,1,1);R(hl,cx+11,28,2,1);
    for(let i=0;i<11;i++){R(hd,cx-3-i,25+Math.floor(i*.5),1,1);R(hd,cx-3-i,31+Math.floor(i*.4),1,1)}for(let i=0;i<7;i++)R(hd,cx-2-i,37+Math.floor(i*.5),1,1);
    R(hl,cx-3,21,5,1);R(hl,cx+2,25,4,1);return}
   /* まえ：あたまの まるみ + かみの かたまり + 3つの まえがみ + よこがみ */
