@@ -2181,7 +2181,7 @@ function tryMove(dx,dy){if(busy())return stopHold();
 function wait(){if(busy()||mode!=='dun')return stopHold();afterStep()}
 function afterStep(){run.steps++;M.turn++;
  const st=hunger();if(st==='dead')return;
- if(M.kind==='norm'){}
+ if(run.steps%30===0&&M.kind==='norm'&&M.enemies.length<30){const p=farTile();if(p&&!enemyAt(p.x,p.y)&&Math.abs(p.x-P.x)+Math.abs(p.y-P.y)>=6){M.enemies.push(mkEnemy(rollType(run.floor),run.floor,p));mini()}}
  if(run.poison>0){run.poison--;if(run.hp>1){run.hp--;M.anims.push({k:'dmg',x:P.x,y:P.y,t:performance.now(),v:1,c:'#9aff6a'})}hud()}
  else if(run.food>0&&run.steps%(EF().regen?2:4)===0&&run.hp<run.max){run.hp++;hud()}
  reveal();
