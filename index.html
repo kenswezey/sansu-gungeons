@@ -2546,7 +2546,7 @@ function evolveFx(a,b,cb,sp){sp=sp||(S.pet&&S.pet.sp)||'snail';PET_N=PETN[sp];co
   for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.l-=.012;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.z,p.z)}requestAnimationFrame(loop)};loop();
  ok.onclick=()=>{on=0;el.classList.remove('on','go');cb&&cb()}}
 /* floor entry */
-function floorIntro(f,T,sub,col){const e=$('#flIn');e.style.setProperty('--fc',T.light||'#ffd23f');e.querySelector('.fl1').textContent=typeof f==='string'?f:'B'+f+'F';e.querySelector('.fl2').textContent=T.name||'';const s=e.querySelector('.fl3');s.textContent=sub||'';s.style.color=col||'#ff8a8a';e.classList.remove('on');void e.offsetWidth;e.classList.add('on');sfx('stairs');clearTimeout(floorIntro.t);floorIntro.t=setTimeout(()=>e.classList.remove('on'),2300);if(M)M.lockT=performance.now()+1900}
+function floorIntro(f,T,sub,col,dly){const e=$('#flIn');e.style.animationDuration=dly?'2.9s':'';e.querySelector('.fl1').style.animationDelay=dly?dly+'s':'';e.style.setProperty('--fc',T.light||'#ffd23f');e.querySelector('.fl1').textContent=typeof f==='string'?f:'B'+f+'F';e.querySelector('.fl2').textContent=T.name||'';const s=e.querySelector('.fl3');s.textContent=sub||'';s.style.color=col||'#ff8a8a';e.classList.remove('on');void e.offsetWidth;e.classList.add('on');sfx('stairs');clearTimeout(floorIntro.t);floorIntro.t=setTimeout(()=>e.classList.remove('on'),dly?3000:2300);if(M)M.lockT=performance.now()+1900}
 /* ---------- mama rescue after defeat ---------- */
 function mamaSay(html,btns){const face=`<img src="${portrait(NPCM.mama)}" alt="" style="width:110px;height:110px">`;dialog(`<div class="card ghead" style="margin:0">${face}<div><div class="nm" style="font-size:22px;color:#ff8ab0">やさしい ママ</div><p style="font-size:21px;line-height:1.6;margin:6px 0 0">${html}</p></div></div>`,btns)}
 function mamaRescue(lost,miss,done){const has=Object.values(lost).some(n=>n>0);
@@ -2926,7 +2926,7 @@ function oyakusoku(){let o=document.getElementById('oyak');if(o)o.remove();sfx('
  <div class="oyb l" style="--d:4.1s"><button class="btn g" id="oyY">はい</button><button class="btn" id="oyN">いいえ</button></div></div>`;
  $('#title').appendChild(o);
  $('#oyY').onclick=()=>{sfx('jajan');$('#oyak .oybox').style.opacity=0;const T=$('#title');T.classList.add('tzoom');
-  setTimeout(()=>{floorIntro('はじまりの まち',{light:'#ffd23f'},'','#ffd23f');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{o.remove();enterTown();T.classList.remove('tzoom')},60)))},1900)};
+  setTimeout(()=>{floorIntro('はじまりの まち',{light:'#ffd23f'},'','#ffd23f',.7);setTimeout(()=>{o.remove();enterTown();T.classList.remove('tzoom')},150)},1900)};
  $('#oyN').onclick=()=>{sfx('ng');const b=o.querySelector('.oybox');b.innerHTML='<p class="no">それじゃぁ だめだ。</p>';document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),900);setTimeout(()=>o.remove(),2300)}}
 /* ---------- init ---------- */
 townTex();
