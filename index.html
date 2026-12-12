@@ -170,7 +170,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .tbar.low>i{background:var(--red)}
 .tbar.stop>i{background:#7aa0c8}
 .tsec{min-width:1.6em;text-align:right;font-size:34px;font-weight:bold;line-height:1}.bic{width:30px;height:30px;vertical-align:middle;image-rendering:pixelated}#herbB b,#herbB .bic{vertical-align:middle}#herbB b{font-size:22px;margin-left:4px}
-.bmsg{min-height:2.9em;font-size:20px;color:#ffe9b0}
+.qbox{position:relative}.bmsg{position:absolute;left:0;right:0;bottom:100%;font-size:20px;color:#ffe9b0;background:rgba(8,6,4,.72);padding:4px 10px;z-index:3;pointer-events:none}.bmsg:empty{display:none}
 .ans{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:8px 16px;max-width:760px;width:100%;margin:0 auto}
 .ans .btn{min-height:84px;font-size:42px}
 .bbot{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px 16px;max-width:760px;width:100%;margin:0 auto;flex-wrap:wrap}
@@ -295,7 +295,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .hud{gap:6px;padding:6px 8px;font-size:15px;flex-wrap:wrap}.hud .fl{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}.hud .hpt{font-size:14px}.hud .rt{gap:4px;font-size:14px}.hud img{width:20px;height:20px}
 .btop{padding:6px 10px 0}.btop .nm{font-size:18px;margin-bottom:3px}
 .arena{min-height:90px}
-.qbox{padding:2px 10px}.qq{font-size:clamp(34px,11vw,52px)}.tline{margin:4px 0;gap:6px}.tbar{height:12px}.tsec{font-size:28px}.bmsg{font-size:15px;min-height:2.4em}
+.qbox{padding:2px 10px}.qq{font-size:clamp(34px,11vw,52px)}.tline{margin:4px 0;gap:6px}.tbar{height:12px}.tsec{font-size:28px}.bmsg{font-size:15px}
 .ans{gap:8px;padding:4px 10px}.ans .btn{min-height:58px;font-size:32px}
 .ans.kp{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:2px 8px}.ans.kp .btn{min-height:44px;font-size:24px}
 .bbot{padding:4px 10px 10px;gap:6px}.bbot .me{flex:1 1 150px;font-size:14px}.bbot .btn{padding:8px 10px;font-size:16px;min-height:0}
@@ -304,7 +304,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 }
 @media (max-width:600px){.tmenu .row .btn{font-size:14px;padding:6px 2px}.oybox{padding:14px 12px}.oybox h2{font-size:clamp(20px,6vw,28px);margin-bottom:8px}.oybox .l{font-size:clamp(15px,4.4vw,19px);line-height:1.55;margin:5px 0}.oybox .q{font-size:clamp(18px,5.2vw,24px)}.oyb{gap:10px}.oyb .btn{min-width:110px;min-height:58px;font-size:24px}}
 @media (max-height:480px) and (orientation:landscape){
-.hud{padding:3px 8px;font-size:14px}.btop{padding:3px 10px 0}.btop .nm{font-size:16px;margin-bottom:2px}.arena{min-height:60px}.qq{font-size:32px}.tline{margin:2px 0}.bmsg{font-size:13px;min-height:1.6em}.ans{grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 10px}.ans .btn{min-height:44px;font-size:26px}.bbot{padding:2px 10px 4px}
+.hud{padding:3px 8px;font-size:14px}.btop{padding:3px 10px 0}.btop .nm{font-size:16px;margin-bottom:2px}.arena{min-height:60px}.qq{font-size:32px}.tline{margin:2px 0}.bmsg{font-size:13px}.ans{grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 10px}.ans .btn{min-height:44px;font-size:26px}.bbot{padding:2px 10px 4px}
 }
 /* FF6風：あしもと(feet)の たて位置%を スロットごとに きめる。ちへいせんは 18%。
    --h=キャラの大きさ、 bottom = 100% - feet - .29*h（はこの したの よはく分） */
