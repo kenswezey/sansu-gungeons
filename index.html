@@ -421,7 +421,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v149</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v150</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -2528,7 +2528,7 @@ function weaponFx(t,col,crit){const g=afxTarget(),k=crit?1.35:1,L=g.s*.95*k,W='#
  const ef=EF();if(ef.fire)parts(g.x,g.y+L*.1,['#ff9a30','#ff5a1a','#ffd060'],12,5,-.5,700,5);if(ef.psn)parts(g.x,g.y,['#7aff5a','#3aa02a'],8,4,-.3,700,4);if(ef.chill)parts(g.x,g.y-L*.1,['#bfe8ff','#ffffff','#7ac8ff'],8,5,.4,600,4)}
 function heroAtk(d,fast,th){const hi=$('#heroImg'),w=Wp();hi.classList.remove('lunge','hurtA');void hi.offsetWidth;hi.classList.add('lunge');
  {const T=[[0,11],[110,12],[190,13],[290,14],[430,0]];T.forEach(([t,f])=>setTimeout(()=>{if(!B)return;hi.src=f?portrait(heroModel(),'left',f):portrait(heroModel(),'left')},t))}
- setTimeout(()=>{if(!B)return;const img=$('#enImg');img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('hit');pop(d,th?'#ffe040':fast?'#ffd23f':'#fff');sfx('slash');weaponFx(w.t||'sword',w.col||'#ffffff',fast)},210)}
+ setTimeout(()=>{if(!B)return;const img=$('#enImg');img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('hit');sfx('slash');weaponFx(w.t||'sword',w.col||'#ffffff',fast)},210)}
 const petNm=i=>{const p=partyPets()[i]||partyPets()[0];return p?(p.nn||(PETSP[p.sp]||{}).nm||'ペット'):'ペット'};
 const ansHide=h=>$('#ans').querySelectorAll('button').forEach(b=>b.style.visibility=h?'hidden':'');
 function petPhase(n){if(!B)return;const nm=PAI.map(petNm).join('と ');ansHide(1);$('#qq').innerHTML=`<span style="color:#8aff8a;font-size:.8em">${nm}の こうげき！</span>`;$('#bmsg').innerHTML=`<b style="color:#8aff8a">${nm}が てきに とびかかった！ +${n}</b>`;setTimeout(()=>{if(B)petAtk(n)},250);setTimeout(()=>{if(B)ansHide(0)},1250)}
