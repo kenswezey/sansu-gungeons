@@ -146,13 +146,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #heroImg.lunge{animation:hlunge .5s ease-out}
 @keyframes hlunge{0%{transform:translateX(0)}30%,60%{transform:translateX(calc(-1*min(36vw,330px)))}100%{transform:translateX(0)}}
 #petImg.lunge{animation:plunge .55s ease-out}
-@keyframes plunge{0%{transform:translateX(0)}30%,60%{transform:translateX(calc(-1*min(30vw,280px)))}100%{transform:translateX(0)}}
-#petImg.guard{animation:pguard .6s ease-out}
-@keyframes pguard{0%{transform:translateX(0)}30%{transform:translateX(min(8vw,90px)) translateY(-18px)}45%{filter:brightness(3)}100%{transform:none}}
+@keyframes plunge{0%{transform:translateX(0)}30%,60%{transform:translateX(calc(-1*min(46vw,420px))) translateY(8%)}100%{transform:translateX(0)}}
+#ally3.lunge{animation:plunge3 .55s ease-out}
+@keyframes plunge3{0%{transform:translateX(0)}30%,60%{transform:translateX(calc(-1*min(30vw,280px)))}100%{transform:translateX(0)}}
+#petImg.guard{animation:pguard .9s ease-out;z-index:5}
+@keyframes pguard{0%{transform:none}25%,75%{transform:translateX(calc(-1*min(20vw,190px))) translateY(min(8vw,70px))}100%{transform:none}}
+#ally3.guard{animation:pguard3 .9s ease-out}
+@keyframes pguard3{0%{transform:none}25%,75%{transform:translateX(calc(-1*min(8vw,70px)))}100%{transform:none}}
 #heroImg.hurtA{animation:hhurt .45s}
 @keyframes hhurt{20%{transform:translateX(14px);filter:brightness(3) drop-shadow(0 8px 0 rgba(0,0,0,.4))}50%{transform:translateX(-8px)}100%{transform:none}}
-#enImg.elunge{animation:elunge .5s ease-out}
-@keyframes elunge{0%{transform:translateX(0)}35%,55%{transform:translateX(min(30vw,280px))}100%{transform:translateX(0)}}
+#enImg.elunge{animation:elunge .6s ease-out}
+@keyframes elunge{0%{transform:translateX(0)}35%,55%{transform:translateX(min(36vw,330px)) scale(1.12)}100%{transform:translateX(0)}}
 #afx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes bob{50%{transform:translateY(-4px)}}
 #enImg.hit{animation:shake .35s}
@@ -2351,7 +2355,7 @@ function mamaOkoz(){if(mode!=='town'||!S.today||S.today.d!==today())return;const
  talkSeq(NPCM.mama,'ママ',[`あら！ きょうは ${n}もん も とけたのね！`,'すごいわ！',['はい、おこずかい。',()=>`<div class="loot"><span class="chip"><img src="${coinImg()}" alt="">ガチャコイン ×${coins}</span></div>`,()=>sfx('jajan')]])}
 /* ---------- battle (one shared timer per battle) ---------- */
 const limOf=e=>{const h=1-EF().haste;return Math.round((e.oni?6000:e.metal?3000:e.bomb?5000:e.boss?6000+EF().time*200:e.fast?Math.max(4000,(S.set.time+EF().time)*350):(S.set.time+EF().time)*500)*(e.metal||e.bomb?1:h))};
-function fxReset(){const img=$('#enImg');img.classList.remove('hit','frz','elunge');['#heroImg','#petImg','#ally3'].forEach(k=>$(k).classList.remove('lunge','guard','hurtA'));$('#pop').classList.remove('on');$('#slash').classList.remove('on');$('#bat').classList.remove('hurt','boom','zap')}
+function fxReset(){const img=$('#enImg');img.classList.remove('hit','frz','elunge');['#heroImg','#petImg','#ally3'].forEach(k=>$(k).classList.remove('lunge','guard','hurtA'));ansHide(0);$('#pop').classList.remove('on');$('#slash').classList.remove('on');$('#bat').classList.remove('hurt','boom','zap')}
 function startBattle(e){if(B)return;stopHold();fxReset();const lim=limOf(e);B={e,q:null,lock:true,streak:0,raf:0,lim,left:lim,run0:0,q0:0,que:[],got:{},ups:[],kills:[],calls:0,qn:0,em:0};
  if(run.floor>=8&&!e.boss&&!e.metal&&!e.oni&&Math.random()<.35){B.que.push(mkEnemy(rollTypeNoMetal(run.floor),run.floor,e))}
  music(e.boss?'boss':'battle');if(e.boss)sfx('roar');$('#bat').classList.add('on');$('#bat').classList.toggle('bossb',!!e.boss);sceneSet();showFoe();
@@ -2392,19 +2396,19 @@ function answer(v,btn){if(!B||B.lock)return;const fast=performance.now()-B.q0<cr
  const ef=EF();
  if(ok){eggProg();B.streak++;let d=atkV()*(fast?1.5:1)*(1+Math.min(B.streak-1,5)*.1);d=Math.max(1,Math.round(d)+ef.fire-e.def)+ef.mag;let th=0;if(ef.thCh&&Math.random()<ef.thCh){th=ef.thDmg;d+=th}
   if(e.metal)d=e.hp;if(e.boss){d=th?2:1;B.left=B.lim}const pa=e.metal?0:petAssist();e.hp-=d+pa;if(ef.burn)e.burning=1;if(ef.psn)e.poisoned=1;
-  heroAtk(d,fast,th);setTimeout(()=>dmgPop(d+pa,fast),200);if(pa)setTimeout(()=>petAtk(pa),520);
+  heroAtk(d,fast,th);setTimeout(()=>dmgPop(d+pa,fast),200);if(pa)setTimeout(()=>petPhase(pa),900);
   if(th){setTimeout(()=>{if(!B)return;sfx('zap');const bt=$('#bat');bt.classList.remove('zap');void bt.offsetWidth;bt.classList.add('zap')},250)}
-  $('#bmsg').innerHTML=`ズバッ！ ${fast?'<b style="color:#ffd23f">はやい！クリティカル！</b> ':''}${th?'<b style="color:#ffe040">かみなり！ </b>':''}${ef.fire&&!e.boss?' <span style="color:#ff7a2a">（ほのお+'+ef.fire+'）</span>':''}${ef.mag&&!e.boss?' <span style="color:#c08aff">（まほう+'+ef.mag+'）</span>':''}${pa?` <b style="color:#8aff8a">ペットも こうげき！ +${pa}</b>`:''}${e.boss?` <span class="note">（あと ${Math.max(0,e.hp)}もん）</span>`:''}${e.def?` <span class="note">（ぼうぎょ −${e.def}）</span>`:''}`;bhud();
-  setTimeout(e.hp<=0?win:nextQ,(th?1400:1100)+(pa?500:0))}
+  $('#bmsg').innerHTML=`ズバッ！ ${fast?'<b style="color:#ffd23f">はやい！クリティカル！</b> ':''}${th?'<b style="color:#ffe040">かみなり！ </b>':''}${ef.fire&&!e.boss?' <span style="color:#ff7a2a">（ほのお+'+ef.fire+'）</span>':''}${ef.mag&&!e.boss?' <span style="color:#c08aff">（まほう+'+ef.mag+'）</span>':''}${e.boss?` <span class="note">（あと ${Math.max(0,e.hp)}もん）</span>`:''}${e.def?` <span class="note">（ぼうぎょ −${e.def}）</span>`:''}`;bhud();
+  setTimeout(e.hp<=0?win:nextQ,(th?1400:1100)+(pa?1300:0))}
  else{B.streak=0;B.left=B.lim;
   if(ef.freeze&&Math.random()<ef.freeze){$('#enImg').classList.add('frz');sfx('ng');$('#bmsg').innerHTML=`${v===null?'じかんぎれ！':'ざんねん！'} こたえは <b style="color:#ffd23f;font-size:26px">${q.s} = ${q.ans}</b><br><b style="color:#8ad0ff">${e.nm}は こおりで うごけない！</b>`;setTimeout(()=>{if(B)drawTimer(B.left)},600);setTimeout(nextQ,2100);return}
   const d=e.mama?Math.ceil(run.max/6):e.oni?Math.max(2,e.atk+Math.floor(run.floor/4)-Math.floor(defV()/3)):Math.max(1,Math.round(e.atk-defV()-ef.chill-ef.guard+ef.frail));const pg=!e.mama&&!e.oni&&petGuard(),dd=pg?0:d,g=hurt(dd);
-  if(pg)petGuardFx();else{const bt=$('#bat');bt.classList.remove('hurt');void bt.offsetWidth;bt.classList.add('hurt');sfx(e.boss?'roar':'ng');heroHurtFx()}
+  if(pg){petGuardFx();setTimeout(()=>{if(B)$('#qq').innerHTML=`<span style="color:#8aff8a;font-size:.8em">${petNm(PGI)}が ゆうしゃを かばった！</span>`},300)}else{const bt=$('#bat');bt.classList.remove('hurt');void bt.offsetWidth;bt.classList.add('hurt');sfx(e.boss?'roar':'ng');heroHurtFx()}
   const called=e.summon&&summon();let ex='';
   if(e.heal&&e.hp<e.max){const h=Math.max(1,Math.round(e.max*.3));e.hp=Math.min(e.max,e.hp+h);ex+=`<br><b style="color:#ff5ab0">まじょは くすりを のんで ${h} かいふくした！</b>`}
   if(e.psn&&run.hp>0){run.poison=Math.max(run.poison,6);ex+='<br><b style="color:#9aff6a">どくを うけた！</b>'}
   $('#bmsg').innerHTML=`${v===null?'じかんぎれ！':'ざんねん！'} こたえは <b style="color:#ffd23f;font-size:26px">${q.s} = ${q.ans}</b><br>${pg?'<b style="color:#8aff8a">ペットが かばってくれた！ ダメージ 0！</b>':d+' の ダメージを うけた！'}${ef.chill?' <span style="color:#8ad0ff">（ひえひえ −'+ef.chill+'）</span>':''}${called?'<br><b style="color:#c08aff">まじゅつしが ゾンビを よびだした！</b>':''}${ex}${g}`;bhud();
-  setTimeout(()=>{if(B)drawTimer(B.left)},600);setTimeout(run.hp<=0?(e.mama?mamaLose:lose):nextQ,called||ex?2600:2100)}}
+  setTimeout(()=>{if(B)drawTimer(B.left)},600);setTimeout(run.hp<=0?(e.mama?mamaLose:lose):nextQ,(called||ex?2600:2100)+(pg?500:0))}}
 function explode(timeout){const e=B.e;B.streak=0;sfx('boom');const bt=$('#bat');bt.classList.remove('boom');void bt.offsetWidth;bt.classList.add('boom');
  B.gone='ドッカンは ばくはつして きえた…';const i=M.enemies.indexOf(e);if(i>=0)M.enemies.splice(i,1);if(run.hp>1)run.hp=1;$('#enImg').src='';$('#ans').innerHTML='';
  $('#bmsg').innerHTML=`<b style="color:#ff5a3a;font-size:30px">ドッカーン！！</b><br>${timeout?'じかんぎれ！':'まちがえた！'} こたえは ${B.q.s} = ${B.q.ans}<br>ばくはつで HPが 1に なっちゃった！`;bhud();
@@ -2520,9 +2524,12 @@ function weaponFx(t,col,crit){const g=afxTarget(),k=crit?1.35:1,L=g.s*.95*k,W='#
 function heroAtk(d,fast,th){const hi=$('#heroImg'),w=Wp();hi.classList.remove('lunge','hurtA');void hi.offsetWidth;hi.classList.add('lunge');
  {const T=[[0,11],[110,12],[190,13],[290,14],[430,0]];T.forEach(([t,f])=>setTimeout(()=>{if(!B)return;hi.src=f?portrait(heroModel(),'left',f):portrait(heroModel(),'left')},t))}
  setTimeout(()=>{if(!B)return;const img=$('#enImg');img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('hit');pop(d,th?'#ffe040':fast?'#ffd23f':'#fff');sfx('slash');weaponFx(w.t||'sword',w.col||'#ffffff',fast)},210)}
+const petNm=i=>{const p=partyPets()[i]||partyPets()[0];return p?(p.nn||(PETSP[p.sp]||{}).nm||'ペット'):'ペット'};
+const ansHide=h=>$('#ans').querySelectorAll('button').forEach(b=>b.style.visibility=h?'hidden':'');
+function petPhase(n){if(!B)return;const nm=PAI.map(petNm).join('と ');ansHide(1);$('#qq').innerHTML=`<span style="color:#8aff8a;font-size:.8em">${nm}の こうげき！</span>`;$('#bmsg').innerHTML=`<b style="color:#8aff8a">${nm}が てきに とびかかった！ +${n}</b>`;setTimeout(()=>{if(B)petAtk(n)},250);setTimeout(()=>{if(B)ansHide(0)},1250)}
 function petAtk(n){for(const i of PAI){const pi=$(i?'#ally3':'#petImg');pi.classList.remove('lunge','guard');void pi.offsetWidth;pi.classList.add('lunge')}
  setTimeout(()=>{if(!B)return;const img=$('#enImg');img.classList.remove('hit');void img.offsetWidth;img.classList.add('hit');pop('+'+n,'#8aff8a','52%','34%');sfx('slash');const g=afxTarget();afxAdd(380,(x,p)=>{for(let i=0;i<3;i++){seg(x,[g.x-g.s*.3,g.y-g.s*.2+i*10],[g.x+g.s*.3,g.y+g.s*.1+i*10],Math.min(1,p/.4),7*(1-p),`rgba(255,255,255,${1-p})`)}});parts(g.x,g.y,['#8aff8a','#ffffff','#ff9ad0'],10,6,.2,480,4)},230)}
-function petGuardFx(){const pi=$(PGI?'#ally3':'#petImg'),hi=$('#heroImg'),img=$('#enImg');img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('elunge');pi.classList.remove('lunge','guard');void pi.offsetWidth;pi.classList.add('guard');
+function petGuardFx(){const pi=$(PGI?'#ally3':'#petImg'),hi=$('#heroImg'),img=$('#enImg');img.classList.remove('hit','elunge');pi.classList.remove('lunge','guard');void pi.offsetWidth;pi.classList.add('guard');setTimeout(()=>{if(!B)return;img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('elunge')},300);setTimeout(()=>{if(!B)return;pi.style.filter='brightness(3)';setTimeout(()=>pi.style.filter='',120)},560);
  setTimeout(()=>{if(!B)return;sfx('poof');pop('かばった！','#8aff8a','62%','24%');const a=$('#arena').getBoundingClientRect(),r=pi.getBoundingClientRect();parts(r.left-a.left+r.width/2,r.top-a.top+r.height/2,['#ffffff','#8aff8a'],12,6,.3,500,4)},250)}
 function heroHurtFx(){const hi=$('#heroImg'),img=$('#enImg');if(!img.classList.contains('frz')){img.classList.remove('hit','elunge');void img.offsetWidth;img.classList.add('elunge')}setTimeout(()=>{hi.classList.remove('lunge','hurtA');void hi.offsetWidth;hi.classList.add('hurtA')},230)}
 /* typed answers */
