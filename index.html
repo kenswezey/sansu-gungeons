@@ -722,7 +722,7 @@ function charC(m,dir,fr){return cache(`c${m.id}|${dir}|${fr}`,()=>{
  const arm=(X,Y)=>bx(X,Y,thin?2:3,8,2,sleeve,(x,X,Y,W,H)=>{if(K==='zombie')px(x,m.skin,X,Y+3,W,H-3);px(x,m.skin,X,Y+H-2,W,2);px(x,dk(m.skin,.22),X,Y+H-.5,W,.5);px(x,lt(m.skin,.2),X,Y+H-2,W,.5)},null,null,K==='human');
  const leg=(X,Y,h,col,w)=>bx(X,Y,w,h,2,col,(x,X,Y,W,H)=>{px(x,m.shoes,X,Y+H-2,W,2);px(x,lt(m.shoes,.3),X+.5,Y+H-2,W-1,.5);px(x,dk(m.shoes,.45),X,Y+H-.5,W,.5)},null,null,!thin);
  const wc=m.weapon?gearC(m.weapon,32):null;
- const weap=(hx,hy)=>{if(wc){const u=GRIP2[m.weapon.t]||6;x.drawImage(wc,hx-u/2,hy-(32-u)/2,16,16)}};
+ const weap=(hx,hy)=>{if(wc){const u=GRIP2[m.weapon.t]||6;x.drawImage(wc,hx-(16+(u-16)*GK)/2/GK,hy-(16+(16-u)*GK)/2/GK,16/GK,16/GK)}};
  const xb=(X,Y)=>{px(x,'#5a3a20',X,Y,1.2,7);px(x,'#3a2a1a',X-3,Y+1.5,7,1);px(x,'#c8c8c8',X-3,Y+2.5,7,.5);px(x,'#8a8a90',X+.2,Y-1,.8,1.5)};
  const bwc=typeof m.bow==='string'?m.bow:'#7a4a20';const bow=(X,Y)=>{px(x,bwc,X,Y+1,1,12);px(x,lt(bwc,.25),X,Y+1,.5,12);px(x,bwc,X+1,Y,1,1.5);px(x,bwc,X+1,Y+12.5,1,1.5);px(x,'#eeeeee',X+1.5,Y+1,.5,12)};
  const torso=m.armor?m.armor.col:m.shirt;
@@ -777,8 +777,8 @@ function heroC(m,dir,fr){
  const robe=!!m.robe||st==='robe'||st==='cloth'||st==='assassin';
  const metal=ar&&['plate','chain','scale','chest','bone','crystal','samurai'].includes(st);
  const body=ar?ar.col:m.shirt,trim=ar?ar.trim:dk(m.shirt,.3),sleeve=ar&&!metal?ar.col:ar?dk(ar.col,.15):m.shirt;
- const wc=m.weapon?gearC(m.weapon,32):null,u=m.weapon&&GRIP2[m.weapon.t]||6;
- const weap=(gx,gy)=>{if(!wc)return;if(ap){x.save();x.translate(cx+ap[0],ap[1]);x.rotate(ap[2]);x.drawImage(wc,-u,-(32-u),32,32);x.restore()}else x.drawImage(wc,gx-u,gy-(32-u),32,32)};
+ const wc=m.weapon?gearC(m.weapon,32):null,u=m.weapon&&GRIP2[m.weapon.t]||6,g0=16+(u-16)*GK,g1=16+(16-u)*GK;
+ const weap=(gx,gy)=>{if(!wc)return;if(ap){x.save();x.translate(cx+ap[0],ap[1]);x.rotate(ap[2]);x.drawImage(wc,-g0/GK,-g1/GK,32/GK,32/GK);x.restore()}else x.drawImage(wc,gx-g0/GK,gy-g1/GK,32/GK,32/GK)};
  const IR='#3a4aa8';
  
  /* ---- あし ---- */
@@ -1088,6 +1088,7 @@ function wShape(t,u,v){const A=Math.abs(v);
   for(let k=0;k<8;k++){const an=k*Math.PI/4,du=u-23.5-Math.cos(an)*5,dv=v-Math.sin(an)*5;if(Math.hypot(du,dv)<1)return['gtip',0]}if(u>=18.5&&u<20&&A<1.6)return['guard',v/1.6];return null}
  if(t==='staff'){if(u>=1&&u<24&&A<.75)return['shaft',v/.75];const d=Math.hypot(u-26.5,v);if(d<2.8)return['ball',d/2.8];if(u>=22.5&&u<24.5&&A<2.2)return['guard',v/2.2];return null}
  return null}
+const GK=.76,FT=v=>(v-16)/GK+16;
 const GRIP2={sword:5.8,broad:5.8,dagger:5.8,rapier:5.8,katana:5,axe:6,hammer:6,trident:8,scythe:7,mace:6,staff:8};
 const NZ=(i,j,s)=>{let h=(i*374761393+j*668265263+s*1442695041)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967296};
 function finish(c,N,glow){const x=c.getContext('2d'),im=x.getImageData(0,0,N,N),d=im.data,A=i=>d[i*4+3]>0,out=[];
@@ -1096,7 +1097,7 @@ function finish(c,N,glow){const x=c.getContext('2d'),im=x.getImageData(0,0,N,N),
  x.putImageData(im,0,0);return c}
 function weapArt(g,N){const c=mk(N,N),x=c.getContext('2d'),sc=32/N,col=g.col,gd=g.gd||'#c8a040',gem=g.gem||RCOL[gRank(g)]||lt(gd,.3),wood='#6b4423';
  const shade=(b,s)=>s<-.5?lt(b,.5):s<-.12?lt(b,.2):s<.45?b:dk(b,.32);
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=(i+.5)*sc,Y=(j+.5)*sc,u=(X+32-Y)/2,v=(X-(32-Y))/2;const r=wShape(g.t,u,v);if(!r)continue;const[p,s]=r;let cl;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=FT((i+.5)*sc),Y=FT((j+.5)*sc),u=(X+32-Y)/2,v=(X-(32-Y))/2;const r=wShape(g.t,u,v);if(!r)continue;const[p,s]=r;let cl;
   const n=NZ(i,j,7)-.5;
   const rk2=gRank(g);
   if(p==='blade'||p==='head')cl=shade(col,s+n*.15);else if(p==='fuller')cl=rk2?(Math.floor(u*1.3)%3===0?lt(gem,.35):dk(col,.15)):dk(col,.2);else if(p==='guard')cl=shade(gd,s);else if(p==='gtip')cl=shade(rk2?gem:lt(gd,.15),s);
@@ -1117,8 +1118,8 @@ function armorArt(g,N){const c=mk(N,N),x=c.getContext('2d'),sc=32/N,col=g.col,tr
    if(Y<10.5&&X>=12.5&&X<18.5)return 0;return Y>=7&&Y<21&&Math.abs(X-cx)<7.5?1:0}
   :(X,Y)=>{if(Y<5||Y>28.5)return 0;const pad=(Y<11.5)&&((X>=2.5&&X<11.5)||(X>=19.5&&X<28.5));const w=Y>22?(Y-22)*.35:0;const tor=Y>=7&&X>=8+w&&X<23+0-w;if(Y<10.5&&X>=12.5&&X<18.5&&!pad)return 0;return pad?2:tor?1:0};
  const side=dk(col,.42),top=lt(col,.25);
- for(let k=4;k>=1;k--)for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=(i+.5)*sc-k*.9,Y=(j+.5)*sc+k*.9;if(inside(X,Y))px(x,inside(X,Y+.9)?side:top,i,j)}
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=(i+.5)*sc,Y=(j+.5)*sc,p=inside(X,Y);if(!p)continue;
+ for(let k=4;k>=1;k--)for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=FT((i+.5)*sc)-k*.9,Y=FT((j+.5)*sc)+k*.9;if(inside(X,Y))px(x,inside(X,Y+.9)?side:top,i,j)}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=FT((i+.5)*sc),Y=FT((j+.5)*sc),p=inside(X,Y);if(!p)continue;
   const edge=!inside(X-1.1,Y)||!inside(X+1.1,Y)||!inside(X,Y-1.1)||!inside(X,Y+1.1);let cl=col;const n=(NZ(i,j,5)-.5)*.12;
   if(p===2)cl=(Y<6.3)?lt(tr,.3):tr;
   if((ST==='robe'||ST==='assassin')&&p===2)cl=Y>16?tr:dk(col,.12);
