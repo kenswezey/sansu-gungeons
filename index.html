@@ -408,7 +408,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 #stBtn{min-height:40px;font-size:18px;padding:4px 8px}
 .stp{display:grid;gap:14px;max-width:900px;width:100%;margin:0 auto}.stp>.card{width:100%;box-sizing:border-box;justify-self:stretch}.sthd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:24px}.sthd .lvbadge{font-size:22px}
 .stmain{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}.stmain .pic{background:rgba(255,255,255,.06);border:3px solid var(--line);text-align:center;padding:6px}.stmain .pic img{width:100%;max-width:200px;image-rendering:pixelated}
-.sttb{display:grid;gap:4px;font-size:20px}.str{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 10px;background:rgba(255,255,255,.05);border-left:5px solid #ffd23f}.str b{color:#ffe9a0;text-align:right}
+.sttb{display:grid;gap:4px;font-size:20px}.str{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,.05);border-left:5px solid #ffd23f}.str img{width:32px;height:32px;image-rendering:pixelated}.str b{color:#ffe9a0;text-align:right}
 .steq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.steq>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;background:rgba(255,255,255,.05);padding:6px;border:2px solid #4a4038}.steq img{width:44px;height:44px;image-rendering:pixelated}.steq .t{font-size:13px;color:#b8a888}.steq .n{font-size:16px}
 .stpets{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.stpets>div{flex:0 0 112px;text-align:center;background:rgba(255,255,255,.05);border:2px solid #4a4038;padding:6px 4px;font-size:14px}.stpets img{width:96px;height:96px;image-rendering:pixelated;object-fit:contain}.stpets .in{border-color:#ffd23f}
 @media (max-width:600px){.stmain{grid-template-columns:1fr}.stmain .pic img{max-width:150px}.steq{grid-template-columns:1fr}.sttb{font-size:17px}}
@@ -2785,15 +2785,24 @@ $('#startB').onclick=oyakusoku;$('#tRec').onclick=()=>openPanel('九九の き�
 
 
 const packImg=()=>uri('ipack',()=>art(16,16,(x,P)=>{P('#3a1a4a',3,3,10,12);P('#7a3ab0',4,4,8,10);P('#9a5ad0',4,4,2,10);P('#5a2a8a',4,9,8,1);P('#ffd23f',7,10,2,2);P('#3a1a4a',5,1,6,1);P('#3a1a4a',5,1,1,3);P('#3a1a4a',10,1,1,3);P('#c8a0ff',12,2,1,1);P('#fff',13,5,1,1);P('#c8a0ff',2,7,1,1)}));
+const STI={};
+function stIcon(k){if(STI[k])return STI[k];const c=mk(16,16),x=c.getContext('2d');const R=(col,X,Y,W,H)=>{x.fillStyle=col;x.fillRect(X,Y,W,H)};
+ const P=(col,pts)=>pts.forEach(([a,b])=>R(col,a,b,1,1));
+ if(k==='lv'){/* ほし */const rows=['.......yy.......','.......yy.......','......yyyy......','......yyyy......','yyyyyyyyyyyyyyyy','.yyyyyyyyyyyyyy.','..yyyyyyyyyyyy..','...yyyyyyyyyy...','....yyyyyyyy....','....yyyyyyyy....','...yyyy..yyyy...','..yyyy....yyyy..','..yyy......yyy..','................','................','................'];rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==='y')R(j<6?'#ffe45a':j<10?'#ffc82a':'#e8a010',i,j,1,1)}));R('#fff6b0',7,2,2,3);R('#fff6b0',4,5,3,1)}
+ else if(k==='xp'){/* ひかる たま */for(let j=0;j<16;j++)for(let i=0;i<16;i++){const d=Math.hypot(i-7.5,j-7.5);if(d<=6.3){const t=Math.hypot(i-5.5,j-5.5);R(t<2?'#ffffff':t<4?'#a8e4ff':d<4.8?'#4aa8f0':'#2a6ad0',i,j,1,1)}}R('#d8f4ff',4,3,2,1);R('#d8f4ff',3,4,1,2)}
+ else if(k==='hp'){/* くすりびん */R('#c8a070',6,1,4,2);R('#e8dcc0',6,3,4,2);R('#9ad0ff',5,5,6,1);for(let j=6;j<14;j++){const w=j<8?6+(j-6):8;R(j<9?'#ff6a7a':j<12?'#e83a52':'#b82040',8-w/2,j,w,1)}R('#ffc0c8',5,7,1,3);R('#fff',4,5,1,1)}
+ else if(k==='atk'){/* けん */for(let t=0;t<11;t++){R(t<9?'#e8eef4':'#fff',3+t,11-t,2,2);R('#9aa8b8',4+t,12-t,1,1)}R('#8a5a2a',2,12,3,3);R('#c8a040',4,9,5,2);R('#c8a040',6,11,2,2);R('#5a3a1a',1,14,2,2)}
+ else if(k==='def'){/* たて */const rows=['..oooooooooooo..','.occcccccccccco.','.occcbbbbbbccco.','.occcbbbbbbccco.','.occcbbbbbbccco.','.occcccccccccco.','..occcccccccco..','..occcccccccco..','...occcccccco...','....occccccco...','.....occcco.....','......occo......','.......oo.......'];rows.forEach((r,j)=>[...r].forEach((ch,i)=>{const m={o:'#1a2a4a',c:'#4a7ad0',b:'#ffd23f'}[ch];if(m)R(m,i,j,1,1)}));R('#9ac0ff',3,2,1,5)}
+ STI[k]=c.toDataURL();return STI[k]}
 /* ---------- ステータス画面 ---------- */
 function statusPanel(){const hm=heroModel(),w=Wp(),a=Ar(),c=Ac(),need=recNeed();
  const eq=(g,t)=>g?`<div><img src="${gearImg(g)}" alt=""><div><div class="t">${t}</div><div class="n ${RCLS[gRank(g)]}">${g.n}</div><div class="t">Lv.${skOf(g.id).lv}</div></div></div>`:`<div><div></div><div><div class="t">${t}</div><div class="n">なし</div></div></div>`;
- const row=(k,v)=>`<div class="str"><span>${k}</span><b>${v}</b></div>`;
+ const row=(ic,k,v)=>`<div class="str"><img src="${ic}" alt=""><span>${k}</span><b>${v}</b></div>`;
  const pets=[...partyPets(),...storedPets()];
  $('#pBody').innerHTML=`<div class="pin stp">
   <div class="card"><div class="sthd">${lvBadge()}<span>じぶん</span>${S.title?`<span style="color:#ffd23f;font-size:.8em">〔${S.title}〕</span>`:''}</div></div>
   <div class="card stmain"><div class="pic"><img src="${portrait(hm,'down')}" alt="じぶんの すがた"></div>
-   <div class="sttb">${row('レベル',S.rec.lv)}${row('けいけんち',`${S.rec.xp} / ${need}`)}${row('さいだいHP',maxHP())}${row('こうげき',atkV())}${row('ぼうぎょ',defV())}${row('エメラルド',S.em)}${row('さいこう とうたつ','B'+(S.best||0)+'F')}${row('たおした かず',S.kills||0)}${row('ぼうけんの かいすう',S.dives||0)}</div></div>
+   <div class="sttb">${row(stIcon('lv'),'レベル',S.rec.lv)}${row(stIcon('xp'),'つぎの レベルまで','あと '+(need-S.rec.xp))}${row(stIcon('hp'),'さいだいHP',maxHP())}${row(stIcon('atk'),'こうげき',atkV())}${row(stIcon('def'),'ぼうぎょ',defV())}${row(matImg('em'),'エメラルド',S.em)}</div></div>
   <div class="card"><div class="sec" style="margin:0 0 8px">そうび</div><div class="steq">${eq(w,'ぶき')}${eq(a,'ぼうぐ')}${eq(c,'アクセサリー')}</div></div>
   <div class="card"><div class="sec" style="margin:0 0 8px">ペット</div>${pets.length?`<div class="stpets">${pets.map(p=>{const st=petStage(p),inP=S.party.includes(p.id);return`<div class="${inP?'in':''}"><img src="${portrait(petModel(st,p.sp),'right')}" alt=""><div>${badge(p.r)}</div><div>${PETN[p.sp][st]}</div>${inP?'<div style="color:#ffd23f">いっしょ</div>':''}</div>`}).join('')}</div>`:'<div class="note">ペットは まだ いないよ</div>'}</div>
  </div>`}
