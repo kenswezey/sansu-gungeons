@@ -2886,11 +2886,11 @@ $('#logoI').src=LOGO;$('#logo').style.setProperty('--lm',`url(${LOGO})`);
 function oyakusoku(){let o=document.getElementById('oyak');if(o)o.remove();sfx('pipi',1);
  o=document.createElement('div');o.id='oyak';
  o.innerHTML=`<div class="oybox"><h2>パパと ママの おやくそく</h2>
- <p class="l" style="--d:.5s">この アイパッドを もって、<br>ママの まえまで いってください。</p>
- <p class="l" style="--d:1.6s">そして、しゅくだいを モンクいわずに やります。<br>きょうかしょも パパと よみます。</p>
- <p class="l" style="--d:2.9s"><b>ママの まえで いってください。</b></p>
- <p class="l q" style="--d:4s">いいましたか？</p>
- <div class="oyb l" style="--d:4.6s"><button class="btn g" id="oyY">はい</button><button class="btn" id="oyN">いいえ</button></div></div>`;
+ <p class="l" style="--d:.5s">この ゲームを あそぶ ときは</p>
+ <p class="l" style="--d:1.4s"><b>・パパと ママに きく</b></p>
+ <p class="l" style="--d:2.2s"><b>・じかんを きめる</b></p>
+ <p class="l" style="--d:3.3s">やくそくを まもって あそんでね。</p>
+ <div class="oyb l" style="--d:4.1s"><button class="btn g" id="oyY">はい</button><button class="btn" id="oyN">いいえ</button></div></div>`;
  $('#title').appendChild(o);
  $('#oyY').onclick=()=>{sfx('jajan');$('#oyak .oybox').style.opacity=0;const T=$('#title');T.classList.add('tzoom');
   setTimeout(()=>{floorIntro('はじまりの まち',{light:'#ffd23f',name:'ここから ぼうけんが はじまる'},'','#ffd23f');setTimeout(()=>{o.remove();enterTown();T.classList.remove('tzoom')},120)},1900)};
