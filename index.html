@@ -409,9 +409,9 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 .stp{display:grid;gap:14px;max-width:900px;width:100%;margin:0 auto}.stp>.card{width:100%;box-sizing:border-box;justify-self:stretch}.sthd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:24px}.sthd .lvbadge{font-size:22px}
 .stmain{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}.stmain .pic{background:rgba(255,255,255,.06);border:3px solid var(--line);text-align:center;padding:6px}.stmain .pic img{width:100%;max-width:200px;image-rendering:pixelated}
 .sttb{display:grid;gap:4px;font-size:20px}.str{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,.05);border-left:5px solid #ffd23f}.str img{width:32px;height:32px;image-rendering:pixelated}.str b{color:#ffe9a0;text-align:right}
-.steq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.steq>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;background:rgba(255,255,255,.05);padding:6px;border:2px solid #4a4038}.steq img{width:44px;height:44px;image-rendering:pixelated}.steq .t{font-size:13px;color:#b8a888}.steq .n{font-size:16px}
+.steq{display:grid;grid-template-columns:1fr;gap:8px}.steq>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;background:rgba(255,255,255,.05);padding:6px;border:2px solid #4a4038}.steq img{width:44px;height:44px;image-rendering:pixelated}.steq .t{font-size:13px;color:#b8a888}.steq .n{font-size:17px}.steq .pw{color:#ffe9a0;margin-left:8px;font-size:.9em}.steq .fx{font-size:14px;color:#cfe8cf;line-height:1.4;margin-top:2px}
 .stpets{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.stpets>div{flex:0 0 112px;text-align:center;background:rgba(255,255,255,.05);border:2px solid #4a4038;padding:6px 4px;font-size:14px}.stpets img{width:96px;height:96px;image-rendering:pixelated;object-fit:contain}.stpets .in{border-color:#ffd23f}
-@media (max-width:600px){.stmain{grid-template-columns:1fr}.stmain .pic img{max-width:150px}.steq{grid-template-columns:1fr}.sttb{font-size:17px}}
+@media (max-width:600px){.stmain{grid-template-columns:1fr}.stmain .pic img{max-width:150px}.sttb{font-size:17px}}
 </style>
 </head>
 <body>
@@ -2796,7 +2796,13 @@ function stIcon(k){if(STI[k])return STI[k];const c=mk(16,16),x=c.getContext('2d'
  STI[k]=c.toDataURL();return STI[k]}
 /* ---------- ステータス画面 ---------- */
 function statusPanel(){const hm=heroModel(),w=Wp(),a=Ar(),c=Ac(),need=recNeed();
- const eq=(g,t)=>g?`<div><img src="${gearImg(g)}" alt=""><div><div class="t">${t}</div><div class="n ${RCLS[gRank(g)]}">${g.n}</div><div class="t">Lv.${skOf(g.id).lv}</div></div></div>`:`<div><div></div><div><div class="t">${t}</div><div class="n">なし</div></div></div>`;
+ const ACCT={fire:'ほのお こうげき +2',ice:'バトルじかん +3びょう',thunder:'かみなり 15%・ダメージ +3',soul:'たましい +1',poison:'どく +1'};
+ const eq=(g,t)=>{if(!g)return`<div><div></div><div><div class="t">${t}</div><div class="n">なし</div></div></div>`;
+  const sk=skOf(g.id),ns=(treeOf(g)||[]).filter(n=>sk.u.includes(n.id)),ef=effOf(g);
+  const fx=ns.filter(n=>!(g.k==='w'&&Object.keys(n.e).every(k=>k==='atk'))&&!(g.k==='a'&&Object.keys(n.e).every(k=>k==='def'))).map(n=>n.n);
+  if(g.k==='c'&&ACCT[g.el])fx.unshift(ACCT[g.el]);
+  const pw=g.k==='w'?`<b class="pw">こうげき ${g.v+(ef.atk||0)}</b>`:g.k==='a'?`<b class="pw">ぼうぎょ ${g.v+(ef.def||0)}</b>`:'';
+  return`<div><img src="${gearImg(g)}" alt=""><div><div class="t">${t}　Lv.${sk.lv}</div><div class="n ${RCLS[gRank(g)]}">${g.n} ${pw}</div><div class="fx">${fx.length?fx.join('・'):'こうかは まだ ないよ（スキルツリーで ふやせるよ）'}</div></div></div>`};
  const row=(ic,k,v)=>`<div class="str"><img src="${ic}" alt=""><span>${k}</span><b>${v}</b></div>`;
  const pets=[...partyPets(),...storedPets()];
  $('#pBody').innerHTML=`<div class="pin stp">
