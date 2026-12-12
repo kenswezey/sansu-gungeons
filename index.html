@@ -542,7 +542,7 @@ function headPaint(m,view){const K=m.kind,s=m.skin,h=m.hair,hs=m.hs||0;return(x,
    eye(X+2,Y+5,'#2a3a7a');eye(X+8,Y+5,'#2a3a7a');px(x,dk(s,.18),X+5.5,Y+7,1,.5);px(x,dk(s,.38),X+5,Y+8.5,2,.5);px(x,'#e88a8a',X+1,Y+7.5,1,.5);px(x,'#e88a8a',X+W-2,Y+7.5,1,.5)}
   else if(view==='back'){px(x,h,X,Y,W,H-2);for(let i=0;i<5;i++)px(x,lt(h,.2),X+1+i*2.2,Y+1,.5,H-4);if(hs===2)px(x,h,X,Y+H-2,W,3)}
   else{px(x,h,X,Y,W,2.5);px(x,h,X,Y,4.5,8);for(let i=0;i<3;i++)px(x,lt(h,.25),X+1+i*1.5,Y+.5,.5,4);if(hs===2)px(x,h,X-.5,Y,3,13);
-   eye(X+6,Y+5,'#2a3a7a');px(x,dk(s,.38),X+8,Y+8.5,2,.5);px(x,dk(s,.15),X+4.5,Y+5,1,2);px(x,dk(s,.18),X+W-.5,Y+6.5,.5,1)}
+   eye(X+6,Y+5,'#2a3a7a');px(x,dk(h,.1),X+6,Y+3.6,3.5,.7);px(x,'#e88a8a',X+7,Y+7.2,1.5,.6);px(x,dk(s,.38),X+7.5,Y+8.5,2.5,.5);px(x,dk(s,.12),X+W-1,Y+6.5,1,1);px(x,dk(s,.15),X+4.5,Y+5,1,2);px(x,dk(s,.18),X+W-.5,Y+6.5,.5,1)}
   if(hs===3){px(x,'#c0392b',X,Y+1.5,W,1.5);px(x,'#ff6a5a',X,Y+1.5,W,.5);for(let i=0;i<W;i+=3)px(x,'#fff',X+i+1,Y+2,.5,.5);if(view!=='front'){px(x,'#c0392b',X-1,Y+3,1.5,4);px(x,'#c0392b',X-1.5,Y+6,1,2)}}
  }else if(K==='zombie'){
   if(view==='front'){px(x,h,X,Y,W,2);px(x,h,X+1,Y+2,4,1);px(x,h,X+8,Y+2,2,1);px(x,'#0d1a08',X+2,Y+5,2,2);px(x,'#0d1a08',X+8,Y+5,2,2);px(x,m.eyes||'#3a5a20',X+2.5,Y+5.5,m.eyes?1:.5,m.eyes?1:.5);if(m.eyes)px(x,m.eyes,X+8.5,Y+5.5,1,1);px(x,'#1d2a10',X+4,Y+8.5,4,1);px(x,'#e8e8c8',X+5,Y+8.5,.5,.5);px(x,'#e8e8c8',X+6.5,Y+8.5,.5,.5);px(x,dk(s,.2),X+9,Y+8,1,2)}
@@ -727,7 +727,7 @@ function charC(m,dir,fr){return cache(`c${m.id}|${dir}|${fr}`,()=>{
  const torso=m.armor?m.armor.col:m.shirt;
  const pads=(xs)=>{if(m.armor)for(const X of xs)bx(X,13,4,2.5,1,m.armor.col,(x,X,Y,W)=>px(x,m.armor.trim,X,Y+2,W,.5))};
  const headTop=m.helm?lt(m.helm,.3):m.hood?lt(m.hood,.15):m.hair?lt(m.hair,.18):null;
- const headSide=m.helm?dk(m.helm,.3):m.hood?dk(m.hood,.3):K==='human'?dk(m.hair,.2):null;
+ const headSide=m.helm?dk(m.helm,.3):m.hood?dk(m.hood,.3):K==='human'?(side?dk(m.skin,.12):dk(m.hair,.2)):null;
  if(!side){
   if(view==='back'&&wc)x.drawImage(wc,14,6,16,16);
   leg(thin?12:11,22,7-(sw>0?1:0),m.pants,thin?2:4);leg(thin?17:15,22,7-(sw<0?1:0),m.pants,thin?2:4);
