@@ -423,7 +423,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v159</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v160</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -2606,7 +2606,7 @@ function townAtmos(now,W,H,ox,oy){const c=townClock();
 /* ---------- render ---------- */
 const cv=$('#cv'),ctx=cv.getContext('2d'),mc=$('#mini'),mx=mc.getContext('2d');let TS=48;const cam={x:0,y:0};
 mc.width=MW*4;mc.height=MH*4;
-function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);const t=mode==='town';TS=Math.max(28,Math.floor(Math.min(cv.width/(t?15:12),cv.height/(t?12:10))))}
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);const t=mode==='town';TS=Math.max(28,Math.floor(Math.min(cv.width/(t?12:12),cv.height/(t?10:10))))}
 function snapCam(){cam.x=P.x*TS+TS/2;cam.y=P.y*TS+TS/2}
 addEventListener('resize',()=>{fit();if(P)snapCam()});
 function shadow(x,y,s=.32){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x+TS/2,y+TS*.9,TS*s,TS*.09,0,0,7);ctx.fill()}
