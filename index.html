@@ -375,7 +375,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 @keyframes flbg{0%{opacity:1}72%{opacity:1}100%{opacity:0}}
 #flIn .fl1{font-size:clamp(70px,16vw,170px);line-height:1;color:var(--fc,#ffd23f);text-shadow:0 6px 0 rgba(0,0,0,.8),0 0 40px var(--fc,#ffd23f);letter-spacing:.06em}
 #flIn.on .fl1{animation:fl1 1.7s cubic-bezier(.2,.9,.3,1) both}
-@keyframes fl1{0%{opacity:0;transform:scale(2.4);letter-spacing:.5em;filter:blur(10px)}30%{opacity:1;transform:scale(1);letter-spacing:.06em;filter:none}100%{opacity:1;transform:scale(1.06)}}
+@keyframes fl1{0%{opacity:0;transform:scale(2.4)}30%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}#flIn .fl1{will-change:transform,opacity}
 #flIn .fl2{font-size:clamp(22px,4.5vw,40px);color:#fff;margin-top:10px;text-shadow:3px 3px 0 #000}#flIn.on .fl2{animation:upIn .7s .5s both}
 #flIn .fl3{font-size:clamp(18px,3.4vw,30px);color:#ff8a8a;margin-top:6px}#flIn.on .fl3{animation:upIn .7s .9s both}
 #bossFx{position:fixed;inset:0;z-index:60;display:none;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(255,220,80,.35),rgba(0,0,0,.55) 70%)}
@@ -2926,7 +2926,7 @@ function oyakusoku(){let o=document.getElementById('oyak');if(o)o.remove();sfx('
  <div class="oyb l" style="--d:4.1s"><button class="btn g" id="oyY">はい</button><button class="btn" id="oyN">いいえ</button></div></div>`;
  $('#title').appendChild(o);
  $('#oyY').onclick=()=>{sfx('jajan');$('#oyak .oybox').style.opacity=0;const T=$('#title');T.classList.add('tzoom');
-  setTimeout(()=>{floorIntro('はじまりの まち',{light:'#ffd23f'},'','#ffd23f');setTimeout(()=>{o.remove();enterTown();T.classList.remove('tzoom')},120)},1900)};
+  setTimeout(()=>{floorIntro('はじまりの まち',{light:'#ffd23f'},'','#ffd23f');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{o.remove();enterTown();T.classList.remove('tzoom')},60)))},1900)};
  $('#oyN').onclick=()=>{sfx('ng');const b=o.querySelector('.oybox');b.innerHTML='<p class="no">それじゃぁ だめだ。</p>';document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),900);setTimeout(()=>o.remove(),2300)}}
 /* ---------- init ---------- */
 townTex();
