@@ -399,6 +399,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 .gt.st-eq{border-color:#ffd23f;box-shadow:inset 0 0 0 3px #7a6420,0 0 10px rgba(255,210,63,.45)}.gt.st-own{border-color:#4cd964;box-shadow:inset 0 0 0 3px #1f5a2c}.gt.st-can{border-color:#ff8a2a;box-shadow:inset 0 0 0 3px #6a3510}.gt.st-no{border-color:#6a6460;box-shadow:inset 0 0 0 3px #2c2824}.gt.st-no img,.gt.st-no .gs,.gt.st-no .gn{opacity:.5}
 .gt .tag[class*=t-]{position:static;font-size:12px;padding:1px 6px}
 .gt .tag.t-eq{background:#ffd23f}.gt .tag.t-own{background:#4cd964}.gt .tag.t-can{background:#ff8a2a;color:#2a1000}.gt .tag.t-no{background:#6a6460;color:#e8e0d8}
+.sellt .gn{font-size:11px}.sellt .btn{min-height:40px;width:100%;padding:0 2px;font-size:15px;min-width:0}.sellt .btn.ng{font-size:13px}.gt.st-no0{}
 .glg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin:0 0 8px}.glg span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:4px;border:2px solid}.glg .l1:before{border-color:#ffd23f;background:#ffd23f}.glg .l2:before{border-color:#4cd964;background:#4cd964}.glg .l3:before{border-color:#ff8a2a;background:#ff8a2a}.glg .l4:before{border-color:#6a6460;background:#6a6460}.nst .btn{min-height:44px;font-size:17px;padding:4px 8px;width:100%}.nst .xpw{width:100%}
 .rb{display:inline-block;padding:0 8px;color:#111;font-weight:bold;border:2px solid var(--line);margin-right:4px;font-size:.8em}
 .henc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.henc img{width:96px;height:96px;image-rendering:pixelated}
@@ -425,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v151</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v152</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -2748,15 +2749,16 @@ function smith0(){
  const have=k=>S.mats[k]||0,can=g=>Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em&&(!g.from||S.owned.includes(g.from));
  const emChip=n=>`<span class="chip ${S.em<n?'short':''}"><img src="${matImg('em')}" alt="">エメラルド ${S.em}/${n}</span>`;
  const list=k=>{const all=GA().filter(g=>g.k===k&&Object.keys(g.need).length),kn=all.filter(g=>knowR(g.id));return`<p class="note" style="margin:0 0 6px">レシピ ${kn.length} / ${all.length}</p>`+(kn.length?gLegend+`<div class="gg">${kn.map(gTile).join('')}</div>`:'<div class="card note">まだ レシピが ないよ。ダンジョンで さがそう！</div>')};
- const sell=Object.keys(MATS).filter(k=>have(k)>0).map(k=>`<div class="card rc"><img src="${matImg(k)}" alt=""><div><div class="nm">${matName(k)}</div><div class="note">もっている かず ${have(k)}こ　1こ＝エメラルド 1こ</div></div><div class="tog"><button class="btn ${sellArm===k+'1'?'ng':''}" data-sell="${k}" data-n="1">${sellArm===k+'1'?'ほんとうに うる？':'1こ うる'}</button><button class="btn ${sellArm===k+'a'?'ng':''}" data-sell="${k}" data-n="a">${sellArm===k+'a'?'ほんとうに うる？':'ぜんぶ うる'}</button></div></div>`).join('')||'<div class="card note">うれる そざいが ないよ。ダンジョンで あつめよう！</div>';
+ const sellT=Object.keys(MATS).filter(k=>have(k)>0).map(k=>{const arm=sellArm===k+'1';return`<div class="gt st-${arm?'can':'no0'} sellt"><div class="gn">${badge(['n','r','e'][rk(k)])}<span class="${RCLS[rk(k)]}">${MATS[k].n}</span></div><img src="${matImg(k)}" alt=""><div class="gs">×${have(k)}</div><button class="btn ${arm?'ng':''}" data-sell="${k}" data-n="1">${arm?'ほんとうに？':'1こ うる'}</button></div>`}).join('');
+ const sell=sellT?`<div class="gg" style="margin-top:8px">${sellT}</div>`:'<div class="card note">うれる そざいが ないよ。ダンジョンで あつめよう！</div>';
  $('#pBody').innerHTML=`<div class="pin"><div class="tog"><button class="btn ${stab==='make'?'g':''}" data-tab="make">ぶき・ぼうぐを つくる</button><button class="btn ${stab==='sell'?'g':''}" data-tab="sell">そざいを うる</button><span class="emb"><img src="${matImg('em')}" alt="">エメラルド ${S.em}</span></div>
  ${stab==='make'?`<div class="card ghead"><img class="ghi" src="${portrait(NPCM.smithy)}" alt=""><div><div class="nm" style="font-size:24px">かじや</div><p style="font-size:20px;line-height:1.5;margin:6px 0 0">ぶきや ぼうぐを つくるには、ダンジョンで「レシピ」を ひろわなきゃ いけないぜ。</p></div></div>
- <div class="sec">ぶきを つくる</div>${list('w')}<div class="sec">ぼうぐを つくる</div>${list('a')}`:`<p class="note" style="margin:0">いらない そざいを うって エメラルドに かえよう。<span class="r">（R）</span>や <span class="e">（E）</span>は つよい そうびに つかうから きをつけてね！</p>${sell}`}</div>`;
+ <div class="sec">ぶきを つくる</div>${list('w')}<div class="sec">ぼうぐを つくる</div>${list('a')}`:`<p class="note" style="margin:0">いらない そざいを うって エメラルドに かえよう。<span class="r">（R）</span>や <span class="e">（E）</span>は つよい そうびに つかうから きをつけてね！<br>1こ ＝ エメラルド 1こ</p>${sell}`}</div>`;
  const pb=$('#pBody');
  pb.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{stab=b.dataset.tab;sellArm='';smith()});
- pb.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const k=b.dataset.sell,all=b.dataset.n==='a',key=k+b.dataset.n;
-  if((isRare(k)||all&&have(k)>1)&&sellArm!==key){sellArm=key;smith();return}
-  const n=all?have(k):1;S.mats[k]-=n;S.em+=n;sellArm='';save();sfx('get');smith()});
+ pb.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const k=b.dataset.sell,all=false,key=k+b.dataset.n;
+  if(isRare(k)&&sellArm!==key){sellArm=key;smith();return}
+  const n=1;S.mats[k]-=n;S.em+=n;sellArm='';save();sfx('get');smith()});
  pb.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>gDetail(b.dataset.gt,'smith'))}
 function ench0(){const have=k=>S.mats[k]||0,list=GA().filter(g=>g.k==='c'&&knowR(g.id));
  $('#pBody').innerHTML=`<div class="pin"><div class="card ghead" style="background:linear-gradient(#2a1a40,#140a20)"><img class="ghi" src="${portrait(NPCM.granny)}" alt=""><div><div class="nm" style="font-size:24px">まほうつかいの おばあさん</div><p style="font-size:20px;line-height:1.5;margin:6px 0 0">ひっひっひ…。アクセサリーを つくるには、ダンジョンで「レシピ」を ひろわなきゃ ならんよ。（レシピ ${GA().filter(g=>g.k==='c'&&knowR(g.id)).length} / ${GA().filter(g=>g.k==='c').length}）</p></div><span class="emb"><img src="${matImg('em')}" alt="">${S.em}</span></div>
