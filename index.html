@@ -771,7 +771,7 @@ function heroC(m,dir,fr){
  const R=(col,X,Y,W,H)=>{x.fillStyle=col;x.fillRect(Math.round(X),Math.round(Y),Math.round(W),Math.round(H))};
  if(dir==='left'){x.translate(96,0);x.scale(-1,1)}
  if(fr&&Math.abs(Math.sin((fr-1)/6*2*Math.PI))<.4)x.translate(0,-1);
- const side=dir==='left'||dir==='right',back=dir==='up',cx=48,ph=fr?(fr-1)/6*2*Math.PI:0,sn=Math.sin(ph),cs=Math.cos(ph),sw=Math.abs(sn)<.4?0:sn>0?1:-1;
+ const side=dir==='left'||dir==='right',back=dir==='up',cx=48,ph=fr?(fr-1)/6*2*Math.PI:0,sn=Math.sin(ph),cs=fr?Math.cos(ph):0,sw=Math.abs(sn)<.4?0:sn>0?1:-1;
  const sk=m.skin,skd=dk(sk,.16),h=m.hair,hd=dk(h,.28),hl=lt(h,.32),ar=m.armor,st=ar&&ar.st,hs=m.hs||0;
  const robe=!!m.robe||st==='robe'||st==='cloth'||st==='assassin';
  const metal=ar&&['plate','chain','scale','chest','bone','crystal','samurai'].includes(st);
@@ -839,12 +839,16 @@ function heroC(m,dir,fr){
    /* まえがみ：ひたいに ながれおちる */ poly(h,[[cx-2,23],[cx+10,26],[cx+13,34],[cx+5,31],[cx-2,31]]);poly(h,[[cx+3,25],[cx+12,27],[cx+19,33]]);poly(h,[[cx+5,28],[cx+14,31],[cx+17,38],[cx+9,35]]);R(hd,cx+7,29,1,1);R(hd,cx+10,31,1,1);R(hl,cx+11,28,2,1);
    for(let i=0;i<11;i++){R(hd,cx-3-i,25+Math.floor(i*.5),1,1);R(hd,cx-3-i,31+Math.floor(i*.4),1,1)}for(let i=0;i<7;i++)R(hd,cx-2-i,37+Math.floor(i*.5),1,1);
    R(hl,cx-3,21,5,1);R(hl,cx+2,25,4,1);return}
-  /* まえ（アシンメトリー）：左は ながい さげがみ、右は みじかく スッキリ。てっぺんは 同じ向きに ながれる 3つの毛たば */
-  ell(h,cx,32,14,12,(dy,hw)=>dy<=-1?[-hw,hw]:null);
-  if(!hideTop){poly(h,[[cx-12,27],[cx-7,21],[cx+1,15],[cx+8,12],[cx+15,13],[cx+10,18],[cx+15,23],[cx+14,28]]);R(hd,cx-3,19,1,4);R(hd,cx+4,17,1,4);R(hd,cx+9,19,1,3);R(hl,cx-1,18,3,1);R(hl,cx+6,14,4,1)}
-  poly(h,[[cx+2,27],[cx-14,28],[cx-14,37],[cx-9,39],[cx-3,35]]);poly(h,[[cx+3,28],[cx+9,28],[cx+8,33]]);poly(h,[[cx+8,28],[cx+14,28],[cx+14,33],[cx+11,31]]);
-  R(h,cx-14,28,3,12);poly(h,[[cx-14,38],[cx-11,38],[cx-13,44]]);R(h,cx+11,28,3,6);
-  R(hd,cx-9,29,1,7);R(hd,cx-4,29,1,5);R(hd,cx+6,29,1,3);R(hd,cx-13,30,1,9);R(hl,cx-3,22,4,1);R(hl,cx+6,18,1,3)};
+  /* まえ：参考キャラ。あたまより ひとまわり おおきい まるい かみ。おでこを おおう ギザギザの まえがみ（左よりで わける）、
+     りょうがわは ほほまで たれる。左が ながく、右は みじかく はねる。てっぺんに 小さな ひとふさ */
+  ell(h,cx,31,15,14,(dy,hw)=>dy<=2?[-hw,hw]:null);
+  R(h,cx-15,31,5,11);R(h,cx+11,31,4,8);
+  poly(h,[[cx-15,40],[cx-10,40],[cx-14,47]]);poly(h,[[cx-11,41],[cx-9,41],[cx-10,45]]);poly(h,[[cx+11,37],[cx+15,37],[cx+13,43]]);R(h,cx+16,40,1,1);
+  poly(h,[[cx-13,29],[cx-3,28],[cx-5,36],[cx-8,32],[cx-10,37]]);
+  poly(h,[[cx-3,28],[cx+13,29],[cx+12,35],[cx+9,31],[cx+7,37],[cx+3,32],[cx,35]]);
+  if(!hideTop){poly(h,[[cx-1,19],[cx+7,17],[cx+3,10]]);poly(h,[[cx+4,18],[cx+11,19],[cx+11,12]]);R(hl,cx+2,12,1,3)}
+  R(hd,cx-9,21,1,7);R(hd,cx+1,21,1,6);R(hd,cx+9,22,1,5);R(hd,cx-13,33,1,7);R(hd,cx-5,30,1,4);R(hd,cx+6,30,1,3);
+  R(hl,cx-7,19,6,1);R(hl,cx+3,22,5,1);R(hl,cx-12,26,2,1)};
  const spk=(b1,b2,t)=>{if(t[1]<20)t=[Math.round(t[0]*.88),Math.round(10+(t[1]-3)*.65)];if(Math.abs(b2[0]-b1[0])<9){const w=(b2[0]-b1[0])<0?-1:1;b1=[b1[0]-w,b1[1]];b2=[b2[0]+w,b2[1]]}poly(h,[[cx+b1[0],b1[1]],[cx+b2[0],b2[1]],[cx+t[0],t[1]]]);const mx=(b1[0]+b2[0])/2,my=(b1[1]+b2[1])/2;for(let k=.35;k<.8;k+=.1)R(hd,cx+mx+(t[0]-mx)*k+((b2[0]-b1[0])>0?1:-1)*.8*(1-k),my+(t[1]-my)*k,1,1);R(hl,cx+b1[0]+(t[0]-b1[0])*.5,b1[1]+(t[1]-b1[1])*.5,1,2)};
  const hairS=()=>{
   const hideTop=m.helm||m.hood||m.hat;
