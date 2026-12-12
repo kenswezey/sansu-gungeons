@@ -787,6 +787,7 @@ function heroC(m,dir,fr){
  /* ---- どうたい ---- */
  const torso=()=>{
   const w=side?12:18,X=cx-w/2;
+  R(sk,cx-4,45,8,8);R(skd,cx-4,51,8,1);
   if(robe){for(let y=52;y<78;y++){const e=y>66?Math.floor((y-66)/2.5):0;R(body,X-e,y,w+e*2,1)}R(dk(body,.22),cx+(side?2:5),52,side?4:4,26);if(m.robe)R(m.robe,X-5,75,w+10,3),R(lt(m.robe,.2),X-5,75,w+10,1);if(!side)R(trim,cx-1,56,2,20)}
   else{R(body,X,52,w,17);R(dk(body,.2),X+w-4,52,4,17);R(lt(body,.14),X,52,2,17)}
   if(!robe){R(m.belt,X,66,w,3);R('#ffd23f',side?cx+1:cx-2,66,4,3)}
