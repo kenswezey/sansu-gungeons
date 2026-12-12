@@ -421,7 +421,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v145</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v146</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1477,7 +1477,7 @@ function makeQ(o={}){
  let r=Math.random()*tot,q=pool[0];for(const p of pool){r-=p[2];if(r<=0){q=p;break}}
  const[a,b]=q,ans=a*b;lastQ=a+'x'+b;
  return{a,b,op:'×',ans,s:`${a} × ${b}`,ch:mkCh(ans,[ans+a,ans-a,ans+b,ans-b,(a+1)*b,a*(b+1),ans+1,ans-1,ans+10,ans-10,a+b],81)}}
-function rec(q,ok){if(ok){if(!S.today||S.today.d!==today())S.today={d:today(),n:0};S.today.n++;if(typeof run!=='undefined'&&run)run.solved=(run.solved||0)+1}if(q.op!=='×')return;const k=q.a+'x'+q.b;if(!ok){if(!q.rd)missQ.push({a:q.a,b:q.b,st:1,d:2});else if(q.rd.st===1)missQ.push({a:q.a,b:q.b,st:2,left:3,d:2})}const st=S.stats[k]||[0,0];st[ok?0:1]++;S.stats[k]=st;save()}
+function rec(q,ok){if(ok){eggProg();if(!S.today||S.today.d!==today())S.today={d:today(),n:0};S.today.n++;if(typeof run!=='undefined'&&run)run.solved=(run.solved||0)+1}if(q.op!=='×')return;const k=q.a+'x'+q.b;if(!ok){if(!q.rd)missQ.push({a:q.a,b:q.b,st:1,d:2});else if(q.rd.st===1)missQ.push({a:q.a,b:q.b,st:2,left:3,d:2})}const st=S.stats[k]||[0,0];st[ok?0:1]++;S.stats[k]=st;save()}
 /* ---------- sound ---------- */
 let AC=null;
 function acx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
@@ -2398,7 +2398,7 @@ function answer(v,btn){if(!B||B.lock)return;const fast=performance.now()-B.q0<cr
  if(ok&&e.oni)return oniHit(fast);
  if(ok&&e.mama)return mamaHit(fast);
  const ef=EF();
- if(ok){eggProg();B.streak++;let d=atkV()*(fast?1.5:1)*(1+Math.min(B.streak-1,5)*.1);d=Math.max(1,Math.round(d)+ef.fire-e.def)+ef.mag;let th=0;if(ef.thCh&&Math.random()<ef.thCh){th=ef.thDmg;d+=th}
+ if(ok){B.streak++;let d=atkV()*(fast?1.5:1)*(1+Math.min(B.streak-1,5)*.1);d=Math.max(1,Math.round(d)+ef.fire-e.def)+ef.mag;let th=0;if(ef.thCh&&Math.random()<ef.thCh){th=ef.thDmg;d+=th}
   if(e.metal)d=e.hp;if(e.boss){d=th?2:1;B.left=B.lim}const pa=e.metal?0:petAssist();e.hp-=d+pa;if(ef.burn)e.burning=1;if(ef.psn)e.poisoned=1;
   heroAtk(d,fast,th);setTimeout(()=>dmgPop(d+pa,fast),200);if(pa)setTimeout(()=>petPhase(pa),900);
   if(th){setTimeout(()=>{if(!B)return;sfx('zap');const bt=$('#bat');bt.classList.remove('zap');void bt.offsetWidth;bt.classList.add('zap')},250)}
@@ -2468,7 +2468,7 @@ function bossShatter(done){const img=$('#enImg'),r=img.getBoundingClientRect(),c
   if(t<5000)requestAnimationFrame(fr);else{bat.style.transform='';cv.remove();img.style.visibility='';done()}};requestAnimationFrame(fr)}
 
 /* デバッグ用かくしコマンド：せんとうちゅうに てきの なまえを タップ → いちげき */
-document.addEventListener('click',ev=>{if(!ev.target.closest||!ev.target.closest('#enN'))return;if(!B||B.dbgK===B.e||!B.e||B.e.mama||B.e.oni||B.e.hp<=0)return;B.dbgK=B.e;pauseT();B.e.hp=0;bhud();$('#bmsg').innerHTML=`<b style="color:#ffd23f">デバッグ いちげき！</b>`;setTimeout(()=>{if(B&&B.dbgK===B.e)win()},400)});
+document.addEventListener('click',ev=>{if(!ev.target.closest||!ev.target.closest('#enN'))return;if(!B||B.dbgK===B.e||!B.e||B.e.mama||B.e.oni||B.e.hp<=0)return;B.dbgK=B.e;eggProg();pauseT();B.e.hp=0;bhud();$('#bmsg').innerHTML=`<b style="color:#ffd23f">デバッグ いちげき！</b>`;setTimeout(()=>{if(B&&B.dbgK===B.e)win()},400)});
 /* ---------- battle scene: themed background, hero + pet on the right, weapon effects, pet help ---------- */
 const BBG={};
 const DOJO={id:'dojo',wall:'#d8c8a8',mort:'#b09870',floor:'#a8723c',fl2:'#b88248',acc:'#c84040',light:'#ffe0a0',dark:'#2a1a10'};
