@@ -426,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v153</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v154</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -2281,8 +2281,8 @@ function cAlert(t,sub,col){let e=$('#cAl');if(!e){e=document.createElement('div'
  e.innerHTML=`<b style="color:${col}">${t}</b><small>${sub}</small>`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 /* ---------- events ---------- */
 function stairsEvent(){
- if(run.floor%10===0){dialog(`<h3 style="color:#ffd23f">ダンジョン クリア！</h3><p style="font-size:20px">しんえんの ばんにんを たおした！<br>かいだんの さきは まちへ つづいている…</p><div class="loot">${chips(run.bag)}</div>`,[{t:'まちへ かえる',c:'g',fn:()=>endRun(true)}]);return}
- dialog(`<h3>かいだんを みつけた！</h3><p>もっと ふかく もぐる？ それとも まちに かえって そざいを もちかえる？</p>${(run.floor+1)%10===0?'<p style="color:#30e8ff;font-size:20px">つぎの フロアには ボスが いるぞ…！</p>':''}<div class="loot">${chips(run.bag)}</div>`,
+ if(run.floor%10===0){dialog(`<h3 style="color:#ffd23f">ダンジョン クリア！</h3><p style="font-size:20px">しんえんの ばんにんを たおした！<br>かいだんの さきは まちへ つづいている…</p><div class="icr">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<span class="ic ${['','rare','epic'][rk(k)]}"><img src="${matImg(k)}" alt=""><b>×${n}</b></span>`).join('')}</div>`,[{t:'まちへ かえる',c:'g',fn:()=>endRun(true)}]);return}
+ dialog(`<h3>かいだんを みつけた！</h3><p>もっと ふかく もぐる？ それとも まちに かえって そざいを もちかえる？</p>${(run.floor+1)%10===0?'<p style="color:#30e8ff;font-size:20px">つぎの フロアには ボスが いるぞ…！</p>':''}<div class="icr">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<span class="ic ${['','rare','epic'][rk(k)]}"><img src="${matImg(k)}" alt=""><b>×${n}</b></span>`).join('')}</div>`,
  [{t:`B${run.floor+1}Fへ すすむ`,c:'g',fn:()=>{sfx('open');newFloor(run.floor+1,floorKind(run.floor+1))}},{t:'まちへ かえる',fn:()=>endRun(true)},{t:'まだ さがす'}])}
 function endRun(safe,pre){const sv=run.solved||0;
  const kept={};if(safe)for(const[k,n]of Object.entries(run.bag)){if(n>0){kept[k]=n;S.mats[k]=(S.mats[k]||0)+n}}
