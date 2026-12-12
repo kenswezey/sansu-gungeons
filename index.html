@@ -818,7 +818,7 @@ function heroC(m,dir,fr){
   if(back)return;
   if(side){const ex=cx+5;R('#2a1a30',ex,37,5,1);R('#fff',ex,38,5,5);R(IR,ex+1,38,4,5);R('#1a1a40',ex+2,39,2,3);R('#fff',ex+1,38,1,1);R(hd,ex,35,4,1);
    R('#f0a0a0',cx+4,43,2,1);R('#a05050',cx+8,46,3,1);return}
-  for(const ex of[cx-9,cx+4]){R('#2a1a30',ex-(ex<cx?1:0),37,6,1);R('#fff',ex,38,5,5);R(IR,ex+1,38,4-(ex<cx?1:0),5);R('#1a1a40',ex+1+(ex<cx?0:1),39,2,3);R('#fff',ex+1+(ex<cx?0:1),38,1,1);R(hd,ex,35,4,1)}
+  for(const ex of[cx-9,cx+4]){R('#2a1a30',ex,37,6,1);R('#fff',ex,38,5,5);R(IR,ex+1,38,4,5);R('#1a1a40',ex+2,39,2,3);R('#fff',ex+2,38,1,1);R(hd,ex,35,4,1)}
   R(skd,cx-1,44,1,1);R('#a05050',cx-1,47,3,1);R('#f0a0a0',cx-11,44,2,1);R('#f0a0a0',cx+9,44,2,1)};
  const poly=(col,P)=>{const ys=P.map(q=>q[1]);for(let y=Math.floor(Math.min(...ys));y<=Math.ceil(Math.max(...ys));y++){const xs=[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];if((A[1]<=y+.5&&B[1]>y+.5)||(B[1]<=y+.5&&A[1]>y+.5))xs.push(A[0]+(y+.5-A[1])/(B[1]-A[1])*(B[0]-A[0]))}xs.sort((p,q)=>p-q);for(let k=0;k+1<xs.length;k+=2){const x0=Math.round(xs[k]),x1=Math.round(xs[k+1]);R(col,x0,y,Math.max(1,x1-x0),1)}}};
  const hairA=()=>{
