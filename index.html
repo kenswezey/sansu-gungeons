@@ -2411,6 +2411,7 @@ function win(){if(!B)return;const e=B.e,i=M.enemies.indexOf(e);if(i>=0)M.enemies
  if(e.metal){const r=Math.random();add(r<(d.er||0)+ef.rare*.5?d.dr[2]:r<rr?d.dr[1]:d.dr[0])}
  else{if(Math.random()<.85+ef.drop)add(d.dr[0]);if(Math.random()<.25+ef.drop)add(d.dr[0]);
   if(Math.random()<rr)add(d.dr[1]);if(d.er&&Math.random()<d.er+ef.rare*.5)add(d.dr[2])}
+ if(Math.random()<.05)add('wing');
  if(e.boss){B.bossWin=1;add(d.dr[0],2);add(d.dr[1]);M.hideStairs=0;M.chests.push({x:e.x,y:e.y,rare:1,gold:1});M.seen[M.stairs.y*MW+M.stairs.x]=1}
  S.em++;B.em++;if(ef.em&&Math.random()<ef.em){S.em++;B.em++}
  if(ef.soul&&run.hp>0){run.hp=Math.min(run.max,run.hp+ef.soul);B.soul=(B.soul||0)+ef.soul}
