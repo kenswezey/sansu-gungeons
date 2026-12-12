@@ -810,15 +810,13 @@ function heroC(m,dir,fr){
  const head=()=>{
   if(side){ell(sk,cx+1,37,12,13,(dy,hw)=>[-hw,hw]);ell(skd,cx+1,37,12,13,(dy,hw)=>dy>=12?[-hw,hw]:null);R(skd,cx-2,37,4,5);
    /* よこがおの でこぼこ：おでこ → はな → くち → あご */
-   R(sk,cx+13,37,1,1);R(sk,cx+13,38,2,1);R(sk,cx+12,39,4,1);R(sk,cx+12,40,5,1);R(sk,cx+12,41,5,1);R(sk,cx+12,42,4,1);R(sk,cx+12,43,3,1);
-   R(lt(sk,.25),cx+14,40,2,1);R(skd,cx+11,44,3,1);R(skd,cx+13,42,3,1);
-   R(sk,cx+11,45,2,2);R(sk,cx+10,47,2,3);R(skd,cx+10,49,2,1);return}
+   R(sk,cx+12,40,3,1);R(sk,cx+12,41,3,1);R(sk,cx+12,42,2,1);R(lt(sk,.25),cx+13,40,1,1);R(skd,cx+12,43,2,1);return}
   ell(sk,cx,37,13,13);ell(skd,cx,37,13,13,(dy,hw)=>dy>=12?[-hw,hw]:null);
   if(!back){R(sk,cx-14,38,2,5);R(sk,cx+13,38,2,5)}};
  const face=()=>{
   if(back)return;
   if(side){const ex=cx+5;R(dk(h,.5),ex,37,5,1);R('#fff',ex,38,5,5);R(IR,ex+1,38,4,5);R('#1a1a40',ex+2,39,2,3);R('#fff',ex+1,38,1,1);R(hd,ex,35,5,1);
-   R('#f0a0a0',cx+4,43,3,2);R('#a04040',cx+8,47,4,1);R('#c85a5a',cx+11,45,2,1);return}
+   R('#f0a0a0',cx+4,43,3,2);R('#a04040',cx+8,46,3,1);return}
   for(const ex of[cx-9,cx+4]){R(dk(h,.5),ex,37,5,1);R('#fff',ex,38,5,5);R(IR,ex+1,38,3,5);R('#1a1a40',ex+1,39,2,3);R('#fff',ex+1,38,1,1);R(hd,ex,35,5,1)}
   R(skd,cx-1,44,2,1);R('#a04040',cx-2,47,4,1);R('#c85a5a',cx-1,48,2,1);R('#f0a0a0',cx-11,44,3,2);R('#f0a0a0',cx+8,44,3,2)};
  const hair=()=>{
