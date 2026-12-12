@@ -314,11 +314,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #petImg{left:86%;bottom:22.7%;height:32%;max-height:none}
 #ally3{left:58%;bottom:1.5%;height:38%;max-height:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4))}
 #ally3:not([src]),#ally3[src='']{display:none}
-#ew{left:4%;width:50%;bottom:7%;height:46%;top:auto}
-#enImg,#en2 img{height:100%;max-height:none;max-width:100%}
-#ew.two #enImg,#ew.two #en2 img{height:82%;max-height:none;max-width:48%}
-#enImg.boss{max-height:none;height:128%}
-@media (max-width:600px){.arena{min-height:170px}#heroImg{left:64%;height:min(36%,32vw)}#petImg{left:87%;height:min(32%,28vw)}#ally3{left:41%;height:min(38%,34vw)}#ew{left:1%;width:46%}#ew.two{width:56%;left:0}}
+#ew{left:0;top:0;width:100%;height:100%;bottom:auto;display:block;pointer-events:none}
+#enImg,#en2 img{position:absolute;aspect-ratio:1;object-fit:contain;max-width:none;max-height:none;width:auto;translate:-50% 0}
+#enImg{left:26%;bottom:8%;height:44%}
+#ew.two #enImg{left:16%;bottom:23.3%;height:30%}
+#ew.two #en2 img:nth-child(1){left:36%;bottom:1%;height:38%}
+#ew.two #enImg,#ew.two #en2 img,#ew.three #enImg,#ew.three #en2 img{max-height:none;max-width:none}
+#ew.three #enImg{left:14%;bottom:23.3%;height:30%}
+#ew.three #en2 img:nth-child(1){left:27%;bottom:12.1%;height:34%}
+#ew.three #en2 img:nth-child(2){left:40%;bottom:1%;height:38%}
+#enImg.boss{max-height:none;height:70%;left:28%}
+@media (max-width:600px){.arena{min-height:170px}#heroImg{left:72%;bottom:13.6%;height:min(29%,24vw)}#petImg{left:88%;bottom:24.5%;height:min(26%,21vw)}#ally3{left:56%;bottom:2.7%;height:min(32%,27vw)}#enImg{left:25%;bottom:12%;height:min(38%,32vw)}#ew.two #enImg{left:14%;bottom:24.5%;height:min(26%,21vw)}#ew.two #en2 img:nth-child(1){left:36%;bottom:2.7%;height:min(32%,27vw)}#ew.three #enImg{left:12%;bottom:24.5%;height:min(26%,21vw)}#ew.three #en2 img:nth-child(1){left:26%;bottom:13.6%;height:min(29%,24vw)}#ew.three #en2 img:nth-child(2){left:40%;bottom:2.7%;height:min(32%,27vw)}#enImg.boss{height:min(62%,52vw);left:27%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #fxR{position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;opacity:0;transition:opacity .35s;pointer-events:none;mix-blend-mode:screen;animation:spin 45s linear infinite;--rc:rgba(255,255,255,.07);background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 30deg)}
@@ -2018,7 +2024,7 @@ function startBattle(e){if(B)return;stopHold();fxReset();const lim=limOf(e);B={e
  setTimeout(nextQ,B.que.length||e.boss?1600:900)}
 function rollTypeNoMetal(f){let t;do t=rollType(f);while(t==='metal');return t}
 function showFoe(){const e=B.e;fxReset();$('#enN').innerHTML=`${e.nm}${e.def?` <span class="note">ぼうぎょ ${e.def}</span>`:''}${e.bomb?' <span style="color:#ff7a2a">まちがえると ばくはつ！</span>':''}${e.metal?' <span style="color:#e0e8f0">レアの チャンス！</span>':''}${e.oni?' <span style="color:#7aa0ff">たおせない！ にげろ！</span>':''}${e.mama?' <span style="color:#ff8ab0">20かい あてたら かち！</span>':''}${B.que.length?` <span class="note">（あと ${B.que.length}たい）</span>`:''}`;
- $('#enImg').src=portrait(e.m);$('#enImg').classList.toggle('boss',!!e.boss);$('#en2').innerHTML=B.que.map(q=>`<img src="${portrait(q.m)}" alt="">`).join('');$('#ew').classList.toggle('two',B.que.length>0);bhud()}
+ $('#enImg').src=portrait(e.m);$('#enImg').classList.toggle('boss',!!e.boss);$('#en2').innerHTML=B.que.map(q=>`<img src="${portrait(q.m)}" alt="">`).join('');$('#ew').classList.toggle('two',B.que.length===1);$('#ew').classList.toggle('three',B.que.length>=2);bhud()}
 function bhud(){const e=B.e;$('#enHp').style.width=Math.max(0,e.hp/e.max*100)+'%';$('#meHp').style.width=Math.max(0,run.hp/run.max*100)+'%';$('#meHpT').textContent=`${Math.max(0,run.hp)}/${run.max}`;
  $('#herbB').textContent=`やくそう(${run.inv.herb||0})`;$('#herbB').disabled=!run.inv.herb||run.hp>=run.max;$('#runB').disabled=!!(B.e.boss||B.e.oni||B.e.mama);hud()}
 function drawTimer(left){const r=left/B.lim;$('#tb').style.width=Math.max(0,r*100)+'%';$('#tbw').classList.toggle('low',r<.3);$('#tsec').textContent=Math.ceil(Math.max(0,left)/1000)+'びょう'}
