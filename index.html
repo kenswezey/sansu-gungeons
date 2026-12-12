@@ -290,7 +290,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .node .cost img{width:20px;height:20px;vertical-align:middle}
 .node .st2{font-size:13px}
 .danger{border:3px solid #7a1a1a}
-@media (max-width:600px){.ghead{grid-template-columns:1fr;justify-items:center}.ghi{width:150px;height:150px}.tree{gap:22px 6px}.node{font-size:13px;padding:8px 3px}.skin{grid-template-columns:1fr}.pv img{width:200px;height:200px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{grid-template-columns:1fr}.tr{width:min(40vw,170px)}.eqr{font-size:12px}.pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px)}.lb{grid-template-columns:repeat(2,minmax(0,104px))}.lb .btn{font-size:15px;min-height:48px}.rc{grid-template-columns:48px minmax(0,1fr)}.rc>img{width:48px;height:48px}.rc .btn{grid-column:1/-1}.hud{font-size:16px}.slot{min-height:112px}.slot img{width:56px;height:56px}.homehead img{width:96px;height:96px}}
+@media (max-width:600px){.skin{display:block}.skin .pv{position:sticky;top:-16px;z-index:5;grid-template-columns:auto 1fr;align-items:center;gap:12px;background:#14100d;border-bottom:3px solid var(--line);margin:-14px -16px 10px;padding:8px 12px}.skin .pv img{width:128px;height:128px}.skin .pv .tog{display:grid;gap:8px}.skin .opt{grid-template-columns:5.2em minmax(0,1fr);margin-bottom:6px}.skin .sw{width:40px;height:40px}.ghead{grid-template-columns:1fr;justify-items:center}.ghi{width:150px;height:150px}.tree{gap:22px 6px}.node{font-size:13px;padding:8px 3px}.skin{grid-template-columns:1fr}.pv img{width:200px;height:200px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{grid-template-columns:1fr}.tr{width:min(40vw,170px)}.eqr{font-size:12px}.pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px)}.lb{grid-template-columns:repeat(2,minmax(0,104px))}.lb .btn{font-size:15px;min-height:48px}.rc{grid-template-columns:48px minmax(0,1fr)}.rc>img{width:48px;height:48px}.rc .btn{grid-column:1/-1}.hud{font-size:16px}.slot{min-height:112px}.slot img{width:56px;height:56px}.homehead img{width:96px;height:96px}}
 @media (max-width:600px){
 .hud{gap:6px;padding:6px 8px;font-size:15px;flex-wrap:wrap}.hud .fl{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}.hud .hpt{font-size:14px}.hud .rt{gap:4px;font-size:14px}.hud img{width:20px;height:20px}
 .btop{padding:6px 10px 0}.btop .nm{font-size:18px;margin-bottom:3px}
@@ -512,7 +512,7 @@ const hashS=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return(h&0
 
 /* ---------- characters (96px canvas = 48 units x 2px; body on a 32-unit frame; 4 directions) ---------- */
 const SKIN_OPT={
- hs:{t:'かみがた',v:[0,4,2,3],names:['アシンメトリー','スパイキー','ながめ','バンダナ']},
+ hs:{t:'かみがた',v:[0,4,3],names:['アシンメトリー','スパイキー','バンダナ']},
  hc:{t:'かみの いろ',v:['#5a3418','#1e1a18','#c8862a','#e8d070','#b8402e','#4a6ad0']},
  sk:{t:'はだの いろ',v:['#f2c9a0','#e8b98a','#c98e5e','#8a5a3a']},
  sh:{t:'ふく（シャツ）',v:['#3c7d3c','#2f6fb8','#c0392b','#e8b020','#7a4ab0','#e8e8e8']},
@@ -558,7 +558,7 @@ const BASE={
  oni:{kind:'oni',skin:'#3a5ad8'}};
 for(const k in BASE)BASE[k].id=k;
 function heroModel(){const s=S.skin,a=Ar(),w=Wp(),arm=a.id==='tunic'?null:{col:a.col,trim:trimOf(a),gem:a.gem,st:a.st};
- return{hv:1,id:'hero'+Object.values(s).join('')+a.id+w.id,kind:'human',skin:s.sk,hair:s.hc,hs:s.hs,shirt:a.st==='robe'||a.st==='assassin'?dk(a.col,.08):s.sh,belt:arm?dk(arm.trim,.15):s.bt,pants:arm?(a.st==='robe'||a.st==='assassin'?dk(a.col,.15):dk(a.col,.18)):s.pa,shoes:arm?dk(arm.trim,.35):s.so,armor:arm,robe:a.st==='robe'?a.trim:a.st==='assassin'?dk(a.col,.2):null,...(a.st==='assassin'?{hood:a.col}:{}),helm:a.helm?a.col:null,crest:a.helm?(a.gem||trimOf(a)):null,weapon:w,...(S.eq.j==='jMage'&&!a.helm?{hat:'#3a2a7a',band:'#ffd23f'}:{}),...(S.eq.j==='jThief'?{hs:3}:{}),id:'hero'+Object.values(s).join('')+a.id+w.id+(S.eq.j||'')}}
+ return{hv:1,id:'hero'+Object.values(s).join('')+a.id+w.id,kind:'human',skin:s.sk,hair:s.hc,hs:s.hs===2?0:s.hs===1?4:s.hs,shirt:a.st==='robe'||a.st==='assassin'?dk(a.col,.08):s.sh,belt:arm?dk(arm.trim,.15):s.bt,pants:arm?(a.st==='robe'||a.st==='assassin'?dk(a.col,.15):dk(a.col,.18)):s.pa,shoes:arm?dk(arm.trim,.35):s.so,armor:arm,robe:a.st==='robe'?a.trim:a.st==='assassin'?dk(a.col,.2):null,...(a.st==='assassin'?{hood:a.col}:{}),helm:a.helm?a.col:null,crest:a.helm?(a.gem||trimOf(a)):null,weapon:w,...(S.eq.j==='jMage'&&!a.helm?{hat:'#3a2a7a',band:'#ffd23f'}:{}),...(S.eq.j==='jThief'?{hs:3}:{}),id:'hero'+Object.values(s).join('')+a.id+w.id+(S.eq.j||'')}}
 function headPaint(m,view){const K=m.kind,s=m.skin,h=m.hair,hs=m.hs||0;return(x,X,Y,W,H)=>{
  const eye=(ex,ey,iris)=>{px(x,'#fff',ex,ey,2,2);px(x,iris,ex+(view==='side'?1:.5),ey,1,2);px(x,'#fff',ex+(view==='side'?1:.5),ey,.5,.5)};
  if(K==='human'){
@@ -1190,11 +1190,12 @@ const GEAR=[
  {id:'angelrobe',k:'a',n:'てんしの ローブ',v:16,col:'#eef0fa',trim:'#e0b030',st:'robe',gem:'#ffe060',need:{zskull:5,stooth:5,seye:5,svenom:1},r:2,from:'assassin',em:70},
  {id:'mithchain',old:1,k:'a',n:'ミスリルの くさりかたびら',v:12,col:'#cfe8ff',trim:'#6a8ab0',st:'chain',gem:'#9ad8ff',need:{mtscale:2,mithril:1},em:100},
  {id:'wardenarm',old:1,k:'a',n:'しんえんのよろい',v:16,col:'#123c48',trim:'#2ad0c0',st:'crystal',gem:'#30fff0',helm:1,need:{wdheart:1,wdshard:4},em:150},
- {id:'aFire',k:'c',n:'ほのおの ゆびわ',el:'fire',v:0,ic:'ring',col:'#e8b040',gem:'#ff3a1a',need:{sbone:4,powder:2},em:30,d:'こたえると ほのおで ついかダメージ'},
- {id:'aIce',k:'c',n:'こおりの ペンダント',el:'ice',v:0,ic:'drop',col:'#8ad8ff',gem:'#ffffff',need:{zbone:4,sthread:2},em:30,d:'バトルの じかんが のびる。てきを ひやして よわくする'},
- {id:'aThunder',k:'c',n:'かみなりの うでわ',el:'thunder',v:0,ic:'ring',col:'#ffe040',gem:'#4a8aff',need:{sbone:3,powder:3},em:40,d:'ときどき かみなりが おちて おおダメージ'},
- {id:'aSoul',k:'c',n:'たましいの ランタン',el:'soul',v:0,ic:'bottle',col:'#40e0f0',gem:'#a0ffff',need:{zskull:1,zbone:3},em:40,d:'てきを たおすと たましいで HPかいふく'},
- {id:'aPoison',k:'c',n:'どくの ツボ',el:'poison',v:0,ic:'bottle',col:'#6ad040',gem:'#c0ff60',need:{sthread:3,sjelly:2},em:40,d:'てきに どくを あびせて まいかい ダメージ'}];
+ {id:'aPower',k:'c',n:'ちからの うでわ',el:'power',v:0,r:0,ic:'ring',col:'#c88a4a',gem:'#ff7a3a',need:{sbone:2,sthread:2},em:10,d:'こうげきが +1 される'},
+ {id:'aFire',k:'c',r:1,n:'ほのおの ゆびわ',el:'fire',v:0,ic:'ring',col:'#e8b040',gem:'#ff3a1a',need:{sbone:4,powder:2},em:30,d:'こたえると ほのおで ついかダメージ'},
+ {id:'aIce',k:'c',r:1,n:'こおりの ペンダント',el:'ice',v:0,ic:'drop',col:'#8ad8ff',gem:'#ffffff',need:{zbone:4,sthread:2},em:30,d:'バトルの じかんが のびる。てきを ひやして よわくする'},
+ {id:'aThunder',k:'c',r:1,n:'かみなりの うでわ',el:'thunder',v:0,ic:'ring',col:'#ffe040',gem:'#4a8aff',need:{sbone:3,powder:3},em:40,d:'ときどき かみなりが おちて おおダメージ'},
+ {id:'aSoul',k:'c',r:1,n:'たましいの ランタン',el:'soul',v:0,ic:'bottle',col:'#40e0f0',gem:'#a0ffff',need:{zskull:1,zbone:3},em:40,d:'てきを たおすと たましいで HPかいふく'},
+ {id:'aPoison',k:'c',r:1,n:'どくの ツボ',el:'poison',v:0,ic:'bottle',col:'#6ad040',gem:'#c0ff60',need:{sthread:3,sjelly:2},em:40,d:'てきに どくを あびせて まいかい ダメージ'}];
 const JOBS=[
  {id:'jMage',k:'j',n:'まほうつかい',v:0,ic:'staff',col:'#8a5ad8',gem:'#ffd23f',need:{},d:'こうげきに まほうダメージが のる。でも うける ダメージが ふえる'},
  {id:'jThief',k:'j',n:'シーフ',v:0,ic:'sword',col:'#6a6a74',gem:'#40e080',need:{},d:'てきが アイテムを おとす かくりつ +10%'},
@@ -1329,14 +1330,15 @@ const C_TREES={
  ice:CT([{n:'じかん+2びょう',e:{time:2}},{n:'ひえひえ',e:{chill:1},d:'てきの こうげきが 1 よわくなる'},{n:'じかん+3びょう',e:{time:3}}],[{n:'ひえひえ+1',e:{chill:1}},{n:'ひえひえ+1',e:{chill:1}},{n:'こおりづけ',e:{freeze:.3},d:'まちがえても 30%で てきが こおって うごけない'}],[{n:'じかん+3びょう',e:{time:3}},{n:'たからばこ+2びょう',e:{ctime:2}},{n:'じかん+8びょう',e:{time:8}}]),
  thunder:CT([{n:'かみなり ダメージ+2',e:{thDmg:2}},{n:'かくりつ+5%',e:{thCh:.05}},{n:'ダメージ+2',e:{thDmg:2}}],[{n:'ダメージ+3',e:{thDmg:3}},{n:'ダメージ+4',e:{thDmg:4}},{n:'らいじん',e:{thDmg:10},d:'かみなりの ダメージ +10'}],[{n:'かくりつ+10%',e:{thCh:.1}},{n:'かくりつ+10%',e:{thCh:.1}},{n:'いなずま れんさ',e:{thCh:.2},d:'かみなりが おちる かくりつ +20%'}]),
  soul:CT([{n:'たましい+1',e:{soul:1}},{n:'さいだいHP+3',e:{hp:3}},{n:'たましい+1',e:{soul:1}}],[{n:'たましい+1',e:{soul:1}},{n:'たましい+2',e:{soul:2}},{n:'ふっかつ',e:{guts:1},d:'ちからつきそうでも 1かいだけ HP1で たえる'}],[{n:'さいだいHP+5',e:{hp:5}},{n:'さいだいHP+5',e:{hp:5}},{n:'さいだいHP+10',e:{hp:10}}]),
+ power:CT([{n:'こうげき+1',e:{atk:1}},{n:'こうげき+1',e:{atk:1}},{n:'さいだいHP+3',e:{hp:3}}],[{n:'こうげき+2',e:{atk:2}},{n:'こうげき+2',e:{atk:2}},{n:'ちからもち',e:{atk:4},d:'こうげき +4'}],[{n:'ぼうぎょ+1',e:{def:1}},{n:'さいだいHP+5',e:{hp:5}},{n:'ぼうぎょ+2',e:{def:2}}]),
  poison:CT([{n:'どく+1',e:{psn:1}},{n:'どく+1',e:{psn:1}},{n:'どく+1',e:{psn:1}}],[{n:'どく+2',e:{psn:2}},{n:'どく+2',e:{psn:2}},{n:'もうどく',e:{psn:5},d:'どくの ダメージ +5'}],[{n:'どくの きり',e:{chill:1},d:'どくで てきの こうげきが 1 よわくなる'},{n:'たからばこ+2びょう',e:{ctime:2}},{n:'どくで かいふく',e:{soul:2},d:'てきを たおすと HP+2'}])};
 const J_TREES={
  jMage:CT([{n:'まほう+1',e:{mag:1}},{n:'まほう+1',e:{mag:1}},{n:'まほう+2',e:{mag:2}}],[{n:'まほう+2',e:{mag:2}},{n:'まほう+3',e:{mag:3}},{n:'メテオ',e:{mag:6},d:'まほうダメージが ドーンと +6'}],[{n:'まもりの まほう',e:{def:1}},{n:'じかん+3びょう',e:{time:3}},{n:'バリア',e:{guard:2},d:'うける ダメージ −2'}]),
  jThief:CT([{n:'ドロップ+5%',e:{drop:.05}},{n:'エメラルド ドロップ',e:{em:.15}},{n:'レア+1%',e:{rare:.01}}],[{n:'ドロップ+10%',e:{drop:.1}},{n:'レア+2%',e:{rare:.02}},{n:'おおどろぼう',e:{drop:.2,rare:.03},d:'ドロップ+20%・レア+3%'}],[{n:'クリティカル+0.5びょう',e:{crit:500}},{n:'じかん+3びょう',e:{time:3}},{n:'すばやさ',e:{crit:1000},d:'クリティカルの じかんが +1びょう'}]),
  jWarrior:CT([{n:'ぼうぎょ+1',e:{def:1}},{n:'さいだいHP+3',e:{hp:3}},{n:'ぼうぎょ+1',e:{def:1}}],[{n:'ガード+1',e:{guard:1}},{n:'さいだいHP+5',e:{hp:5}},{n:'てっぺき',e:{guard:2},d:'うける ダメージ −2'}],[{n:'こうげき+1',e:{atk:1}},{n:'こうげき+2',e:{atk:2}},{n:'ばくれつ',e:{atk:4},d:'こうげき +4'}])};
 const JOB_BASE={jMage:{mag:3,frail:2},jThief:{drop:.1},jWarrior:{guard:1,haste:.3}};
-const ACC_BASE={fire:{fire:2},ice:{time:3},thunder:{thCh:.15,thDmg:3},soul:{soul:1},poison:{psn:1}};
-const BRN={w:{p:'ちから',t:'おたから',g:'せいちょう'},a:{p:'まもり',t:'じかん',g:'いのち'},fire:{p:'いりょく',t:'やけど',g:'おたから'},ice:{p:'ひえひえ',t:'じかん',g:'おたから'},thunder:{p:'いりょく',t:'かくりつ',g:'おたから'},soul:{p:'たましい',t:'いのち',g:'おたから'},poison:{p:'もうどく',t:'サポート',g:'おたから'}};
+const ACC_BASE={power:{atk:1},fire:{fire:2},ice:{time:3},thunder:{thCh:.15,thDmg:3},soul:{soul:1},poison:{psn:1}};
+const BRN={power:{p:'ちから',t:'おたから',g:'せいちょう'},w:{p:'ちから',t:'おたから',g:'せいちょう'},a:{p:'まもり',t:'じかん',g:'いのち'},fire:{p:'いりょく',t:'やけど',g:'おたから'},ice:{p:'ひえひえ',t:'じかん',g:'おたから'},thunder:{p:'いりょく',t:'かくりつ',g:'おたから'},soul:{p:'たましい',t:'いのち',g:'おたから'},poison:{p:'もうどく',t:'サポート',g:'おたから'}};
 BRN.jMage={p:'まほう',t:'まもり',g:'おたから'};BRN.jThief={p:'おたから',t:'すばやさ',g:'せいちょう'};BRN.jWarrior={p:'まもり',t:'ちから',g:'おたから'};
 const brOf=g=>BRN[g.k==='c'?g.el:g.k==='j'?g.id:g.k];
 const treeOf=g=>g.k==='j'?J_TREES[g.id]:g.k==='w'?W_TREE:g.k==='a'?A_TREE:C_TREES[g.el];
@@ -1551,7 +1553,7 @@ const BLD=[
  {id:'pet',n:'ペットショップ',x:21,y:15,w:6,h:3,dx:24,ext:1},
  {id:'school',n:'がっこう',x:30,y:6,w:9,h:4,dx:34,ext:2}];
 const NPCS=[{id:'teacher',x:36,y:10,dir:'down'},{id:'smithy',x:24,y:8,dir:'down',deco:1},{id:'papa',x:12,y:10,dir:'down'},{id:'mama',x:18,y:10,dir:'down'},{id:'gacha',x:28,y:8,obj:1}];
-const NPCM={mama:{id:'npc_ma',kind:'human',skin:'#f0c8a0',hair:'#5a3020',hs:2,shirt:'#e87a9a',pants:'#e87a9a',belt:'#ffffff',shoes:'#8a3a4a'},papa:{id:'npc_pa',kind:'human',skin:'#e8b890',hair:'#4a3020',hs:0,shirt:'#3a6a8a',pants:'#5a4a3a',belt:'#3a2a1a',shoes:'#2a2018'},kid1:{id:'npc_k1',kind:'human',skin:'#f0c8a0',hair:'#3a2410',hs:0,shirt:'#ff8a2a',pants:'#2a4a8a',belt:'#2a2a2a',shoes:'#e04040'},kid2:{id:'npc_k2',kind:'human',skin:'#e8b890',hair:'#1a1410',hs:2,shirt:'#ffe060',pants:'#e06a9a',belt:'#ffffff',shoes:'#4a4ad0'},teacher:{id:'npc_te',kind:'human',skin:'#f0c8a0',hair:'#1a1410',hs:2,shirt:'#2a3a6a',pants:'#2a3a6a',belt:'#f0f0f0',shoes:'#1a1a1a',robe:'#f0f0f0'},jw:{id:'npc_jw',kind:'human',skin:'#f2c9a0',hair:'#c8562a',hs:2,shirt:'#e85a8a',pants:'#e85a8a',belt:'#ffffff',shoes:'#7a2a3a',robe:'#ffffff'},
+const NPCM={granny:{id:'npc_gr',kind:'human',skin:'#e8c8a8',hair:'#e4e4ee',hs:2,shirt:'#6a3a9a',pants:'#6a3a9a',belt:'#c08aff',shoes:'#2a1a3a',robe:'#6a3a9a',hat:'#3a2060',band:'#c08aff'},mama:{id:'npc_ma',kind:'human',skin:'#f0c8a0',hair:'#5a3020',hs:2,shirt:'#e87a9a',pants:'#e87a9a',belt:'#ffffff',shoes:'#8a3a4a'},papa:{id:'npc_pa',kind:'human',skin:'#e8b890',hair:'#4a3020',hs:0,shirt:'#3a6a8a',pants:'#5a4a3a',belt:'#3a2a1a',shoes:'#2a2018'},kid1:{id:'npc_k1',kind:'human',skin:'#f0c8a0',hair:'#3a2410',hs:0,shirt:'#ff8a2a',pants:'#2a4a8a',belt:'#2a2a2a',shoes:'#e04040'},kid2:{id:'npc_k2',kind:'human',skin:'#e8b890',hair:'#1a1410',hs:2,shirt:'#ffe060',pants:'#e06a9a',belt:'#ffffff',shoes:'#4a4ad0'},teacher:{id:'npc_te',kind:'human',skin:'#f0c8a0',hair:'#1a1410',hs:2,shirt:'#2a3a6a',pants:'#2a3a6a',belt:'#f0f0f0',shoes:'#1a1a1a',robe:'#f0f0f0'},jw:{id:'npc_jw',kind:'human',skin:'#f2c9a0',hair:'#c8562a',hs:2,shirt:'#e85a8a',pants:'#e85a8a',belt:'#ffffff',shoes:'#7a2a3a',robe:'#ffffff'},
  smithy:{id:'npc_sm',kind:'human',skin:'#c98e5e',hair:'#3a2a1a',hs:0,shirt:'#7a5a3a',pants:'#3a3030',belt:'#2a1a10',shoes:'#2a1a10',armor:{col:'#4a3a2a',trim:'#2a1a10',st:'leather'},weapon:EW('ham','hammer','#8a8a94','#5a3a22')}};
 const TOWN=(()=>{const t=new Uint8Array(TW*THh);const set=(x,y,v)=>{if(x>=0&&y>=0&&x<TW&&y<THh)t[y*TW+x]=v};
  for(let y=0;y<5;y++)for(let x=0;x<TW;x++)set(x,y,6);
@@ -2138,7 +2140,7 @@ const CONS={herb:'やくそう',bread:'パン',wing:'かえりのはね'};
 function addBag(k,n=1){if(CONS[k]){run.inv[k]=(run.inv[k]||0)+n;return n}const room=Math.max(0,bagCap()-bagN()),m=Math.min(n,room);if(m>0){run.bag[k]=(run.bag[k]||0)+m;S.dex.i[k]=1}if(m<n)run.lost=(run.lost||0)+n-m;return m}
 function eqRow(g,t,v){if(!g)return'';const sk=skOf(g.id);return`<button class="eqr" data-g="${g.id}"><img src="${gearImg(g)}" alt=""><div><span class="${RCLS[gRank(g)]}">${g.n}</span><br>${t}${v} <span class="st">Lv.${sk.lv}</span>${sk.pts?` <span class="ptb">+${sk.pts}</span>`:''}<i class="xpb"><i style="width:${Math.min(100,sk.xp/xpNeed(g,sk.lv)*100)}%"></i></i></div></button>`}
 function eqBox(){const c=Ac();$('#eqb').innerHTML=eqRow(Wp(),'こうげき',atkV())+eqRow(Ar(),'ぼうぎょ',defV())+(c?eqRow(c,ELN[c.el]+' ',''):'')+'<div class="note" style="font-size:12px;text-align:center">タップで スキルツリー</div>'}
-const ELN={fire:'ほのお',ice:'こおり',thunder:'かみなり',soul:'たましい',poison:'どく'};
+const ELN={power:'ちから',fire:'ほのお',ice:'こおり',thunder:'かみなり',soul:'たましい',poison:'どく'};
 function hudDun(){$('#hL').innerHTML=`${lvBadge()}B${run.floor}F${run.poison>0?` <span style="color:#9aff6a">どく${run.poison}</span>`:''}`;$('#hpw').style.display='';$('#hHp').style.width=Math.max(0,run.hp/run.max*100)+'%';$('#hHpT').textContent=`${Math.max(0,run.hp)}/${run.max}`;
  const n=bagN(),fd=Math.ceil(run.food);$('#hR').innerHTML=`<span style="color:${fd<=0?'#ff5a5a':fd<=20?'#ffb040':'inherit'}"><img src="${matImg('bread')}" alt="">${fd}%</span>　<img src="${matImg('zbone')}" alt="">${n}/${bagCap()}　<img src="${matImg('herb')}" alt="">${run.inv.herb||0}　<img src="${matImg('em')}" alt="">${S.em}`;eqBox()}
 const hud=()=>mode==='dun'?hudDun():hudTown();
@@ -2232,9 +2234,9 @@ function traderQuiz(){const qs=Array.from({length:10},()=>mq(2+(Math.random()*8|
   if(p.length){const g=G(pick(p));S.recipes[g.id]=1;save();sfx('jajan');dialog(`<h3>おみごと！</h3><img src="${hiImg(g)}" alt="" style="width:128px;height:128px"><p style="font-size:22px"><span class="r">Rの レシピ「${g.n}」</span>を もらった！</p><p class="note">かじやで つくれるように なったよ${g.from?`（${G(g.from).n}も そざいに つかうよ）`:''}</p>`,[{t:'やったー！',c:'g'}])}
   else{const k=pick(rarePool(Math.max(run.floor,4)));addBag(k);save();sfx('rare');hud();dialog(`<h3>おみごと！</h3><p>Rの レシピは もう ぜんぶ もってるな。かわりに これを やろう。</p><div class="loot"><span class="chip rare"><img src="${matImg(k)}" alt="">${matName(k)}</span></div>`,[{t:'やったー！',c:'g'}])}})}
 
-const knowR=id=>S.recipes[id]||S.owned.includes(id)||id==='wsword'||id==='tunic'||id==='coppersw'||id==='copperarm';
+const knowR=id=>S.recipes[id]||S.owned.includes(id)||id==='wsword'||id==='tunic';
 const RCPW=f=>f<=3?[1,0,0]:f<=6?[.7,.3,0]:[.2,.55,.25];
-const rcpOf=r=>{const u=GA().filter(g=>(g.k==='w'||g.k==='a')&&g.r===r&&!knowR(g.id)),ok=u.filter(g=>!g.from||knowR(g.from));return(ok.length?ok:u).map(g=>g.id)};
+const rcpOf=r=>{const u=GA().filter(g=>(g.k==='w'||g.k==='a'||g.k==='c')&&g.r===r&&!knowR(g.id)),ok=u.filter(g=>!g.from||knowR(g.from));return(ok.length?ok:u).map(g=>g.id)};
 const rcpPool=f=>{const w=RCPW(f);let x=Math.random(),r=0;while(r<2&&x>=w[r]){x-=w[r];r++}for(const t of[r,...[0,1,2].filter(t=>t!==r&&w[t]>0)]){const p=rcpOf(t);if(p.length)return p}return[]};
 /* ---- hunger ---- */
 function hunger(){const was=run.food;run.food=Math.max(0,run.food-.15);
@@ -2695,7 +2697,6 @@ function home(){
  $('#pBody').innerHTML=`<div class="pin">
  <div class="card skin"><div class="pv"><img src="${portrait(hm,hdir)}" alt="じぶんの キャラクター"><div class="tog">${[['down','まえ'],['right','よこ'],['up','うしろ']].map(([d,t])=>`<button class="btn sb ${hdir===d?'g':''}" data-dir="${d}">${t}</button>`).join('')}</div></div>
   <div><div class="sec" style="margin:0 0 10px">きせかえ</div>${Object.keys(SKIN_OPT).map(opt).join('')}</div></div>
- <div class="card stat"><span>ぶき <b>${w.n}</b> こうげき ${atkV()}</span><span>ぼうぐ <b>${a.n}</b> ぼうぎょ ${defV()}</span>${Ac()?`<span>アクセ <b>${Ac().n}</b></span>`:''}${S.pet?`<span>ペット <b>${PET_N[petStage()]}</b></span>`:''}<span>さいだいHP <b>${maxHP()}</b></span><span>やくそう <b>${S.herbs}</b></span><span>パン <b>${S.bread}</b></span><span>たんけんレベル <b>Lv.${S.rec.lv}</b></span><span>さいこう <b>B${S.best}F</b></span></div>
  <p class="note" style="margin:0">たなの ぶきや ぼうぐを タップすると スキルツリーが ひらくよ。そうびの へんこうも そこで できるよ。</p>
  <div class="sec">ぶきの たな</div><div class="shelf">${GEAR.filter(g=>g.k==='w'&&(!g.old||S.owned.includes(g.id))).map(slot).join('')}</div>
  <div class="sec">ぼうぐの たな</div><div class="shelf">${GEAR.filter(g=>g.k==='a'&&(!g.old||S.owned.includes(g.id))).map(slot).join('')}</div>
@@ -2704,12 +2705,12 @@ function home(){
  <div class="card"><div class="sec" style="margin:0 0 10px">つくえ</div><div class="tog"><button class="btn y" id="hDex">ずかん・しょうごう</button><button class="btn" id="hRec">九九の きろく</button><button class="btn" id="hSet">せってい</button><button class="btn" id="hTitle">タイトルへ</button></div></div></div>`;
  const pb=$('#pBody');
  pb.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{panBack=()=>{$('#pT').textContent='じたく';home()};$('#pT').textContent='スキルツリー';$('#pBody').scrollTop=0;gearPanel(b.dataset.eq)});
- pb.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;S.skin[k]=k==='hs'?+b.dataset.v:b.dataset.v;save();home()});
- pb.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{hdir=b.dataset.dir;home()});
+ pb.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;S.skin[k]=k==='hs'?+b.dataset.v:b.dataset.v;save();const im=pb.querySelector('.pv img');if(im)im.src=portrait(heroModel(),hdir);b.parentNode.querySelectorAll('[data-sk]').forEach(x=>x.classList.toggle(k==='hs'?'g':'on',x===b))});
+ pb.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{hdir=b.dataset.dir;const im=pb.querySelector('.pv img');if(im)im.src=portrait(heroModel(),hdir);pb.querySelectorAll('[data-dir]').forEach(x=>x.classList.toggle('g',x===b))});
  $('#hRec').onclick=()=>openPanel('九九の きろく',records);$('#hDex').onclick=()=>{panBack=()=>{$('#pT').textContent='じたく';home()};$('#pT').textContent='ずかん';zukan()};$('#hSet').onclick=()=>openPanel('せってい',settings);
  $('#hTitle').onclick=()=>{$('#pan').classList.remove('on');show('title');renderTitle()}}
 let stab='make',sellArm='';
-function smith(){
+function smith0(){
  const have=k=>S.mats[k]||0,can=g=>Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em&&(!g.from||S.owned.includes(g.from));
  const emChip=n=>`<span class="chip ${S.em<n?'short':''}"><img src="${matImg('em')}" alt="">エメラルド ${S.em}/${n}</span>`;
  const card=g=>{const own=S.owned.includes(g.id);
@@ -2719,7 +2720,7 @@ function smith(){
  const list=k=>{const all=GA().filter(g=>g.k===k&&Object.keys(g.need).length),kn=all.filter(g=>knowR(g.id));return`<p class="note" style="margin:0 0 6px">レシピ ${kn.length} / ${all.length}　ダンジョンに おちている レシピを ひろうと つくれる そうびが ふえるよ</p>`+(kn.map(card).join('')||'<div class="card note">まだ レシピが ないよ。ダンジョンで さがそう！</div>')};
  const sell=Object.keys(MATS).filter(k=>have(k)>0).map(k=>`<div class="card rc"><img src="${matImg(k)}" alt=""><div><div class="nm">${matName(k)}</div><div class="note">もっている かず ${have(k)}こ　1こ＝エメラルド 1こ</div></div><div class="tog"><button class="btn ${sellArm===k+'1'?'ng':''}" data-sell="${k}" data-n="1">${sellArm===k+'1'?'ほんとうに うる？':'1こ うる'}</button><button class="btn ${sellArm===k+'a'?'ng':''}" data-sell="${k}" data-n="a">${sellArm===k+'a'?'ほんとうに うる？':'ぜんぶ うる'}</button></div></div>`).join('')||'<div class="card note">うれる そざいが ないよ。ダンジョンで あつめよう！</div>';
  $('#pBody').innerHTML=`<div class="pin"><div class="tog"><button class="btn ${stab==='make'?'g':''}" data-tab="make">ぶき・ぼうぐを つくる</button><button class="btn ${stab==='sell'?'g':''}" data-tab="sell">そざいを うる</button><span class="emb"><img src="${matImg('em')}" alt="">エメラルド ${S.em}</span></div>
- ${stab==='make'?`<div class="card"><p class="note" style="margin:0">（N）ノーマル　<span class="r">（R）レア</span>　<span class="e">（E）エピック</span>　つくるには そざいと エメラルドが いるよ。</p></div>
+ ${stab==='make'?`<div class="card ghead"><img class="ghi" src="${portrait(NPCM.smithy)}" alt=""><div><div class="nm" style="font-size:24px">かじや</div><p style="font-size:20px;line-height:1.5;margin:6px 0 0">ぶきや ぼうぐを つくるには、ダンジョンで「レシピ」を ひろわなきゃ いけないぜ。</p></div></div>
  <div class="sec">ぶきを つくる</div>${list('w')}<div class="sec">ぼうぐを つくる</div>${list('a')}`:`<p class="note" style="margin:0">いらない そざいを うって エメラルドに かえよう。<span class="r">（R）</span>や <span class="e">（E）</span>は つよい そうびに つかうから きをつけてね！</p>${sell}`}</div>`;
  const pb=$('#pBody');
  pb.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{stab=b.dataset.tab;sellArm='';smith()});
@@ -2730,8 +2731,8 @@ function smith(){
   if(g.from){S.owned=S.owned.filter(x=>x!==g.from);if(S.eq[g.k]===g.from)S.eq[g.k]=g.id;delete S.sk[g.from];S.sk[g.id]={xp:0,lv:1,pts:0,u:[]};inh=`<p class="note">${G(g.from).n}を そざいに つかったよ。スキルは Lv.1から そだてなおそう！</p>`}
   save();sfx('win');heroChanged();
   dialog(`<h3>${g.n}が できた！</h3><img src="${gearImg(g)}" alt="" style="width:112px;height:112px"><p>じたくの たなに かざったよ。</p>${inh}`,[...(S.eq[g.k]===g.id?[]:[{t:'いま そうびする',c:'g',fn:()=>{S.eq[g.k]=g.id;save();heroChanged();smith()}}]),{t:'OK',fn:smith}])})}
-function ench(){const have=k=>S.mats[k]||0,list=GEAR.filter(g=>g.k==='c');
- $('#pBody').innerHTML=`<div class="pin"><div class="card ghead" style="background:linear-gradient(#2a1a40,#140a20)"><div style="font-size:60px;line-height:1;color:#c08aff;text-shadow:0 0 18px #7a3aff">✦</div><div><div class="nm" style="font-size:24px">あやしい まほうつかいの テント</div><p class="note">ふっふっふ…。ふしぎな ちからの アクセサリーを うってやろう。アクセサリーは 1つだけ つけられる。それぞれに スキルツリーが あるぞ。</p></div><span class="emb"><img src="${matImg('em')}" alt="">${S.em}</span></div>
+function ench0(){const have=k=>S.mats[k]||0,list=GA().filter(g=>g.k==='c'&&knowR(g.id));
+ $('#pBody').innerHTML=`<div class="pin"><div class="card ghead" style="background:linear-gradient(#2a1a40,#140a20)"><img class="ghi" src="${portrait(NPCM.granny)}" alt=""><div><div class="nm" style="font-size:24px">まほうつかいの おばあさん</div><p style="font-size:20px;line-height:1.5;margin:6px 0 0">ひっひっひ…。アクセサリーを つくるには、ダンジョンで「レシピ」を ひろわなきゃ ならんよ。（レシピ ${GA().filter(g=>g.k==='c'&&knowR(g.id)).length} / ${GA().filter(g=>g.k==='c').length}）</p></div><span class="emb"><img src="${matImg('em')}" alt="">${S.em}</span></div>
  ${list.map(g=>{const own=S.owned.includes(g.id),on=S.eq.c===g.id,ok=Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em;
   return`<div class="card rc"><img src="${gearImg(g)}" alt=""><div><div class="nm" style="color:${g.gem}">${g.n}</div><div class="note">${ELN[g.el]}　${g.d}</div>${own?`<div class="note">${on?'<span class="lvup">そうび中</span>':'もっているよ'}　スキル Lv.${skOf(g.id).lv}</div>`:`<div class="need">${Object.entries(g.need).map(([k,n])=>`<span class="chip ${['','rare','epic'][rk(k)]} ${have(k)<n?'short':''}"><img src="${matImg(k)}" alt="">${matName(k)} ${have(k)}/${n}</span>`).join('')}<span class="chip ${S.em<g.em?'short':''}"><img src="${matImg('em')}" alt="">エメラルド ${S.em}/${g.em}</span></div>`}</div>
   <div class="tog">${own?`${on?`<button class="btn" data-un="1">はずす</button>`:`<button class="btn g" data-on="${g.id}">つける</button>`}<button class="btn" data-tree="${g.id}">スキル</button>`:`<button class="btn y" data-buy="${g.id}" ${ok?'':'disabled'}>かう</button>`}</div></div>`}).join('')}
@@ -2785,6 +2786,17 @@ $('#startB').onclick=oyakusoku;$('#tRec').onclick=()=>openPanel('九九の き�
 
 
 const packImg=()=>uri('ipack',()=>art(16,16,(x,P)=>{P('#3a1a4a',3,3,10,12);P('#7a3ab0',4,4,8,10);P('#9a5ad0',4,4,2,10);P('#5a2a8a',4,9,8,1);P('#ffd23f',7,10,2,2);P('#3a1a4a',5,1,6,1);P('#3a1a4a',5,1,1,3);P('#3a1a4a',10,1,1,3);P('#c8a0ff',12,2,1,1);P('#fff',13,5,1,1);P('#c8a0ff',2,7,1,1)}));
+
+function smith(){smith0();if(!S.seen)S.seen={};if(S.seen.smith)return;S.seen.smith=1;save();
+ talkSeq(NPCM.smithy,'かじや',['おぉ、ここは ぶきや ぼうぐを つくれる かじやだ。','おや？ おまえ、レシピを もってないのか。','ぶきや ぼうぐを つくるには、ダンジョンに おちている レシピが ひつようなんだ。',
+  ['とくべつに、かんたんな レシピを 2つ おまえに あげるよ。',()=>`<div class="loot"><span class="chip"><img src="${gearImg(G('coppersw'))}" alt="">どうのつるぎの レシピ</span><span class="chip"><img src="${gearImg(G('copperarm'))}" alt="">どうのむねあての レシピ</span></div>`,()=>{S.recipes.coppersw=1;S.recipes.copperarm=1;save();sfx('jajan')}],
+  'さらにな、じぶんの ぶきや ぼうぐは そざいを つかって つよく することも できるんだぜ。','がめん みぎうえに そうびしている けんが あるから、タップして みてくれ。きょうか がめんが でてくるからよ。'],smith0)}
+function ench(){ench0();if(!S.seen)S.seen={};if(S.seen.ench)return;S.seen.ench=1;save();
+ talkSeq(NPCM.granny,'まほうつかいの おばあさん',['ひっひっひ…。よく きたね。ここは まほうの アクセサリーを うる やかたじゃ。','おや、おまえさん、アクセサリーの レシピを もっておらんのか。','アクセサリーは、ダンジョンに おちている「レシピ」が ないと つくれんのじゃ。',
+  ['とくべつに、「ちからの うでわ」の レシピを あげよう。こうげきが +1 される うでわじゃ。',()=>`<div class="loot"><span class="chip"><img src="${gearImg(G('aPower'))}" alt="">ちからの うでわの レシピ</span></div>`,()=>{S.recipes.aPower=1;save();sfx('jajan')}],
+  'アクセサリーは 1つだけ つけられる。それぞれに スキルツリーが あって、そだてると もっと つよく なるぞ。ひっひっひ。'],ench0)}
+function talkSeq(npc,name,lines,done){let i=0;const step=()=>{let l=lines[i],tx=l,ex='',act=null;if(Array.isArray(l)){tx=l[0];ex=l[1]?l[1]():'';act=l[2]}
+  const last=i>=lines.length-1;dialog(`<div style="text-align:center"><img src="${portrait(npc)}" alt="" style="width:110px;height:110px"><h3>${name}</h3><p style="font-size:22px;line-height:1.5">${tx}</p>${ex}</div>`,[{t:last?'OK':'つぎへ',c:'g',fn:()=>{if(act)act();if(last)done&&done();else{i++;step()}}}])};step()}
 const STI={};
 function stIcon(k){if(STI[k])return STI[k];const c=mk(16,16),x=c.getContext('2d');const R=(col,X,Y,W,H)=>{x.fillStyle=col;x.fillRect(X,Y,W,H)};
  const P=(col,pts)=>pts.forEach(([a,b])=>R(col,a,b,1,1));
@@ -2796,7 +2808,7 @@ function stIcon(k){if(STI[k])return STI[k];const c=mk(16,16),x=c.getContext('2d'
  STI[k]=c.toDataURL();return STI[k]}
 /* ---------- ステータス画面 ---------- */
 function statusPanel(){const hm=heroModel(),w=Wp(),a=Ar(),c=Ac(),need=recNeed();
- const ACCT={fire:'ほのお こうげき +2',ice:'バトルじかん +3びょう',thunder:'かみなり 15%・ダメージ +3',soul:'たましい +1',poison:'どく +1'};
+ const ACCT={power:'こうげき +1',fire:'ほのお こうげき +2',ice:'バトルじかん +3びょう',thunder:'かみなり 15%・ダメージ +3',soul:'たましい +1',poison:'どく +1'};
  const eq=(g,t)=>{if(!g)return`<div><div></div><div><div class="t">${t}</div><div class="n">なし</div></div></div>`;
   const sk=skOf(g.id),ns=(treeOf(g)||[]).filter(n=>sk.u.includes(n.id)),ef=effOf(g);
   const fx=ns.filter(n=>!(g.k==='w'&&Object.keys(n.e).every(k=>k==='atk'))&&!(g.k==='a'&&Object.keys(n.e).every(k=>k==='def'))).map(n=>n.n);
@@ -2893,7 +2905,7 @@ function oyakusoku(){let o=document.getElementById('oyak');if(o)o.remove();sfx('
  <div class="oyb l" style="--d:4.1s"><button class="btn g" id="oyY">はい</button><button class="btn" id="oyN">いいえ</button></div></div>`;
  $('#title').appendChild(o);
  $('#oyY').onclick=()=>{sfx('jajan');$('#oyak .oybox').style.opacity=0;const T=$('#title');T.classList.add('tzoom');
-  setTimeout(()=>{floorIntro('はじまりの まち',{light:'#ffd23f',name:'ここから ぼうけんが はじまる'},'','#ffd23f');setTimeout(()=>{o.remove();enterTown();T.classList.remove('tzoom')},120)},1900)};
+  setTimeout(()=>{floorIntro('はじまりの まち',{light:'#ffd23f'},'','#ffd23f');setTimeout(()=>{o.remove();enterTown();T.classList.remove('tzoom')},120)},1900)};
  $('#oyN').onclick=()=>{sfx('ng');const b=o.querySelector('.oybox');b.innerHTML='<p class="no">それじゃぁ だめだ。</p>';document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),900);setTimeout(()=>o.remove(),2300)}}
 /* ---------- init ---------- */
 townTex();
