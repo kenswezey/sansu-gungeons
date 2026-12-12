@@ -306,6 +306,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media (max-height:480px) and (orientation:landscape){
 .hud{padding:3px 8px;font-size:14px}.btop{padding:3px 10px 0}.btop .nm{font-size:16px;margin-bottom:2px}.arena{min-height:60px}.qq{font-size:32px}.tline{margin:2px 0}.bmsg{font-size:13px;min-height:1.6em}.ans{grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 10px}.ans .btn{min-height:44px;font-size:26px}.bbot{padding:2px 10px 4px}
 }
+/* FF6風：なかまを ななめに ならべる */
+#allies{right:0;bottom:0;width:58%;height:100%;display:block}
+#heroImg,#petImg{position:absolute;aspect-ratio:1;object-fit:contain;max-width:none;margin:0}
+#heroImg{right:20%;bottom:0;height:74%;max-height:300px;width:auto}
+#petImg{right:0;bottom:36%;height:48%;max-height:190px;width:auto}
+@media (max-width:600px){#allies{width:62%}#heroImg{right:20%;bottom:0;height:min(72%,48vw)}#petImg{right:-3%;bottom:38%;height:min(48%,34vw)}#ew:not(.two) #enImg{height:78%;max-width:none}.arena{min-height:170px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #fxR{position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;opacity:0;transition:opacity .35s;pointer-events:none;mix-blend-mode:screen;animation:spin 45s linear infinite;--rc:rgba(255,255,255,.07);background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 30deg)}
