@@ -423,7 +423,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v166</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v167</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -2005,13 +2005,13 @@ function gachaTalk(){const has=S.gc>0;
  dialog(`<img src="${gachaImg()}" alt="" style="width:96px;height:144px;image-rendering:pixelated"><h3>ガチャガチャ マシーン</h3><p style="font-size:20px">ガチャコイン 1まいで 1かい まわせるよ！</p><p style="font-size:22px"><img src="${coinImg()}" alt="" style="width:28px;height:28px;vertical-align:middle;image-rendering:pixelated"> ${S.gc}まい</p>
  <div class="loot" style="text-align:left;display:block;font-size:16px">${GC.slice().reverse().map((g,i)=>`<p style="margin:4px 0"><b style="color:${g.c}">● ${g.n}</b>：${['Nそざい 5こ','Rそざい 3こ ＋ エメラルド 20','レシピ ＋ エメラルド 50','ガチャコイン 10まい ＋ レシピ ＋ Eそざい 3こ'][3-i]}</p>`).join('')}</div>${has?'':'<p class="note">ガチャコインは ダンジョンの たからばこで ひろえるよ！</p>'}`,
  [{t:'まわす！',c:'g',dis:!has,fn:gachaSpin},{t:'やめる'}])}
-function gachaSpin(){if(S.gc<1)return;S.gc--;save();hudTown();const c=gachaRoll(),tg=pick(GLAMP.map((v,i)=>v===c?i:-1).filter(i=>i>=0));
+function gachaSpin(){if(S.gc<1)return;S.gc--;save();hudTown();const tok=(window.GTOK=(window.GTOK||0)+1),c=gachaRoll(),tg=pick(GLAMP.map((v,i)=>v===c?i:-1).filter(i=>i>=0));
  const R=118,lamps=GLAMP.map((v,i)=>{const a=i/12*Math.PI*2-Math.PI/2;return`<div class="gl" style="left:${150+R*Math.cos(a)-21}px;top:${150+R*Math.sin(a)-21}px;background:${GC[v].c};color:${GC[v].c}"></div>`}).join('');
- dialog(`<h3>ガチャ ルーレット！</h3><div id="gaR">${lamps}<img src="${gachaImg()}" alt="" style="position:absolute;left:110px;top:90px;width:80px;height:120px;image-rendering:pixelated"></div><p id="gaM" style="font-size:20px;min-height:30px">まわれ〜！</p>`,[]);
+ dialog(`<h3>ガチャ ルーレット！</h3><div id="gaR">${lamps}<img src="${gachaImg()}" alt="" style="position:absolute;left:110px;top:90px;width:80px;height:120px;image-rendering:pixelated"></div><p id="gaM" style="font-size:20px;min-height:30px">まわれ〜！</p>`,[{t:'スキップ',fn:()=>{window.GTOK++;gachaShow(c)}}]);
  const L=[...document.querySelectorAll('#gaR .gl')];let cur=Math.floor(Math.random()*12);const tot=24+((tg-cur+12)%12)+12;let s=0;
- const step=()=>{L.forEach(e=>e.classList.remove('on'));cur=(cur+1)%12;L[cur].classList.add('on');sfx('ding',.8+GLAMP[cur]*.15);s++;
+ const step=()=>{if(tok!==window.GTOK)return;L.forEach(e=>e.classList.remove('on'));cur=(cur+1)%12;L[cur].classList.add('on');sfx('ding',.8+GLAMP[cur]*.15);s++;
   if(s<tot){setTimeout(step,30+Math.pow(s/tot,3)*380);return}
-  let b=0;const bl=()=>{L[cur].classList.toggle('on');if(++b<6)setTimeout(bl,130);else{L[cur].classList.add('on');setTimeout(()=>gachaShow(c),350)}};$('#gaM').innerHTML=`<b style="color:${GC[c].c}">${GC[c].n}！</b>`;sfx(c>=2?'jajan':c?'rare':'get');setTimeout(bl,130)};
+  let b=0;const bl=()=>{if(tok!==window.GTOK)return;L[cur].classList.toggle('on');if(++b<6)setTimeout(bl,130);else{L[cur].classList.add('on');setTimeout(()=>{if(tok===window.GTOK)gachaShow(c)},350)}};$('#gaM').innerHTML=`<b style="color:${GC[c].c}">${GC[c].n}！</b>`;sfx(c>=2?'jajan':c?'rare':'get');setTimeout(bl,130)};
  setTimeout(step,300)}
 function gachaShow(c){const r=gachaPrize(c),col=GC[c].c;if(c===3)sfx('rare');
  const head=['ざんねん… でも そざいを ゲット！','あたり！','おおあたり！！','だいだいあたり！！！'][c];
