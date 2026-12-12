@@ -423,7 +423,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v170</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v171</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1886,7 +1886,7 @@ function packPanel(start,dl){const pk=S.pack;for(const k of['herb','bread','wing
  <div class="nm" style="font-size:20px;text-align:center">なにを もっていく？ <span class="pts">${tot} / ${packSlots()} わく</span></div>
  <div class="gg">${['herb','bread','wing'].map(k=>`<div class="gt pkt"><div class="gn">${CONS[k]}</div><img src="${matImg(k)}" alt=""><div class="gs">${dsc[k]}</div><div class="tog pkc"><button class="btn" data-m="${k}" ${pk[k]?'':'disabled'}>−</button><b>${pk[k]}</b><button class="btn" data-p="${k}" ${pk[k]<have[k]&&tot<packSlots()?'':'disabled'}>＋</button></div><div class="gx">いえに ${have[k]}こ</div></div>`).join('')}</div>
  ${!pk.bread?'<p class="note" style="color:#ffb040;margin:0;text-align:center">パンが ないと おなかが すくよ！ （まちの おみせで かえるよ）</p>':''}
- <p class="note" style="margin:0;text-align:center">わくは ${packSlots()}こ・そざいの ふくろは ${bagCap0()}こ まで</p></div>`;
+ <p class="note" style="margin:0;text-align:center">わくは ${packSlots()}こ・そざいは いくつでも もてる</p></div>`;
  const pb=$('#pBody');pb.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{pk[b.dataset.m]--;save();packPanel(start,dl)});pb.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pk[b.dataset.p]++;save();packPanel(start,dl)});
  $('#goB').onclick=()=>{$('#pan').classList.remove('on');sfx('open');dive(start,dl)}}
 /* school: 18-question tests per dan, 30 seconds, stamps */
@@ -2191,7 +2191,7 @@ function reveal(){M.vis.fill(0);if(S.trapEye)setTimeout(()=>{for(const t of M.tr
  const mark=(x,y)=>{if(x>=0&&y>=0&&x<MW&&y<MH){const i=y*MW+x;M.vis[i]=1;M.seen[i]=1}};
  if(r>=0){const rm=M.rooms[r];for(let y=rm.y-1;y<=rm.y+rm.h;y++)for(let x=rm.x-1;x<=rm.x+rm.w;x++)mark(x,y)}
  for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(Math.abs(x)+Math.abs(y)<=5)mark(P.x+x,P.y+y)}
-const bagN=()=>Object.values(run.bag).reduce((s,v)=>s+v,0),bagCap=()=>50+10*(S.bagX||0);
+const bagN=()=>Object.values(run.bag).reduce((s,v)=>s+v,0),bagCap=()=>1e9;
 const CONS={herb:'ポーション',bread:'パン',wing:'かえりのはね'};
 function addBag(k,n=1){if(CONS[k]){run.inv[k]=(run.inv[k]||0)+n;return n}const room=Math.max(0,bagCap()-bagN()),m=Math.min(n,room);if(m>0){run.bag[k]=(run.bag[k]||0)+m;S.dex.i[k]=1}if(m<n)run.lost=(run.lost||0)+n-m;return m}
 function eqRow(g){return g?`<button class="eqr" data-g="${g.id}" aria-label="${g.n}"><img src="${gearImg(g)}" alt=""></button>`:''}
@@ -2199,7 +2199,7 @@ function stFace(){const im=new Image();im.onload=()=>{const c=document.createEle
 function eqBox(){stFace();const c=Ac();$('#eqb').innerHTML=eqRow(Wp())+eqRow(Ar())+eqRow(c)}
 const ELN={power:'ちから',fire:'ほのお',ice:'こおり',thunder:'かみなり',soul:'たましい',poison:'どく'};
 function hudDun(){$('#hL').innerHTML=`${lvBadge()}B${run.floor}F${run.poison>0?` <span style="color:#9aff6a">どく${run.poison}</span>`:''}`;$('#hpw').style.display='';$('#hHp').style.width=Math.max(0,run.hp/run.max*100)+'%';$('#hHpT').textContent=`${Math.max(0,run.hp)}/${run.max}`;
- const n=bagN(),fd=Math.ceil(run.food);$('#hR').innerHTML=`<span style="color:${fd<=0?'#ff5a5a':fd<=20?'#ffb040':'inherit'}"><img src="${matImg('bread')}" alt="">${fd}%</span>　<img src="${matImg('zbone')}" alt="">${n}/${bagCap()}　<img src="${matImg('herb')}" alt="">${run.inv.herb||0}　<img src="${matImg('em')}" alt="">${S.em}`;eqBox()}
+ const n=bagN(),fd=Math.ceil(run.food);$('#hR').innerHTML=`<span style="color:${fd<=0?'#ff5a5a':fd<=20?'#ffb040':'inherit'}"><img src="${matImg('bread')}" alt="">${fd}%</span>　<img src="${matImg('zbone')}" alt="">${n}　<img src="${matImg('herb')}" alt="">${run.inv.herb||0}　<img src="${matImg('em')}" alt="">${S.em}`;eqBox()}
 const hud=()=>mode==='dun'?hudDun():hudTown();
 function dive(start=1,daily=null){missQ=[];S.dives++;save();mode='dun';const pk={herb:Math.min(S.pack.herb,S.herbs),bread:Math.min(S.pack.bread,S.bread),wing:Math.min(S.pack.wing,S.wing)};S.herbs-=pk.herb;S.bread-=pk.bread;S.wing-=pk.wing;run={floor:0,hp:maxHP(),max:maxHP(),bag:{},steps:0,guts:EF().guts,poison:0,food:100,inv:{herb:pk.herb,bread:pk.bread,wing:pk.wing},kills:0,daily,start};save();
  const l=$('#lb');l.className='lb one';l.innerHTML='<button class="btn" id="bagB">もちもの</button>';$('#bagB').onclick=bagDialog;$('#tr').style.display='';$('#mini').style.display='';
@@ -2353,13 +2353,12 @@ function chestEvent(idx){const c=M.chests[idx],rare=!!c.rare,gold=!!c.gold;M.che
  $('#fxI').src=gold?uri('gchestU',()=>TT.gchest):uri(rare?'rchestU':'chestU',()=>rare?TT.rchest:TT.chest);$('#fxI').className='shake';
  if(gold){$('#fxI').classList.add('gold');const iv=setInterval(()=>{if(!FX){clearInterval(iv);return}const c=$('#fxc'),w=c.width,h=c.height;burst({x:w*(.35+Math.random()*.3),y:h*(.2+Math.random()*.25),c:['#ffe27a','#fff6b0','#ffffff'][Math.floor(Math.random()*3)]})},380)}
  fxT(gold?'<span style="color:#ffd23f">きんの たからばこ！！</span>':rare?'<span class="r">レアたからばこ！</span>':'たからばこ！');
- const steps=gold?[()=>{$('#fxI').className='shake gold';fxT('<b class="hype h3">ギュイーーーン！！</b>');sfx('kyuin',2);setTimeout(()=>FX&&sfx('kyuin',3),500);rays(3);fxShake();setTimeout(()=>{if(!FX)return;tier=4;for(const f of[.15,.3,.5,.7,.85])firework(TIERC[4],f);setTimeout(()=>FX&&firework('#ffffff',.5),250);$('#fxI').className='open gold';fxShake();sfx('jan',3);fxT('<b class="tg">ゴールデン！！</b><small>そざい ×4　エピック かくてい！</small>')},1500);return 3200}]:[
-  ()=>{tier=1;firework(TIERC[1],.3);firework(TIERC[1],.7);sfx('jan',1);$('#fxI').className='open';rays(1);fxT(`<b class="tn">ノーマル</b><small>そざい ×1</small>`);return 1500},
+ const steps=[  ()=>{tier=1;firework(TIERC[1],.3);firework(TIERC[1],.7);sfx('jan',1);$('#fxI').className='open';rays(1);fxT(`<b class="tn">ノーマル</b><small>そざい ×1</small>`);return 1500},
   ()=>{if(!(rare||Math.random()<.4))return 0;$('#fxI').className='shake';fxT('<b class="hype h2">キュイーン！！</b>');sfx('kyuin',1);rays(2);fxShake();
    setTimeout(()=>{if(!FX)return;tier=2;firework(TIERC[2],.5);firework(TIERC[2],.25);$('#fxI').className='open';sfx('jan',2);fxT(`<b class="ts">スーパー！</b><small>そざい ×3　レアが でやすい！</small>`)},1100);return 2600},
   ()=>{if(!(Math.random()<(rare?.4:.25)))return 0;$('#fxI').className='shake';fxT('<b class="hype h3">ギュイーーーン！！</b>');sfx('kyuin',2);setTimeout(()=>FX&&sfx('kyuin',3),500);rays(3);fxShake();
    setTimeout(()=>{if(!FX)return;tier=3;for(const f of[.2,.4,.6,.8])firework(TIERC[3],f);setTimeout(()=>FX&&firework('#ff5ab0',.5),250);$('#fxI').className='open';fxShake();sfx('jan',3);fxT(`<b class="tg">グレート！！</b><small>そざい ×5　レアが もっと でやすい！</small>`)},1500);return 3200}];
- let k=0;const next=()=>{if(!FX)return;const d=k<steps.length?steps[k++]():0;if(d)setTimeout(next,d);else setTimeout(()=>challenge(tier,rare),900)};setTimeout(next,700)}
+ let k=0;const next=()=>{if(!FX)return;const d=k<steps.length?steps[k++]():0;if(d)setTimeout(next,d);else if(gold){tier=4;for(const f of[.2,.4,.6,.8])firework(TIERC[4],f);fxShake();sfx('jan',3);fxT('<b class="tg">ゴールデン！！</b><small>そざい ×4　エピック かくてい！</small>');setTimeout(()=>challenge(4,rare),1600)}else setTimeout(()=>challenge(tier,rare),900)};setTimeout(next,700)}
 function challenge(tier,rare){if(!FX)return;const dur=(10+EF().ctime)*1000;let n=0,done=false,t0=0;
  fxT('Ready....','rd');
  setTimeout(()=>{if(!FX)return;fxT('Go!','go');sfx('pipi',1);t0=performance.now();$('#fxL').style.visibility='visible';ask();tk()},1300);
@@ -2389,7 +2388,7 @@ let bagArm='';
 function bagDialog(){if(busy()&&!$('#modal').classList.contains('on'))return;const iv=run.inv;
  dialog(`<h3>もちもの</h3><p>HP ${run.hp}/${run.max}　おなか ${Math.ceil(run.food)}%${run.poison>0?`　<span style="color:#9aff6a">どく あと${run.poison}ほ</span>`:''}</p>
  <div class="loot">${Object.entries(CONS).map(([k,n])=>`<span class="chip"><img src="${matImg(k)}" alt="">${n} ×${iv[k]||0}</span>`).join('')}</div>
- <div class="sec" style="margin:8px 0">そざい ${bagN()}/${bagCap()}　<span class="note">タップで すてる</span></div><div class="loot">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<button class="chip ${['','rare','epic'][rk(k)]} ${bagArm===k?'short':''}" data-drop="${k}"><img src="${matImg(k)}" alt="">${matName(k)} ×${n}${bagArm===k?' すてる？':''}</button>`).join('')||'<span class="note">なし</span>'}</div><p class="note">かいだんで「まちへ かえる」と ぜんぶ もちかえれるよ</p>`,
+ <div class="sec" style="margin:8px 0">そざい ${bagN()}こ　<span class="note">タップで すてる</span></div><div class="loot">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<button class="chip ${['','rare','epic'][rk(k)]} ${bagArm===k?'short':''}" data-drop="${k}"><img src="${matImg(k)}" alt="">${matName(k)} ×${n}${bagArm===k?' すてる？':''}</button>`).join('')||'<span class="note">なし</span>'}</div><p class="note">かいだんで「まちへ かえる」と ぜんぶ もちかえれるよ</p>`,
  [...(iv.herb&&(run.hp<run.max||run.poison)?[{t:'ポーション',c:'g',fn:()=>{iv.herb--;run.hp=Math.min(run.max,run.hp+15+EF().herb);run.poison=0;hud();toast('HPが かいふくした！ どくも なおった！')}}]:[]),
   ...(iv.bread&&run.food<100?[{t:'パンを たべる',c:'y',fn:()=>{iv.bread--;run.food=Math.min(100,run.food+50);sfx('get');hud();toast('もぐもぐ… おなかが ふくれた！')}}]:[]),
   ...(iv.wing?[{t:'かえりのはね',fn:()=>{iv.wing--;sfx('happy');endRun(true)}}]:[]),{t:'とじる',fn:()=>{bagArm=''}}]);
@@ -2799,7 +2798,6 @@ function ench0(){const have=k=>S.mats[k]||0,list=GA().filter(g=>g.k==='c'&&knowR
  $('#pBody').innerHTML=`<div class="pin"><div class="card ghead" style="background:linear-gradient(#2a1a40,#140a20)"><img class="ghi" src="${portrait(NPCM.granny)}" alt=""><div><div class="nm" style="font-size:24px">まほうつかいの おばあさん</div><p style="font-size:20px;line-height:1.5;margin:6px 0 0">ひっひっひ…。アクセサリーを つくるには、ダンジョンで「レシピ」を ひろわなきゃ ならんよ。（レシピ ${GA().filter(g=>g.k==='c'&&knowR(g.id)).length} / ${GA().filter(g=>g.k==='c').length}）</p></div><span class="emb"><img src="${matImg('em')}" alt="">${S.em}</span></div>
  ${list.length?gLegend+`<div class="gg">${list.map(gTile).join('')}</div>`:'<div class="card note">まだ レシピが ないよ。ダンジョンで さがそう！</div>'}
  <div class="sec">まほうの どうぐ</div>
- <div class="card rc"><img src="${packImg()}" alt=""><div><div class="nm">まほうの リュック</div><div class="note">ダンジョンで もてる かずが +10 ふえる（いま ${50+10*(S.bagX||0)}こ・なんこでも かえるよ）</div></div><button class="btn y" data-it="pack" ${S.em<20?'disabled':''}>20で かう</button></div>
  <div class="card rc"><img src="${matImg('wing')}" alt=""><div><div class="nm">かえりのはね</div><div class="note">ダンジョンで つかうと そざいを もったまま まちに かえれる（いえに ${S.wing}こ）</div></div><button class="btn y" data-it="wing" ${S.em<20?'disabled':''}>20で かう</button></div>
  <div class="card rc"><div style="font-size:44px;text-align:center">👓</div><div><div class="nm">わなみやぶりの めがね</div><div class="note">ちかくの わなが みえるように なる（ずっと こうか）</div></div>${S.trapEye?'<span class="lvup">もっている</span>':`<button class="btn y" data-it="eye" ${S.em<80?'disabled':''}>80で かう</button>`}</div></div>`;
  const pb=$('#pBody');
