@@ -816,10 +816,10 @@ function heroC(m,dir,fr){
   if(!back){R(sk,cx-14,38,2,5);R(sk,cx+13,38,2,5)}};
  const face=()=>{
   if(back)return;
-  if(side){const ex=cx+5;R(dk(h,.5),ex,37,5,1);R('#fff',ex,38,5,5);R(IR,ex+1,38,4,5);R('#1a1a40',ex+2,39,2,3);R('#fff',ex+1,38,1,1);R(hd,ex,34,5,2);
-   R('#f0a0a0',cx+4,43,3,2);R('#a04040',cx+8,46,3,1);return}
-  for(const ex of[cx-9,cx+4]){R(dk(h,.5),ex,37,5,1);R('#fff',ex,38,5,5);R(IR,ex+1,38,3,5);R('#1a1a40',ex+1,39,2,3);R('#fff',ex+1,38,1,1);R(hd,ex,34,5,2)}
-  R(skd,cx-1,44,2,1);R('#a04040',cx-2,47,4,1);R('#c85a5a',cx-1,48,2,1);R('#f0a0a0',cx-11,44,3,2);R('#f0a0a0',cx+8,44,3,2)};
+  if(side){const ex=cx+5;R('#1a1230',ex-1,36,6,2);R(IR,ex,38,5,5);R(lt(IR,.25),ex+1,41,3,2);R('#1a1a40',ex+2,38,3,4);R('#fff',ex+1,38,2,2);
+   R('#f0a0a0',cx+4,43,2,1);R('#a05050',cx+8,46,3,1);return}
+  for(const ex of[cx-9,cx+4]){R('#1a1230',ex-1,36,7,2);R('#1a1230',ex-2,37,1,1);R('#1a1230',ex+6,37,1,1);R(IR,ex,38,5,5);R(lt(IR,.25),ex+1,41,3,2);R('#1a1a40',ex+1,38,3,4);R('#fff',ex,38,2,2);R('#fff',ex+3,41,1,1)}
+  R(skd,cx-1,44,1,1);R('#a05050',cx-1,47,3,1);R('#f0a0a0',cx-11,44,2,1);R('#f0a0a0',cx+9,44,2,1)};
  const poly=(col,P)=>{const ys=P.map(q=>q[1]);for(let y=Math.floor(Math.min(...ys));y<=Math.ceil(Math.max(...ys));y++){const xs=[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];if((A[1]<=y+.5&&B[1]>y+.5)||(B[1]<=y+.5&&A[1]>y+.5))xs.push(A[0]+(y+.5-A[1])/(B[1]-A[1])*(B[0]-A[0]))}xs.sort((p,q)=>p-q);for(let k=0;k+1<xs.length;k+=2){const x0=Math.round(xs[k]),x1=Math.round(xs[k+1]);R(col,x0,y,Math.max(1,x1-x0),1)}}};
  const hairA=()=>{
   const long=hs===2;
@@ -841,11 +841,10 @@ function heroC(m,dir,fr){
    R(hl,cx-3,21,5,1);R(hl,cx+2,25,4,1);return}
   /* まえ：参考キャラ。あたまより ひとまわり おおきい まるい かみ。おでこを おおう ギザギザの まえがみ（左よりで わける）、
      りょうがわは ほほまで たれる。左が ながく、右は みじかく はねる。てっぺんに 小さな ひとふさ */
-  ell(h,cx,31,15,14,(dy,hw)=>dy<=2?[-hw,hw]:null);
+  ell(h,cx,31,15,14,(dy,hw)=>dy<=-1?[-hw,hw]:null);
   R(h,cx-15,31,5,11);R(h,cx+11,31,4,8);
   poly(h,[[cx-15,40],[cx-10,40],[cx-14,47]]);poly(h,[[cx-11,41],[cx-9,41],[cx-10,45]]);poly(h,[[cx+11,37],[cx+15,37],[cx+13,43]]);R(h,cx+16,40,1,1);
-  poly(h,[[cx-13,29],[cx-3,28],[cx-5,36],[cx-8,32],[cx-10,37]]);
-  poly(h,[[cx-3,28],[cx+13,29],[cx+12,35],[cx+9,31],[cx+7,37],[cx+3,32],[cx,35]]);
+  for(const[a,b,tx,ty]of[[-13,-7,-12,39],[-9,-2,-6,33],[-4,2,-1,37],[0,6,4,32],[4,10,8,38],[9,13,12,33]])poly(h,[[cx+a,28],[cx+b,28],[cx+tx,ty]]);
   if(!hideTop){poly(h,[[cx-1,19],[cx+7,17],[cx+3,10]]);poly(h,[[cx+4,18],[cx+11,19],[cx+11,12]]);R(hl,cx+2,12,1,3)}
   R(hd,cx-9,21,1,7);R(hd,cx+1,21,1,6);R(hd,cx+9,22,1,5);R(hd,cx-13,33,1,7);R(hd,cx-5,30,1,4);R(hd,cx+6,30,1,3);
   R(hl,cx-7,19,6,1);R(hl,cx+3,22,5,1);R(hl,cx-12,26,2,1)};
