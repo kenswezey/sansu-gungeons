@@ -170,7 +170,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .tbar.low>i{background:var(--red)}
 .tbar.stop>i{background:#7aa0c8}
 .tsec{min-width:1.6em;text-align:right;font-size:34px;font-weight:bold;line-height:1}.bic{width:30px;height:30px;vertical-align:middle;image-rendering:pixelated}#herbB b,#herbB .bic{vertical-align:middle}#herbB b{font-size:22px;margin-left:4px}
-.qbox{position:relative}.bmsg{position:absolute;left:0;right:0;bottom:100%;font-size:20px;color:#ffe9b0;background:rgba(8,6,4,.72);padding:4px 10px;z-index:3;pointer-events:none}.bmsg:empty{display:none}
+.dpop{position:absolute;transform:translate(-50%,0);font-size:34px;font-weight:bold;color:#c8c8c8;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 0 8px #000;z-index:6;pointer-events:none;animation:dpop 1s ease-out forwards}.dpop.crit{color:#ffd23f;font-size:48px}@keyframes dpop{0%{opacity:0;margin-top:14px}12%{opacity:1}70%{opacity:1}100%{opacity:0;margin-top:-56px}}.qbox{position:relative}.bmsg{position:absolute;left:0;right:0;bottom:100%;font-size:20px;color:#ffe9b0;background:rgba(8,6,4,.72);padding:4px 10px;z-index:3;pointer-events:none}.bmsg:empty{display:none}
 .ans{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:8px 16px;max-width:760px;width:100%;margin:0 auto}
 .ans .btn{min-height:84px;font-size:42px}
 .bbot{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px 16px;max-width:760px;width:100%;margin:0 auto;flex-wrap:wrap}
@@ -2371,6 +2371,7 @@ function nextQ(){if(!B)return;if(B.qn++&&dot())return;
  else{$('#ans').innerHTML=q.ch.map(v=>`<button class="btn" data-v="${v}">${v}</button>`).join('');
  $('#ans').querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.v,b))}
  B.run0=B.q0=performance.now();$('#tbw').classList.remove('stop');bhud();tick()}
+function dmgPop(n,crit){const ar=$('#arena'),im=$('#enImg');if(!ar||!im||!B)return;const a=ar.getBoundingClientRect(),b=im.getBoundingClientRect();const d=document.createElement('div');d.className='dpop'+(crit?' crit':'');d.textContent=n;d.style.left=(b.left-a.left+b.width/2)+'px';d.style.top=(b.top-a.top+b.height*.15)+'px';ar.appendChild(d);setTimeout(()=>d.remove(),1000)}
 function tick(){if(!B||B.lock)return;const left=B.left-(performance.now()-B.run0);drawTimer(left);if(left<=0)answer(null);else B.raf=requestAnimationFrame(tick)}
 function pop(t,c){const p=$('#pop');p.textContent=t;p.style.color=c;p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
 function hurt(d){run.hp-=d;if(run.hp<=0&&run.guts>0){run.guts--;run.hp=1;return'<br><b style="color:#ffd23f">ふんばった！ HP1で たえた！</b>'}return''}
@@ -2386,9 +2387,9 @@ function answer(v,btn){if(!B||B.lock)return;const fast=performance.now()-B.q0<cr
  const ef=EF();
  if(ok){eggProg();B.streak++;let d=atkV()*(fast?1.5:1)*(1+Math.min(B.streak-1,5)*.1);d=Math.max(1,Math.round(d)+ef.fire-e.def)+ef.mag;let th=0;if(ef.thCh&&Math.random()<ef.thCh){th=ef.thDmg;d+=th}
   if(e.metal)d=e.hp;if(e.boss){d=th?2:1;B.left=B.lim}const pa=e.metal?0:petAssist();e.hp-=d+pa;if(ef.burn)e.burning=1;if(ef.psn)e.poisoned=1;
-  heroAtk(d,fast,th);if(pa)setTimeout(()=>petAtk(pa),520);
+  heroAtk(d,fast,th);setTimeout(()=>dmgPop(d+pa,fast),200);if(pa)setTimeout(()=>petAtk(pa),520);
   if(th){setTimeout(()=>{if(!B)return;sfx('zap');const bt=$('#bat');bt.classList.remove('zap');void bt.offsetWidth;bt.classList.add('zap')},250)}
-  $('#bmsg').innerHTML=`ズバッ！ ${fast?'<b style="color:#ffd23f">はやい！クリティカル！</b> ':''}${th?'<b style="color:#ffe040">かみなり！ </b>':''}${e.nm}に ${d} の ダメージ！${ef.fire&&!e.boss?' <span style="color:#ff7a2a">（ほのお+'+ef.fire+'）</span>':''}${ef.mag&&!e.boss?' <span style="color:#c08aff">（まほう+'+ef.mag+'）</span>':''}${pa?` <b style="color:#8aff8a">ペットも こうげき！ +${pa}</b>`:''}${e.boss?` <span class="note">（あと ${Math.max(0,e.hp)}もん）</span>`:''}${e.def?` <span class="note">（ぼうぎょ −${e.def}）</span>`:''}`;bhud();
+  $('#bmsg').innerHTML=`ズバッ！ ${fast?'<b style="color:#ffd23f">はやい！クリティカル！</b> ':''}${th?'<b style="color:#ffe040">かみなり！ </b>':''}${ef.fire&&!e.boss?' <span style="color:#ff7a2a">（ほのお+'+ef.fire+'）</span>':''}${ef.mag&&!e.boss?' <span style="color:#c08aff">（まほう+'+ef.mag+'）</span>':''}${pa?` <b style="color:#8aff8a">ペットも こうげき！ +${pa}</b>`:''}${e.boss?` <span class="note">（あと ${Math.max(0,e.hp)}もん）</span>`:''}${e.def?` <span class="note">（ぼうぎょ −${e.def}）</span>`:''}`;bhud();
   setTimeout(e.hp<=0?win:nextQ,(th?1400:1100)+(pa?500:0))}
  else{B.streak=0;B.left=B.lim;
   if(ef.freeze&&Math.random()<ef.freeze){$('#enImg').classList.add('frz');sfx('ng');$('#bmsg').innerHTML=`${v===null?'じかんぎれ！':'ざんねん！'} こたえは <b style="color:#ffd23f;font-size:26px">${q.s} = ${q.ans}</b><br><b style="color:#8ad0ff">${e.nm}は こおりで うごけない！</b>`;setTimeout(()=>{if(B)drawTimer(B.left)},600);setTimeout(nextQ,2100);return}
