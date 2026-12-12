@@ -819,24 +819,25 @@ function heroC(m,dir,fr){
   R(skd,cx-1,44,2,1);R('#a04040',cx-2,47,4,1);R('#c85a5a',cx-1,48,2,1);R('#f0a0a0',cx-11,44,3,2);R('#f0a0a0',cx+8,44,3,2)};
  const hair=()=>{
   const long=hs===2;
-  if(back){ell(h,cx,35,14,15);ell(hd,cx,35,14,15,(dy,hw)=>dy>=6?[-hw,hw]:null);
-   for(const[t,hh]of[[-12,8],[-6,11],[0,12],[6,11],[12,8]])tri(h,cx+t-3+Math.round(t/6),20,6,hh,0);
-   
-   for(let i=0;i<6;i++)R(hd,cx-10+i*4,24,1,16+(long?8:0));for(let i=0;i<4;i++)R(hl,cx-9+i*6,22,2,2);
-   if(long){tri(h,cx-6,52,12,8,1);R('#c0392b',cx-3,45,6,3)}else R(sk,cx-5,49,10,2);return}
+  const poly=(col,P)=>{const ys=P.map(q=>q[1]);for(let y=Math.floor(Math.min(...ys));y<=Math.ceil(Math.max(...ys));y++){const xs=[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];if((A[1]<=y+.5&&B[1]>y+.5)||(B[1]<=y+.5&&A[1]>y+.5))xs.push(A[0]+(y+.5-A[1])/(B[1]-A[1])*(B[0]-A[0]))}xs.sort((p,q)=>p-q);for(let k=0;k+1<xs.length;k+=2){const x0=Math.round(xs[k]),x1=Math.round(xs[k+1]);R(col,x0,y,Math.max(1,x1-x0),1)}}};
+  /* かみの かたまり（ふぞろいな トゲ）。ねもとは あたまに うめこむ */
+  const crown=()=>{if(m.helm||m.hood||m.hat)return;for(const[b1,b2,tp]of[[[-13,30],[-2,25],[-10,14]],[[-5,26],[5,26],[0,11]],[[2,25],[13,30],[9,13]]]){poly(h,[[cx+b1[0],b1[1]],[cx+b2[0],b2[1]],[cx+tp[0],tp[1]]]);poly(hl,[[cx+tp[0]-1,tp[1]+3],[cx+tp[0]+1,tp[1]+3],[cx+tp[0],tp[1]+1]])}};
+  if(back){ell(h,cx,35,14,15);crown();ell(hd,cx,35,14,15,(dy,hw)=>dy>=6?[-hw,hw]:null);
+   for(let i=0;i<6;i++)R(hd,cx-10+i*4,26,1,14+(long?8:0));R(hl,cx-8,23,3,2);R(hl,cx+3,22,3,2);R(hl,cx-2,26,2,2);
+   if(long){poly(h,[[cx-6,52],[cx+6,52],[cx,60]]);R('#c0392b',cx-3,45,6,3)}else R(sk,cx-5,49,10,2);return}
   if(side){
    /* うえ：あたまの ふくらみ */ ell(h,cx-1,33,14,14,(dy,hw)=>dy<=0?[-hw,hw-1]:dy<=5?[-hw,-hw+Math.max(6,hw)]:dy<=10?[-hw,-3]:null);
    /* うしろの かみ：さきが とがって ながれる */ 
    tri(h,cx-11,40,7,4,1);tri(h,cx-13,35,6,4,2);tri(h,cx-13,29,7,4,2);
-   for(const[t,hh]of[[-8,9],[-2,11],[4,9]])tri(h,cx+t-3,20,6,hh,0);
+   if(!m.helm&&!m.hood&&!m.hat)for(const[t,hh]of[[-8,9],[-2,11],[4,9]])tri(h,cx+t-3,20,6,hh,0);
    /* まえがみ：ひたいに かかる */ tri(h,cx+2,28,10,7,3);tri(h,cx+5,31,8,5,1);
    R(hd,cx-10,26,1,12);R(hd,cx-6,24,1,13);R(hd,cx-2,23,1,10);R(hl,cx-8,21,3,2);R(hl,cx+1,21,3,2);return}
-  /* まえ */
-  ell(h,cx,32,15,14,(dy,hw)=>dy<=0?[-hw,hw]:dy<=3?[-hw,hw]:null);
-  for(const[t,hh]of[[-12,8],[-6,11],[0,12],[6,11],[12,8]])tri(h,cx+t-3+Math.round(t/6),20,6,hh,0);
-  /* ひたいの バング */ for(let i=0;i<5;i++){const X=cx-13+i*5.5;tri(h,X,31,6,4+(i%2?3:5),1)}
-  /* よこがみ（さきが そとへ） */ R(h,cx-15,28,3,12);R(h,cx+13,28,3,12);if(long){R(h,cx-15,38,3,10);R(h,cx+13,38,3,10)}
-  for(let i=0;i<5;i++)R(hd,cx-12+i*6,26,1,5);for(let i=0;i<4;i++)R(hl,cx-10+i*6,21,2,2)};
+  /* まえ：あたまの まるみ + かみの かたまり + 3つの まえがみ + よこがみ */
+  ell(h,cx,33,15,11,(dy,hw)=>dy<=1?[-hw,hw]:null);crown();
+  /* ひたいの ふちを M字に */ poly(h,[[cx-14,30],[cx-3,29],[cx-9,36]]);poly(h,[[cx-4,29],[cx+4,29],[cx-1,34]]);poly(h,[[cx+3,29],[cx+14,30],[cx+10,36]]);
+  /* よこがみ（かおを かこむ） */ poly(h,[[cx-16,27],[cx-11,29],[cx-14,43]]);poly(h,[[cx+16,27],[cx+11,29],[cx+14,43]]);
+  if(long){poly(h,[[cx-16,38],[cx-12,38],[cx-14,50]]);poly(h,[[cx+16,38],[cx+12,38],[cx+14,50]])}
+  /* かげ・すじ・ハイライト */ R(hd,cx-8,30,1,5);R(hd,cx+7,30,1,5);R(hd,cx,29,1,4);R(hd,cx-13,31,1,9);R(hd,cx+13,31,1,9);R(hl,cx-9,24,4,2);R(hl,cx+4,24,4,2);R(hl,cx-2,22,3,1)};
  const gear=()=>{
   if(m.hood){R(m.hood,cx-15,18,30,12);R(dk(m.hood,.2),cx-15,28,30,2);if(!side){R(m.hood,cx-16,28,5,20);R(m.hood,cx+11,28,5,20)}else R(m.hood,cx-15,26,14,18)}
   if(m.helm){const hm=m.helm;R(hm,cx-15,18,30,13);R(lt(hm,.25),cx-15,18,30,2);R(dk(hm,.3),cx-15,29,30,2);
