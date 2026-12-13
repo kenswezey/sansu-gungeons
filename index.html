@@ -423,7 +423,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v173</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v174</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1823,7 +1823,7 @@ const BGD={};function shopBg(k){$('#pBody').classList.add('bg-'+k);if(BGD[k])ret
 const PETSP={snail:{r:'n',nm:'カタツムリ',pat:'spots'},iso:{r:'n',nm:'ダンゴムシ',pat:'stripes'},spider:{r:'r',nm:'クモ',pat:'web'},dragon:{r:'e',nm:'ドラゴン',pat:'scale'}};
 const PETN={snail:['','ちびカタツムリ','カタツムリ','おおカタツムリ','はねカタツムリ','カタツムリGOD'],iso:['','あかちゃんダンゴムシ','オカダンゴムシ','スカーレット','ゼブラダンゴムシ','アンバーダッキー'],
  spider:['','あかちゃんグモ','ハエトリグモ','ジョロウグモ','どくグモ','タランチュラ'],dragon:['','ドラゴンベビー','ドラゴンキッズ','ドラゴン','マスタードラゴン','レジェンドドラゴン']};
-let PET_N=PETN.snail;const PET_T=[0,0,1,6,16,36];
+let PET_N=PETN.snail;const PET_T=[0,0,10,30,70,150];
 const RAR={n:{nm:'N',q:300,c:'#d0d0d0'},r:{nm:'R',q:500,c:'#6ab8ff'},e:{nm:'E',q:1000,c:'#c08aff'}},RORD=['n','r','e'];
 const EGG_PRICE=100,NEST_MAX=3,PARTY_MAX=2,STORE_MAX=10,FOSTER=20;
 const rollR=()=>{const x=Math.random();return x<.8?'n':x<.95?'r':'e'};
