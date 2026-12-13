@@ -423,7 +423,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v175</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v176</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -2323,15 +2323,17 @@ function traderShop(){const sellable=Object.entries(run.bag).filter(([k,n])=>n>0
 function traderQuiz(){const qs=Array.from({length:10},()=>mq(2+(Math.random()*8|0),1+(Math.random()*9|0)));
  testUI('しょうにんの けいさん 10もん（30びょう）',qs,30000,10,(pass,ok)=>{
   if(!pass){sfx('ng');dialog(`<h3>ざんねん…</h3><p style="font-size:22px">${ok} / 10 もん</p><p>ひっひっひ。また ちょうせん しておくれ。</p>`,[{t:'もういちど',c:'y',fn:traderQuiz},{t:'またね'}]);return}
-  M.traded=1;const p=rcpOf(1);
+  M.traded=1;const p=rcpOf(1,run.floor>=11);
   if(p.length){const g=G(pick(p));S.recipes[g.id]=1;save();sfx('jajan');dialog(`<h3>おみごと！</h3><img src="${hiImg(g)}" alt="" style="width:128px;height:128px"><p style="font-size:22px"><span class="r">Rの レシピ「${g.n}」</span>を もらった！</p><p class="note">かじやで つくれるように なったよ${g.from?`（${G(g.from).n}も そざいに つかうよ）`:''}</p>`,[{t:'やったー！',c:'g'}])}
   else{const k=pick(rarePool(Math.max(run.floor,4)));addBag(k);save();sfx('rare');hud();dialog(`<h3>おみごと！</h3><p>Rの レシピは もう ぜんぶ もってるな。かわりに これを やろう。</p><div class="loot"><span class="chip rare"><img src="${matImg(k)}" alt="">${matName(k)}</span></div>`,[{t:'やったー！',c:'g'}])}})}
 
+/* B11F〜の そうびを いったん ぜんぶ とりけし（レシピを ひろうまで つくれない） */
+(()=>{if(S.gateClean)return;const ids=GEAR.filter(g=>g.gate).map(g=>g.id);S.owned=(S.owned||[]).filter(i=>!ids.includes(i));for(const i of ids)if(S.recipes)delete S.recipes[i];if(ids.includes(S.eq.w))S.eq.w='wsword';if(ids.includes(S.eq.a))S.eq.a='tunic';S.gateClean=1;save()})();
 const bossDone=()=>!!(S.dex&&S.dex.m&&S.dex.m.warden);
-const knowR=id=>S.recipes[id]||S.owned.includes(id)||id==='wsword'||id==='tunic'||(bossDone()&&!!(G(id)&&G(id).gate));
+const knowR=id=>S.recipes[id]||S.owned.includes(id)||id==='wsword'||id==='tunic';
 const RCPW=f=>f<=3?[1,0,0]:f<=6?[.7,.3,0]:[.2,.55,.25];
-const rcpOf=r=>{const u=GA().filter(g=>(g.k==='w'||g.k==='a'||g.k==='c')&&g.r===r&&!g.gate&&!knowR(g.id)),ok=u.filter(g=>!g.from||knowR(g.from));return(ok.length?ok:u).map(g=>g.id)};
-const rcpPool=f=>{const w=RCPW(f);let x=Math.random(),r=0;while(r<2&&x>=w[r]){x-=w[r];r++}for(const t of[r,...[0,1,2].filter(t=>t!==r&&w[t]>0)]){const p=rcpOf(t);if(p.length)return p}return[]};
+const rcpOf=(r,hi)=>{const u=GA().filter(g=>(g.k==='w'||g.k==='a'||g.k==='c')&&g.r===r&&!!g.gate===!!hi&&!knowR(g.id)),ok=u.filter(g=>!g.from||knowR(g.from));return(ok.length?ok:u).map(g=>g.id)};
+const rcpPool=f=>{const w=RCPW(f);let x=Math.random(),r=0;while(r<2&&x>=w[r]){x-=w[r];r++}for(const t of[r,...[0,1,2].filter(t=>t!==r&&w[t]>0)]){const p=rcpOf(t,f>=11);if(p.length)return p}return[]};
 /* ---- hunger ---- */
 function hunger(){const was=run.food;run.food=Math.max(0,run.food-.15);
  if(was>20&&run.food<=20){cAlert('おなかが すいてきた・・・','パンを たべよう','#ffd23f');sfx('pipi',1)}
@@ -2353,7 +2355,7 @@ function cAlert(t,sub,col){let e=$('#cAl');if(!e){e=document.createElement('div'
 function stairsEvent(){
  if(run.floor%10===0){if(run.floor>=20){dialog(`<h3 style="color:#ffd23f">ダンジョン ぜんぶ クリア！</h3><p style="font-size:20px">レッドストーンゴーレムを たおした！<br>ふかい ダンジョンを せいはしたぞ！</p><div class="icr">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<span class="ic ${['','rare','epic'][rk(k)]}"><img src="${matImg(k)}" alt=""><b>×${n}</b></span>`).join('')}</div>`,[{t:'まちへ かえる',c:'g',fn:()=>endRun(true)}]);return}
   const first=!S.b10seen;S.b10seen=1;save();
-  dialog(`<h3 style="color:#ffd23f">ダンジョン クリア！</h3><p style="font-size:20px">しんえんの ばんにんを たおした！<br>かいだんの さきは もっと ふかい やみへ…</p>${first?'<p style="color:#30e8ff;font-size:19px">かじやに あたらしい レシピが ふえたよ！<br>（B11Fより したの そざいで つくれる）</p>':''}<div class="icr">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<span class="ic ${['','rare','epic'][rk(k)]}"><img src="${matImg(k)}" alt=""><b>×${n}</b></span>`).join('')}</div>`,[{t:'B11Fへ すすむ',c:'g',fn:()=>{sfx('open');newFloor(run.floor+1,floorKind(run.floor+1))}},{t:'まちへ かえる',fn:()=>endRun(true)}]);return}
+  dialog(`<h3 style="color:#ffd23f">ダンジョン クリア！</h3><p style="font-size:20px">しんえんの ばんにんを たおした！<br>かいだんの さきは もっと ふかい やみへ…</p>${first?'<p style="color:#30e8ff;font-size:19px">B11Fより したで あたらしい レシピが みつかるよ！<br>（たからばこや フロアに おちてるよ）</p>':''}<div class="icr">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<span class="ic ${['','rare','epic'][rk(k)]}"><img src="${matImg(k)}" alt=""><b>×${n}</b></span>`).join('')}</div>`,[{t:'B11Fへ すすむ',c:'g',fn:()=>{sfx('open');newFloor(run.floor+1,floorKind(run.floor+1))}},{t:'まちへ かえる',fn:()=>endRun(true)}]);return}
  dialog(`<h3>かいだんを みつけた！</h3><p>もっと ふかく もぐる？ それとも まちに かえって そざいを もちかえる？</p>${(run.floor+1)%10===0?'<p style="color:#30e8ff;font-size:20px">つぎの フロアには ボスが いるぞ…！</p>':''}<div class="icr">${Object.entries(run.bag).filter(([,n])=>n>0).map(([k,n])=>`<span class="ic ${['','rare','epic'][rk(k)]}"><img src="${matImg(k)}" alt=""><b>×${n}</b></span>`).join('')}</div>`,
  [{t:`B${run.floor+1}Fへ すすむ`,c:'g',fn:()=>{sfx('open');newFloor(run.floor+1,floorKind(run.floor+1))}},{t:'まちへ かえる',fn:()=>endRun(true)},{t:'まだ さがす'}])}
 function endRun(safe,pre){const sv=run.solved||0;
@@ -2821,7 +2823,7 @@ let stab='make',sellArm='';
 function smith0(){
  const have=k=>S.mats[k]||0,can=g=>Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em&&(!g.from||S.owned.includes(g.from));
  const emChip=n=>`<span class="chip ${S.em<n?'short':''}"><img src="${matImg('em')}" alt="">エメラルド ${S.em}/${n}</span>`;
- const list=k=>{const all=GA().filter(g=>g.k===k&&Object.keys(g.need).length&&!(g.gate&&!bossDone())),kn=all.filter(g=>knowR(g.id));return`<p class="note" style="margin:0 0 6px">レシピ ${kn.length} / ${all.length}</p>`+(kn.length?gLegend+`<div class="gg">${kn.map(gTile).join('')}</div>`:'<div class="card note">まだ レシピが ないよ。ダンジョンで さがそう！</div>')};
+ const list=k=>{const all=GA().filter(g=>g.k===k&&Object.keys(g.need).length&&!(g.gate&&!knowR(g.id))),kn=all.filter(g=>knowR(g.id));return`<p class="note" style="margin:0 0 6px">レシピ ${kn.length} / ${all.length}</p>`+(kn.length?gLegend+`<div class="gg">${kn.map(gTile).join('')}</div>`:'<div class="card note">まだ レシピが ないよ。ダンジョンで さがそう！</div>')};
  const sellT=Object.keys(MATS).filter(k=>have(k)>0).map(k=>{const arm=sellArm===k+'1';return`<div class="gt st-${arm?'can':'no0'} sellt"><div class="gn">${badge(['n','r','e'][rk(k)])}<span class="${RCLS[rk(k)]}">${MATS[k].n}</span></div><img src="${matImg(k)}" alt=""><div class="gs">×${have(k)}</div><button class="btn ${arm?'ng':''}" data-sell="${k}" data-n="1">${arm?'ほんとうに？':'1こ うる'}</button></div>`}).join('');
  const sell=sellT?`<div class="gg" style="margin-top:8px">${sellT}</div>`:'<div class="card note">うれる そざいが ないよ。ダンジョンで あつめよう！</div>';
  $('#pBody').innerHTML=`<div class="pin"><div class="tog"><button class="btn ${stab==='make'?'g':''}" data-tab="make">ぶき・ぼうぐを つくる</button><button class="btn ${stab==='sell'?'g':''}" data-tab="sell">そざいを うる</button><span class="emb"><img src="${matImg('em')}" alt="">エメラルド ${S.em}</span></div>
