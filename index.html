@@ -426,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v178</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v179</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -2908,7 +2908,7 @@ function talkSeq(npc,name,lines,done){let i=0;const step=()=>{let l=lines[i],tx=
 const gStat=g=>g.k==='w'?`こうげき ${g.v}`:g.k==='a'?`ぼうぎょ ${g.v}`:ACCT[g.el]||'';
 const gLegend='<div class="glg"><span class="l1">そうびちゅう</span><span class="l2">もっている</span><span class="l3">つくれる</span><span class="l4">そざいが たりない</span><span class="l5">つよくした</span></div>';
 function gState(g){const own=S.owned.includes(g.id);if(S.eq[g.k]===g.id)return['eq','そうび中'];if(own)return['own','もっている'];const have=k=>S.mats[k]||0;const can=Object.entries(g.need||{}).every(([k,n])=>have(k)>=n)&&S.em>=g.em&&(!g.from||S.owned.includes(g.from));return can?['can','つくれる！']:['no','そざい ふそく']}
-function gTile(g,ov){const[st,tg]=ov||gState(g);
+function gTile(g,ov){const[st,tg]=Array.isArray(ov)?ov:gState(g);
  return`<button class="gt st-${st}" data-gt="${g.id}"><div class="gn">${badge(['n','r','e'][gRank(g)])}<span>${g.n}</span></div><img src="${gearImg(g)}" alt=""><div class="gs">${g.k==='w'?'こうげき '+g.v:g.k==='a'?'ぼうぎょ '+g.v:ACCT[g.el]||''}</div><span class="tag t-${st}">${tg}</span></button>`}
 function mkGear(id,where){const g=G(id),have=k=>S.mats[k]||0;
  if(!(Object.entries(g.need).every(([k,n])=>have(k)>=n)&&S.em>=g.em&&(!g.from||S.owned.includes(g.from))))return;
