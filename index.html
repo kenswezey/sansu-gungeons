@@ -426,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v180</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v181</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1260,23 +1260,33 @@ const GEAR=[
  {id:'icesw',gate:1,k:'w',n:'こおりのけん',v:10,t:'sword',col:'#bfe8f0',gd:'#5a7a8a',need:{ibone:6},r:0,em:30},
  {id:'darkham',gate:1,k:'w',n:'くろホネのハンマー',v:11,t:'hammer',col:'#3a3a42',gd:'#8a8a94',need:{wbone:6},r:0,em:30},
  {id:'flamerap',gate:1,k:'w',n:'ほのおのレイピア',v:11,t:'rapier',col:'#ffb040',gd:'#a83a10',need:{brod:6},r:0,em:30},
- {id:'frostbrd',gate:1,k:'w',n:'こおりの だいけん',v:36,t:'broad',col:'#8adcf0',gd:'#2a5a7a',gem:'#e8ffff',need:{ibone:6,ishard:4},r:1,em:80},
- {id:'cursekat',gate:1,k:'w',n:'のろいの カタナ',v:37,t:'katana',col:'#4a3a5a',gd:'#1a1020',gem:'#c060ff',need:{wbone:6,wskull:4},r:1,em:80},
- {id:'flameax',gate:1,k:'w',n:'ほのおの オノ',v:38,t:'axe',col:'#ff8a30',gd:'#7a2a10',need:{brod:6,bdust:4},r:1,em:80},
- {id:'iceking',gate:1,k:'w',n:'ひょうがの けん',v:48,t:'broad',col:'#c8f4ff',gd:'#3a8ab0',gem:'#ffffff',need:{ibone:6,ishard:4,igem:1},r:2,em:150},
- {id:'doomkat',gate:1,k:'w',n:'やみの カタナ',v:50,t:'katana',col:'#2a2030',gd:'#0a0410',gem:'#ff3a6a',need:{wbone:6,wskull:4,wcurse:1},r:2,em:150},
- {id:'sunsw',gate:1,k:'w',n:'たいようの けん',v:52,t:'broad',col:'#ffd23f',gd:'#c06010',gem:'#fff2a0',need:{brod:6,bdust:4,bsun:1},r:2,em:150},
- {id:'magmaham',gate:1,k:'w',n:'ようがんの ハンマー',v:50,t:'hammer',col:'#e8602a',gd:'#3a1410',need:{mshard:6,mcore:4,mheart:1},r:2,em:150},
- {id:'redsw',gate:1,k:'w',n:'レッドストーンの けん',v:56,t:'broad',col:'#d02a2a',gd:'#5a5a60',gem:'#ff6a6a',need:{rdust:6,rshard:3,rheart:1},r:2,em:200},
+ {id:'frostbrd',gate:1,from:'icesw',k:'w',n:'こおりの だいけん',v:36,t:'broad',col:'#8adcf0',gd:'#2a5a7a',gem:'#e8ffff',need:{ibone:6,ishard:4},r:1,em:80},
+ {id:'cursekat',gate:1,from:'darkham',k:'w',n:'のろいの カタナ',v:37,t:'katana',col:'#4a3a5a',gd:'#1a1020',gem:'#c060ff',need:{wbone:6,wskull:4},r:1,em:80},
+ {id:'flameax',gate:1,from:'flamerap',k:'w',n:'ほのおの オノ',v:38,t:'axe',col:'#ff8a30',gd:'#7a2a10',need:{brod:6,bdust:4},r:1,em:80},
+ {id:'iceking',gate:1,from:'frostbrd',k:'w',n:'ひょうがの けん',v:48,t:'broad',col:'#c8f4ff',gd:'#3a8ab0',gem:'#ffffff',need:{ibone:6,ishard:4,igem:1},r:2,em:150},
+ {id:'doomkat',gate:1,from:'cursekat',k:'w',n:'やみの カタナ',v:50,t:'katana',col:'#2a2030',gd:'#0a0410',gem:'#ff3a6a',need:{wbone:6,wskull:4,wcurse:1},r:2,em:150},
+ {id:'sunsw',gate:1,from:'flameax',k:'w',n:'たいようの けん',v:52,t:'broad',col:'#ffd23f',gd:'#c06010',gem:'#fff2a0',need:{brod:6,bdust:4,bsun:1},r:2,em:150},
+ {id:'magmamace',gate:1,k:'w',n:'ようがんの メイス',v:11,t:'mace',col:'#c8501a',gd:'#3a1410',gem:'#ff8a20',need:{mshard:6},r:0,em:30},
+ {id:'magmascy',gate:1,from:'magmamace',k:'w',n:'マグマの かま',v:38,t:'scythe',col:'#ff7a20',gd:'#3a1410',gem:'#ffd040',need:{mshard:6,mcore:4},r:1,em:80},
+ {id:'reddag',gate:1,k:'w',n:'レッドストーンの たんけん',v:12,t:'dagger',col:'#c83a3a',gd:'#5a5a60',need:{rdust:6},r:0,em:40},
+ {id:'redtri',gate:1,from:'reddag',k:'w',n:'レッドストーンの ほこ',v:40,t:'trident',col:'#e04040',gd:'#5a5a60',gem:'#ff8a8a',need:{rdust:6,rshard:3},r:1,em:100},
+ {id:'magmaham',gate:1,from:'magmascy',k:'w',n:'ようがんの ハンマー',v:50,t:'hammer',col:'#e8602a',gd:'#3a1410',need:{mshard:6,mcore:4,mheart:1},r:2,em:150},
+ {id:'redsw',gate:1,from:'redtri',k:'w',n:'レッドストーンの けん',v:56,t:'broad',col:'#d02a2a',gd:'#5a5a60',gem:'#ff6a6a',need:{rdust:6,rshard:3,rheart:1},r:2,em:200},
  {id:'icearm',gate:1,k:'a',n:'こおりの むねあて',v:5,col:'#9acad8',trim:'#e8ffff',st:'chest',need:{ibone:6},r:0,em:30},
  {id:'darkchain',gate:1,k:'a',n:'くろホネの くさり',v:6,col:'#44444c',trim:'#8a8a94',st:'chain',need:{wbone:6},r:0,em:30},
- {id:'frostarm2',gate:1,k:'a',n:'こおりの よろい',v:21,col:'#8adcf0',trim:'#e8ffff',st:'plate',gem:'#ffffff',helm:1,need:{ibone:6,ishard:4},r:1,em:80},
- {id:'curseplate',gate:1,k:'a',n:'のろいの よろい',v:22,col:'#4a3a5a',trim:'#c060ff',st:'bone',gem:'#c060ff',helm:1,need:{wbone:6,wskull:4},r:1,em:80},
- {id:'blazear',gate:1,k:'a',n:'ほのおの よろい',v:22,col:'#e8501a',trim:'#ffd040',st:'plate',gem:'#ffe040',helm:1,need:{brod:6,bdust:4},r:1,em:80},
- {id:'icekingarm',gate:1,k:'a',n:'ひょうがの よろい',v:29,col:'#c8f4ff',trim:'#3a8ab0',st:'crystal',gem:'#ffffff',helm:1,need:{ibone:6,ishard:4,igem:1},r:2,em:150},
- {id:'doomarm',gate:1,k:'a',n:'やみの よろい',v:30,col:'#2a2030',trim:'#ff3a6a',st:'plate',gem:'#ff3a6a',helm:1,need:{wbone:6,wskull:4,wcurse:1},r:2,em:150},
- {id:'magmaarm',gate:1,k:'a',n:'ようがんの よろい',v:30,col:'#3a1814',trim:'#ff8a20',st:'plate',gem:'#ffe040',helm:1,need:{mshard:6,mcore:4,mheart:1},r:2,em:150},
- {id:'redarm',gate:1,k:'a',n:'レッドストーンの よろい',v:32,col:'#7a7a80',trim:'#ff2a2a',st:'plate',gem:'#ff4a4a',helm:1,need:{rdust:6,rshard:3,rheart:1},r:2,em:200}];
+ {id:'frostarm2',gate:1,from:'icearm',k:'a',n:'こおりの よろい',v:21,col:'#8adcf0',trim:'#e8ffff',st:'plate',gem:'#ffffff',helm:1,need:{ibone:6,ishard:4},r:1,em:80},
+ {id:'curseplate',gate:1,from:'darkchain',k:'a',n:'のろいの よろい',v:22,col:'#4a3a5a',trim:'#c060ff',st:'bone',gem:'#c060ff',helm:1,need:{wbone:6,wskull:4},r:1,em:80},
+ {id:'blazear',gate:1,from:'blazechest',k:'a',n:'ほのおの よろい',v:22,col:'#e8501a',trim:'#ffd040',st:'plate',gem:'#ffe040',helm:1,need:{brod:6,bdust:4},r:1,em:80},
+ {id:'blazechest',gate:1,k:'a',n:'ほのおの むねあて',v:6,col:'#d8701a',trim:'#ffd040',st:'chest',need:{brod:6},r:0,em:30},
+ {id:'magmachain',gate:1,k:'a',n:'ようがんの くさり',v:6,col:'#5a2a1a',trim:'#ff8a20',st:'chain',need:{mshard:6},r:0,em:30},
+ {id:'redchest',gate:1,k:'a',n:'レッドストーンの むねあて',v:6,col:'#8a8a90',trim:'#ff3a3a',st:'chest',need:{rdust:6},r:0,em:40},
+ {id:'magmascale',gate:1,from:'magmachain',k:'a',n:'マグマの うろこよろい',v:22,col:'#e8602a',trim:'#3a1410',st:'scale',gem:'#ffd040',helm:1,need:{mshard:6,mcore:4},r:1,em:80},
+ {id:'redchain',gate:1,from:'redchest',k:'a',n:'レッドストーンの くさりよろい',v:23,col:'#9a9aa0',trim:'#ff2a2a',st:'chain',gem:'#ff6a6a',helm:1,need:{rdust:6,rshard:3},r:1,em:100},
+ {id:'sunarm',gate:1,from:'blazear',k:'a',n:'たいようの よろい',v:30,col:'#ffd23f',trim:'#c06010',st:'crystal',gem:'#fff2a0',helm:1,need:{brod:6,bdust:4,bsun:1},r:2,em:150},
+ {id:'icekingarm',gate:1,from:'frostarm2',k:'a',n:'ひょうがの よろい',v:29,col:'#c8f4ff',trim:'#3a8ab0',st:'crystal',gem:'#ffffff',helm:1,need:{ibone:6,ishard:4,igem:1},r:2,em:150},
+ {id:'doomarm',gate:1,from:'curseplate',k:'a',n:'やみの よろい',v:30,col:'#2a2030',trim:'#ff3a6a',st:'plate',gem:'#ff3a6a',helm:1,need:{wbone:6,wskull:4,wcurse:1},r:2,em:150},
+ {id:'magmaarm',gate:1,from:'magmascale',k:'a',n:'ようがんの よろい',v:30,col:'#3a1814',trim:'#ff8a20',st:'plate',gem:'#ffe040',helm:1,need:{mshard:6,mcore:4,mheart:1},r:2,em:150},
+ {id:'redarm',gate:1,from:'redchain',k:'a',n:'レッドストーンの よろい',v:32,col:'#7a7a80',trim:'#ff2a2a',st:'plate',gem:'#ff4a4a',helm:1,need:{rdust:6,rshard:3,rheart:1},r:2,em:200}];
 const JOBS=[
  {id:'jMage',k:'j',n:'まほうつかい',v:0,ic:'staff',col:'#8a5ad8',gem:'#ffd23f',need:{},d:'こうげきに まほうダメージが のる。でも うける ダメージが ふえる'},
  {id:'jThief',k:'j',n:'シーフ',v:0,ic:'sword',col:'#6a6a74',gem:'#40e080',need:{},d:'てきが アイテムを おとす かくりつ +10%'},
