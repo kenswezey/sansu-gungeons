@@ -426,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v181</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v182</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1549,6 +1549,7 @@ let lastQ='';
 let missQ=[];
 const ARITH_P=0;/* たしざん・ひきざんの でる かくりつ（0.1で 1わり） */
 const mkCh=(ans,alts,max)=>{const set=new Set([ans]);for(const v of shuffle(alts))if(v>0&&v<=max&&set.size<4)set.add(v);while(set.size<4)set.add(1+R(max));return shuffle([...set])};
+const FOCUS_Q=new Set(['7x3','7x4','7x6','8x3','8x4','8x6']);
 function makeQ(o={}){
  if(o.arith){const add=Math.random()<.5;let a,b,ans;if(add){a=2+R(8);b=2+R(8);ans=a+b}else{a=6+R(13);b=1+R(Math.min(9,a-1));ans=a-b}
   return{a,b,op:add?'+':'−',ans,s:`${a} ${add?'+':'−'} ${b}`,ch:mkCh(ans,[ans+1,ans-1,ans+10,ans-10,ans+2,ans-2,ans+9,ans-9],99)}}
@@ -1557,8 +1558,9 @@ function makeQ(o={}){
  const du=missQ.find(m=>m.d<=0);if(du){missQ=missQ.filter(x=>x!==du);const a=du.a,b=du.b,ans=a*b;if(du.st===2&&du.left>1)missQ.push({a,b,st:2,left:du.left-1,d:2});lastQ=a+'x'+b;return{a,b,op:'×',ans,rd:{st:du.st},s:`${a} × ${b}`,ch:mkCh(ans,[ans+a,ans-a,ans+b,ans-b,(a+1)*b,a*(b+1),ans+1,ans-1,ans+10,ans-10,a+b],81)}}
  const skip=new Set(missQ.map(m=>m.a+'x'+m.b));
  const pool=[];let tot=0;
- for(const a of dans)for(let b=1;b<=9;b++){const st=S.stats[a+'x'+b]||[0,0];let w=1+6*(st[1]+1)/(st[0]+st[1]+2);if(a===7)w*=1.2;if(skip.has(a+'x'+b))w=0;if(a+'x'+b===lastQ)w=.05;pool.push([a,b,w]);tot+=w}
+ for(const a of dans)for(let b=1;b<=9;b++){const st=S.stats[a+'x'+b]||[0,0];let w=1+6*(st[1]+1)/(st[0]+st[1]+2);if(FOCUS_Q.has(a+'x'+b))w*=2;if(skip.has(a+'x'+b))w=0;if(a+'x'+b===lastQ)w=.05;pool.push([a,b,w]);tot+=w}
  {const s1=pool.filter(p=>p[0]===1||p[1]===1).reduce((x,p)=>x+p[2],0),s0=tot-s1;if(s1>0&&s0>0){const f=.1*s0/(.9*s1);for(const p of pool)if(p[0]===1||p[1]===1)p[2]*=f;tot=s0/.9}}
+ {const ot=dans.filter(d=>d!==1&&d!==7&&d!==8);if(ot.length){const avg=pool.filter(p=>ot.includes(p[0])).reduce((x,p)=>x+p[2],0)/ot.length;for(const d of [7,8]){if(!dans.includes(d))continue;const ps=pool.filter(p=>p[0]===d),m=ps.reduce((x,p)=>x+p[2],0);if(m>0&&avg>0){const f=1.3*avg/m;for(const p of ps)p[2]*=f}}tot=pool.reduce((x,p)=>x+p[2],0)}}
  let r=Math.random()*tot,q=pool[0];for(const p of pool){r-=p[2];if(r<=0){q=p;break}}
  const[a,b]=q,ans=a*b;lastQ=a+'x'+b;
  return{a,b,op:'×',ans,s:`${a} × ${b}`,ch:mkCh(ans,[ans+a,ans-a,ans+b,ans-b,(a+1)*b,a*(b+1),ans+1,ans-1,ans+10,ans-10,a+b],81)}}
