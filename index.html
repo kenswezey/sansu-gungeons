@@ -426,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v182</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v183</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1244,7 +1244,7 @@ const GEAR=[
  {id:'leathchest',k:'a',n:'かわの むねあて',v:3,col:'#8a5a32',trim:'#c89a5a',st:'chest',need:{zbone:3,sbone:3},r:0,em:10},
  {id:'magerobe',k:'a',n:'まほうつかいの ローブ',v:2,col:'#2a4a9a',trim:'#ffd23f',st:'robe',gem:'#7ad0ff',need:{sthread:5},r:0,em:8},
  {id:'chainmail',k:'a',n:'くさりかたびら',v:3,col:'#9aa2ae',trim:'#5a6270',st:'chain',need:{sbone:3,sthread:3},r:0,em:10},
- {id:'ironchest',k:'a',n:'てつの むねあて',v:4,col:'#b8c0cc',trim:'#4a5260',st:'chest',gem:'#4a90ff',need:{zbone:2,sbone:2,sthread:2,powder:2},r:0,em:15},
+ {id:'ironchest',k:'a',n:'てつの むねあて',v:4,col:'#b8c0cc',trim:'#4a5260',st:'chest',art:'ironc',gem:'#4a90ff',gem2:'#ff2a40',need:{zbone:2,sbone:2,sthread:2,powder:2},r:0,em:15},
  {id:'assassin',k:'a',n:'アサシンローブ',v:8,col:'#2a2a3a',trim:'#c03040',st:'assassin',gem:'#ff3050',need:{zbone:5,sbone:5,sthread:5,zskull:1,stooth:1,seye:1},r:1,from:'magerobe',em:30},
  {id:'samurai',k:'a',n:'さむらいの よろい',v:10,col:'#b02a2a',trim:'#1a1a1a',st:'samurai',gem:'#ffd23f',helm:1,need:{powder:6,sthread:5,bhide:2,score:1,pgold:1},r:1,from:'ironchest',em:35},
  {id:'angelrobe',k:'a',n:'てんしの ローブ',v:16,col:'#eef0fa',trim:'#e0b030',st:'robe',gem:'#ffe060',need:{zskull:5,stooth:5,seye:5,svenom:1},r:2,from:'assassin',em:70},
@@ -1345,12 +1345,30 @@ function weapArt(g,N){const c=mk(N,N),x=c.getContext('2d'),sc=32/N,col=g.col,gd=
   if((p==='blade'||p==='head')&&s<-.55&&NZ(i,j,3)<.12)cl='#ffffff';
   px(x,cl,i,j)}
  return finish(c,N,RCOL[gRank(g)])}
+/* てつのむねあて: iron base, dark-gray gradient panels inside the grooves, ruby center + sapphires on both sides */
+function ironcPaint(X,Y,col){const cx=15.5,d=Math.abs(X-cx),t=(Y-4)/22.6;
+ let cl=t<.3?lt(col,.28-t*.5):dk(col,(t-.3)*.18);if(X<cx-5)cl=lt(cl,.08);else if(X>cx+5)cl=dk(cl,.06);
+ if(Y<5.2)cl=lt(col,.38);
+ const gv=(a)=>Math.abs(d-a)<.5,gh=(a)=>Math.abs(Y-a)<.5;
+ const side=d>3.4&&d<7.8&&Y>12&&Y<20,low=d<3.4&&Y>20;
+ if(side||low){const u=side?(Y-12)/8:(Y-20)/6.6;cl=dk('#6e7684',.05+u*.5);if(d<5.6&&side||low&&X<cx)cl=lt(cl,.07)}
+ if((gv(3.4)&&Y>11.6)||(gv(7.8)&&Y>11.6&&Y<20.4)||(gh(12)&&d>3.4&&d<7.8)||gh(20))cl='#22262e';
+ return cl}
+function ironcGem(X,Y,g){const cx=15.5;
+ const one=(x0,y0,h,c)=>{const dx=X-x0,dy=Y-y0,ax=Math.abs(dx),ay=Math.abs(dy);
+  if(ax<h&&ay<h){if(dx<-h*.2&&dy<-h*.2)return ax>h*.6&&ay>h*.6?'#ffffff':lt(c,.45);return dx+dy>h*.6?dk(c,.35):c}
+  if((ax<.5&&ay<h+1.1)||(ay<.5&&ax<h+1.1))return lt(c,.6);
+  if(ax<h+.6&&ay<h+.6)return '#2a3038';return 0};
+ return one(cx,13.4,1.6,g.gem2||'#ff2a40')||one(cx-7.4,10.4,1.2,g.gem)||one(cx+7.4,10.4,1.2,g.gem)}
 function armorArt(g,N){const c=mk(N,N),x=c.getContext('2d'),sc=32/N,col=g.col,tr=trimOf(g);
- const ST=g.st,cx=15.5;
+ const ST=g.art||g.st,cx=15.5;
  const inside=ST==='robe'||ST==='assassin'?(X,Y)=>{if(Y<2.5||Y>29.5)return 0;
    if(Y<11&&Math.hypot(X-cx,(Y-8)*1.15)<5.6)return 3;
    const sl=Y>=8&&Y<18&&((X>=2.5+(Y-8)*.15&&X<9)||(X>=22&&X<28.5-(Y-8)*.15));if(sl)return 2;
    const hw=6.5+Math.max(0,Y-15)*.38;return Y>=8&&Math.abs(X-cx)<hw?1:0}
+  :ST==='ironc'?(X,Y)=>{if(Y<4||Y>26.6)return 0;const d=Math.abs(X-cx);
+   if(Y<9.3)return d>=4.9-(Y-4)*.2&&d<9-(Y<5?(5-Y)*.8:0)?2:0;
+   const hw=Y<15.8?10:Y<18.2?9.5:Y<20?8.8:Y<21.6?7.7:Y<25.2?6.1:3.9;return d<hw?1:0}
   :ST==='chest'?(X,Y)=>{if(Y<4||Y>23)return 0;const strap=Y<9.5&&((X>=7.5&&X<11.5)||(X>=19.5&&X<23.5));if(strap)return 2;const hw=10-Math.max(0,Y-16)*.7;return Y>=9&&Math.abs(X-cx)<hw?1:0}
   :ST==='samurai'?(X,Y)=>{if(Y<5||Y>29.5)return 0;const sode=Y>=6.5&&Y<17&&((X>=1&&X<9.5)||(X>=21.5&&X<30));if(sode)return 2;
    if(Y>=21&&Math.abs(X-cx)<9.5-(Y-21)*.1&&Math.abs(((X-cx+9.5)%4.75)-4.6)>.45)return 4;
@@ -1376,9 +1394,11 @@ function armorArt(g,N){const c=mk(N,N),x=c.getContext('2d'),sc=32/N,col=g.col,tr
   if(g.st==='cloth'&&p===1&&Math.abs(X-15.5)<.5&&Y<14)cl=dk(col,.3);
   if(p===1&&Math.abs(X-15.5)<.8&&!['cloth','robe','assassin','chain','samurai'].includes(ST))cl=tr;
   if(p===1&&Y>=21.5&&Y<23.5&&ST!=='chest'&&ST!=='assassin')cl=ST==='cloth'?'#6b4423':ST==='samurai'?'#e8d070':dk(tr,.2);
+  if(ST==='ironc')cl=ironcPaint(X,Y,col);
   if(edge)cl=dk(tr,.15);
-  if(g.gem&&Math.hypot(X-15.5,Y-15.5)<2.1)cl=Math.hypot(X-15,Y-15)<1?'#ffffff':g.gem;
-  if(Math.hypot(X-15.5,Y-22.5)<1.2)cl=g.gem||'#ffd23f';
+  if(ST==='ironc'){const gm=ironcGem(X,Y,g);if(gm)cl=gm}
+  else{if(g.gem&&Math.hypot(X-15.5,Y-15.5)<2.1)cl=Math.hypot(X-15,Y-15)<1?'#ffffff':g.gem;
+  if(Math.hypot(X-15.5,Y-22.5)<1.2)cl=g.gem||'#ffd23f'}
   px(x,n>0?lt(cl,n):dk(cl,-n),i,j)}
  return finish(c,N,RCOL[gRank(g)])}
 function accArt(g,N){const pal=Object.assign(MP(g.col,g.gem),{m:g.gem,g:lt(g.col,.3)});let c=spr(ICON[g.ic],pal);c=scale2x(c);if(N>=64)c=scale2x(c);return finish(c,N,RCOL[gRank(g)]||'#ffffff')}
