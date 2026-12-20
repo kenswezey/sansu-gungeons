@@ -426,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v179</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v183</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1244,7 +1244,7 @@ const GEAR=[
  {id:'leathchest',k:'a',n:'かわの むねあて',v:3,col:'#8a5a32',trim:'#c89a5a',st:'chest',need:{zbone:3,sbone:3},r:0,em:10},
  {id:'magerobe',k:'a',n:'まほうつかいの ローブ',v:2,col:'#2a4a9a',trim:'#ffd23f',st:'robe',gem:'#7ad0ff',need:{sthread:5},r:0,em:8},
  {id:'chainmail',k:'a',n:'くさりかたびら',v:3,col:'#9aa2ae',trim:'#5a6270',st:'chain',need:{sbone:3,sthread:3},r:0,em:10},
- {id:'ironchest',k:'a',n:'てつの むねあて',v:4,col:'#b8c0cc',trim:'#4a5260',st:'chest',gem:'#4a90ff',need:{zbone:2,sbone:2,sthread:2,powder:2},r:0,em:15},
+ {id:'ironchest',k:'a',n:'てつの むねあて',v:4,col:'#b8c0cc',trim:'#4a5260',st:'chest',art:'ironc',gem:'#4a90ff',gem2:'#ff2a40',need:{zbone:2,sbone:2,sthread:2,powder:2},r:0,em:15},
  {id:'assassin',k:'a',n:'アサシンローブ',v:8,col:'#2a2a3a',trim:'#c03040',st:'assassin',gem:'#ff3050',need:{zbone:5,sbone:5,sthread:5,zskull:1,stooth:1,seye:1},r:1,from:'magerobe',em:30},
  {id:'samurai',k:'a',n:'さむらいの よろい',v:10,col:'#b02a2a',trim:'#1a1a1a',st:'samurai',gem:'#ffd23f',helm:1,need:{powder:6,sthread:5,bhide:2,score:1,pgold:1},r:1,from:'ironchest',em:35},
  {id:'angelrobe',k:'a',n:'てんしの ローブ',v:16,col:'#eef0fa',trim:'#e0b030',st:'robe',gem:'#ffe060',need:{zskull:5,stooth:5,seye:5,svenom:1},r:2,from:'assassin',em:70},
@@ -1260,23 +1260,33 @@ const GEAR=[
  {id:'icesw',gate:1,k:'w',n:'こおりのけん',v:10,t:'sword',col:'#bfe8f0',gd:'#5a7a8a',need:{ibone:6},r:0,em:30},
  {id:'darkham',gate:1,k:'w',n:'くろホネのハンマー',v:11,t:'hammer',col:'#3a3a42',gd:'#8a8a94',need:{wbone:6},r:0,em:30},
  {id:'flamerap',gate:1,k:'w',n:'ほのおのレイピア',v:11,t:'rapier',col:'#ffb040',gd:'#a83a10',need:{brod:6},r:0,em:30},
- {id:'frostbrd',gate:1,k:'w',n:'こおりの だいけん',v:36,t:'broad',col:'#8adcf0',gd:'#2a5a7a',gem:'#e8ffff',need:{ibone:6,ishard:4},r:1,em:80},
- {id:'cursekat',gate:1,k:'w',n:'のろいの カタナ',v:37,t:'katana',col:'#4a3a5a',gd:'#1a1020',gem:'#c060ff',need:{wbone:6,wskull:4},r:1,em:80},
- {id:'flameax',gate:1,k:'w',n:'ほのおの オノ',v:38,t:'axe',col:'#ff8a30',gd:'#7a2a10',need:{brod:6,bdust:4},r:1,em:80},
- {id:'iceking',gate:1,k:'w',n:'ひょうがの けん',v:48,t:'broad',col:'#c8f4ff',gd:'#3a8ab0',gem:'#ffffff',need:{ibone:6,ishard:4,igem:1},r:2,em:150},
- {id:'doomkat',gate:1,k:'w',n:'やみの カタナ',v:50,t:'katana',col:'#2a2030',gd:'#0a0410',gem:'#ff3a6a',need:{wbone:6,wskull:4,wcurse:1},r:2,em:150},
- {id:'sunsw',gate:1,k:'w',n:'たいようの けん',v:52,t:'broad',col:'#ffd23f',gd:'#c06010',gem:'#fff2a0',need:{brod:6,bdust:4,bsun:1},r:2,em:150},
- {id:'magmaham',gate:1,k:'w',n:'ようがんの ハンマー',v:50,t:'hammer',col:'#e8602a',gd:'#3a1410',need:{mshard:6,mcore:4,mheart:1},r:2,em:150},
- {id:'redsw',gate:1,k:'w',n:'レッドストーンの けん',v:56,t:'broad',col:'#d02a2a',gd:'#5a5a60',gem:'#ff6a6a',need:{rdust:6,rshard:3,rheart:1},r:2,em:200},
+ {id:'frostbrd',gate:1,from:'icesw',k:'w',n:'こおりの だいけん',v:36,t:'broad',col:'#8adcf0',gd:'#2a5a7a',gem:'#e8ffff',need:{ibone:6,ishard:4},r:1,em:80},
+ {id:'cursekat',gate:1,from:'darkham',k:'w',n:'のろいの カタナ',v:37,t:'katana',col:'#4a3a5a',gd:'#1a1020',gem:'#c060ff',need:{wbone:6,wskull:4},r:1,em:80},
+ {id:'flameax',gate:1,from:'flamerap',k:'w',n:'ほのおの オノ',v:38,t:'axe',col:'#ff8a30',gd:'#7a2a10',need:{brod:6,bdust:4},r:1,em:80},
+ {id:'iceking',gate:1,from:'frostbrd',k:'w',n:'ひょうがの けん',v:48,t:'broad',col:'#c8f4ff',gd:'#3a8ab0',gem:'#ffffff',need:{ibone:6,ishard:4,igem:1},r:2,em:150},
+ {id:'doomkat',gate:1,from:'cursekat',k:'w',n:'やみの カタナ',v:50,t:'katana',col:'#2a2030',gd:'#0a0410',gem:'#ff3a6a',need:{wbone:6,wskull:4,wcurse:1},r:2,em:150},
+ {id:'sunsw',gate:1,from:'flameax',k:'w',n:'たいようの けん',v:52,t:'broad',col:'#ffd23f',gd:'#c06010',gem:'#fff2a0',need:{brod:6,bdust:4,bsun:1},r:2,em:150},
+ {id:'magmamace',gate:1,k:'w',n:'ようがんの メイス',v:11,t:'mace',col:'#c8501a',gd:'#3a1410',gem:'#ff8a20',need:{mshard:6},r:0,em:30},
+ {id:'magmascy',gate:1,from:'magmamace',k:'w',n:'マグマの かま',v:38,t:'scythe',col:'#ff7a20',gd:'#3a1410',gem:'#ffd040',need:{mshard:6,mcore:4},r:1,em:80},
+ {id:'reddag',gate:1,k:'w',n:'レッドストーンの たんけん',v:12,t:'dagger',col:'#c83a3a',gd:'#5a5a60',need:{rdust:6},r:0,em:40},
+ {id:'redtri',gate:1,from:'reddag',k:'w',n:'レッドストーンの ほこ',v:40,t:'trident',col:'#e04040',gd:'#5a5a60',gem:'#ff8a8a',need:{rdust:6,rshard:3},r:1,em:100},
+ {id:'magmaham',gate:1,from:'magmascy',k:'w',n:'ようがんの ハンマー',v:50,t:'hammer',col:'#e8602a',gd:'#3a1410',need:{mshard:6,mcore:4,mheart:1},r:2,em:150},
+ {id:'redsw',gate:1,from:'redtri',k:'w',n:'レッドストーンの けん',v:56,t:'broad',col:'#d02a2a',gd:'#5a5a60',gem:'#ff6a6a',need:{rdust:6,rshard:3,rheart:1},r:2,em:200},
  {id:'icearm',gate:1,k:'a',n:'こおりの むねあて',v:5,col:'#9acad8',trim:'#e8ffff',st:'chest',need:{ibone:6},r:0,em:30},
  {id:'darkchain',gate:1,k:'a',n:'くろホネの くさり',v:6,col:'#44444c',trim:'#8a8a94',st:'chain',need:{wbone:6},r:0,em:30},
- {id:'frostarm2',gate:1,k:'a',n:'こおりの よろい',v:21,col:'#8adcf0',trim:'#e8ffff',st:'plate',gem:'#ffffff',helm:1,need:{ibone:6,ishard:4},r:1,em:80},
- {id:'curseplate',gate:1,k:'a',n:'のろいの よろい',v:22,col:'#4a3a5a',trim:'#c060ff',st:'bone',gem:'#c060ff',helm:1,need:{wbone:6,wskull:4},r:1,em:80},
- {id:'blazear',gate:1,k:'a',n:'ほのおの よろい',v:22,col:'#e8501a',trim:'#ffd040',st:'plate',gem:'#ffe040',helm:1,need:{brod:6,bdust:4},r:1,em:80},
- {id:'icekingarm',gate:1,k:'a',n:'ひょうがの よろい',v:29,col:'#c8f4ff',trim:'#3a8ab0',st:'crystal',gem:'#ffffff',helm:1,need:{ibone:6,ishard:4,igem:1},r:2,em:150},
- {id:'doomarm',gate:1,k:'a',n:'やみの よろい',v:30,col:'#2a2030',trim:'#ff3a6a',st:'plate',gem:'#ff3a6a',helm:1,need:{wbone:6,wskull:4,wcurse:1},r:2,em:150},
- {id:'magmaarm',gate:1,k:'a',n:'ようがんの よろい',v:30,col:'#3a1814',trim:'#ff8a20',st:'plate',gem:'#ffe040',helm:1,need:{mshard:6,mcore:4,mheart:1},r:2,em:150},
- {id:'redarm',gate:1,k:'a',n:'レッドストーンの よろい',v:32,col:'#7a7a80',trim:'#ff2a2a',st:'plate',gem:'#ff4a4a',helm:1,need:{rdust:6,rshard:3,rheart:1},r:2,em:200}];
+ {id:'frostarm2',gate:1,from:'icearm',k:'a',n:'こおりの よろい',v:21,col:'#8adcf0',trim:'#e8ffff',st:'plate',gem:'#ffffff',helm:1,need:{ibone:6,ishard:4},r:1,em:80},
+ {id:'curseplate',gate:1,from:'darkchain',k:'a',n:'のろいの よろい',v:22,col:'#4a3a5a',trim:'#c060ff',st:'bone',gem:'#c060ff',helm:1,need:{wbone:6,wskull:4},r:1,em:80},
+ {id:'blazear',gate:1,from:'blazechest',k:'a',n:'ほのおの よろい',v:22,col:'#e8501a',trim:'#ffd040',st:'plate',gem:'#ffe040',helm:1,need:{brod:6,bdust:4},r:1,em:80},
+ {id:'blazechest',gate:1,k:'a',n:'ほのおの むねあて',v:6,col:'#d8701a',trim:'#ffd040',st:'chest',need:{brod:6},r:0,em:30},
+ {id:'magmachain',gate:1,k:'a',n:'ようがんの くさり',v:6,col:'#5a2a1a',trim:'#ff8a20',st:'chain',need:{mshard:6},r:0,em:30},
+ {id:'redchest',gate:1,k:'a',n:'レッドストーンの むねあて',v:6,col:'#8a8a90',trim:'#ff3a3a',st:'chest',need:{rdust:6},r:0,em:40},
+ {id:'magmascale',gate:1,from:'magmachain',k:'a',n:'マグマの うろこよろい',v:22,col:'#e8602a',trim:'#3a1410',st:'scale',gem:'#ffd040',helm:1,need:{mshard:6,mcore:4},r:1,em:80},
+ {id:'redchain',gate:1,from:'redchest',k:'a',n:'レッドストーンの くさりよろい',v:23,col:'#9a9aa0',trim:'#ff2a2a',st:'chain',gem:'#ff6a6a',helm:1,need:{rdust:6,rshard:3},r:1,em:100},
+ {id:'sunarm',gate:1,from:'blazear',k:'a',n:'たいようの よろい',v:30,col:'#ffd23f',trim:'#c06010',st:'crystal',gem:'#fff2a0',helm:1,need:{brod:6,bdust:4,bsun:1},r:2,em:150},
+ {id:'icekingarm',gate:1,from:'frostarm2',k:'a',n:'ひょうがの よろい',v:29,col:'#c8f4ff',trim:'#3a8ab0',st:'crystal',gem:'#ffffff',helm:1,need:{ibone:6,ishard:4,igem:1},r:2,em:150},
+ {id:'doomarm',gate:1,from:'curseplate',k:'a',n:'やみの よろい',v:30,col:'#2a2030',trim:'#ff3a6a',st:'plate',gem:'#ff3a6a',helm:1,need:{wbone:6,wskull:4,wcurse:1},r:2,em:150},
+ {id:'magmaarm',gate:1,from:'magmascale',k:'a',n:'ようがんの よろい',v:30,col:'#3a1814',trim:'#ff8a20',st:'plate',gem:'#ffe040',helm:1,need:{mshard:6,mcore:4,mheart:1},r:2,em:150},
+ {id:'redarm',gate:1,from:'redchain',k:'a',n:'レッドストーンの よろい',v:32,col:'#7a7a80',trim:'#ff2a2a',st:'plate',gem:'#ff4a4a',helm:1,need:{rdust:6,rshard:3,rheart:1},r:2,em:200}];
 const JOBS=[
  {id:'jMage',k:'j',n:'まほうつかい',v:0,ic:'staff',col:'#8a5ad8',gem:'#ffd23f',need:{},d:'こうげきに まほうダメージが のる。でも うける ダメージが ふえる'},
  {id:'jThief',k:'j',n:'シーフ',v:0,ic:'sword',col:'#6a6a74',gem:'#40e080',need:{},d:'てきが アイテムを おとす かくりつ +10%'},
@@ -1335,12 +1345,30 @@ function weapArt(g,N){const c=mk(N,N),x=c.getContext('2d'),sc=32/N,col=g.col,gd=
   if((p==='blade'||p==='head')&&s<-.55&&NZ(i,j,3)<.12)cl='#ffffff';
   px(x,cl,i,j)}
  return finish(c,N,RCOL[gRank(g)])}
+/* てつのむねあて: iron base, dark-gray gradient panels inside the grooves, ruby center + sapphires on both sides */
+function ironcPaint(X,Y,col){const cx=15.5,d=Math.abs(X-cx),t=(Y-4)/22.6;
+ let cl=t<.3?lt(col,.28-t*.5):dk(col,(t-.3)*.18);if(X<cx-5)cl=lt(cl,.08);else if(X>cx+5)cl=dk(cl,.06);
+ if(Y<5.2)cl=lt(col,.38);
+ const gv=(a)=>Math.abs(d-a)<.5,gh=(a)=>Math.abs(Y-a)<.5;
+ const side=d>3.4&&d<7.8&&Y>12&&Y<20,low=d<3.4&&Y>20;
+ if(side||low){const u=side?(Y-12)/8:(Y-20)/6.6;cl=dk('#6e7684',.05+u*.5);if(d<5.6&&side||low&&X<cx)cl=lt(cl,.07)}
+ if((gv(3.4)&&Y>11.6)||(gv(7.8)&&Y>11.6&&Y<20.4)||(gh(12)&&d>3.4&&d<7.8)||gh(20))cl='#22262e';
+ return cl}
+function ironcGem(X,Y,g){const cx=15.5;
+ const one=(x0,y0,h,c)=>{const dx=X-x0,dy=Y-y0,ax=Math.abs(dx),ay=Math.abs(dy);
+  if(ax<h&&ay<h){if(dx<-h*.2&&dy<-h*.2)return ax>h*.6&&ay>h*.6?'#ffffff':lt(c,.45);return dx+dy>h*.6?dk(c,.35):c}
+  if((ax<.5&&ay<h+1.1)||(ay<.5&&ax<h+1.1))return lt(c,.6);
+  if(ax<h+.6&&ay<h+.6)return '#2a3038';return 0};
+ return one(cx,13.4,1.6,g.gem2||'#ff2a40')||one(cx-7.4,10.4,1.2,g.gem)||one(cx+7.4,10.4,1.2,g.gem)}
 function armorArt(g,N){const c=mk(N,N),x=c.getContext('2d'),sc=32/N,col=g.col,tr=trimOf(g);
- const ST=g.st,cx=15.5;
+ const ST=g.art||g.st,cx=15.5;
  const inside=ST==='robe'||ST==='assassin'?(X,Y)=>{if(Y<2.5||Y>29.5)return 0;
    if(Y<11&&Math.hypot(X-cx,(Y-8)*1.15)<5.6)return 3;
    const sl=Y>=8&&Y<18&&((X>=2.5+(Y-8)*.15&&X<9)||(X>=22&&X<28.5-(Y-8)*.15));if(sl)return 2;
    const hw=6.5+Math.max(0,Y-15)*.38;return Y>=8&&Math.abs(X-cx)<hw?1:0}
+  :ST==='ironc'?(X,Y)=>{if(Y<4||Y>26.6)return 0;const d=Math.abs(X-cx);
+   if(Y<9.3)return d>=4.9-(Y-4)*.2&&d<9-(Y<5?(5-Y)*.8:0)?2:0;
+   const hw=Y<15.8?10:Y<18.2?9.5:Y<20?8.8:Y<21.6?7.7:Y<25.2?6.1:3.9;return d<hw?1:0}
   :ST==='chest'?(X,Y)=>{if(Y<4||Y>23)return 0;const strap=Y<9.5&&((X>=7.5&&X<11.5)||(X>=19.5&&X<23.5));if(strap)return 2;const hw=10-Math.max(0,Y-16)*.7;return Y>=9&&Math.abs(X-cx)<hw?1:0}
   :ST==='samurai'?(X,Y)=>{if(Y<5||Y>29.5)return 0;const sode=Y>=6.5&&Y<17&&((X>=1&&X<9.5)||(X>=21.5&&X<30));if(sode)return 2;
    if(Y>=21&&Math.abs(X-cx)<9.5-(Y-21)*.1&&Math.abs(((X-cx+9.5)%4.75)-4.6)>.45)return 4;
@@ -1366,9 +1394,11 @@ function armorArt(g,N){const c=mk(N,N),x=c.getContext('2d'),sc=32/N,col=g.col,tr
   if(g.st==='cloth'&&p===1&&Math.abs(X-15.5)<.5&&Y<14)cl=dk(col,.3);
   if(p===1&&Math.abs(X-15.5)<.8&&!['cloth','robe','assassin','chain','samurai'].includes(ST))cl=tr;
   if(p===1&&Y>=21.5&&Y<23.5&&ST!=='chest'&&ST!=='assassin')cl=ST==='cloth'?'#6b4423':ST==='samurai'?'#e8d070':dk(tr,.2);
+  if(ST==='ironc')cl=ironcPaint(X,Y,col);
   if(edge)cl=dk(tr,.15);
-  if(g.gem&&Math.hypot(X-15.5,Y-15.5)<2.1)cl=Math.hypot(X-15,Y-15)<1?'#ffffff':g.gem;
-  if(Math.hypot(X-15.5,Y-22.5)<1.2)cl=g.gem||'#ffd23f';
+  if(ST==='ironc'){const gm=ironcGem(X,Y,g);if(gm)cl=gm}
+  else{if(g.gem&&Math.hypot(X-15.5,Y-15.5)<2.1)cl=Math.hypot(X-15,Y-15)<1?'#ffffff':g.gem;
+  if(Math.hypot(X-15.5,Y-22.5)<1.2)cl=g.gem||'#ffd23f'}
   px(x,n>0?lt(cl,n):dk(cl,-n),i,j)}
  return finish(c,N,RCOL[gRank(g)])}
 function accArt(g,N){const pal=Object.assign(MP(g.col,g.gem),{m:g.gem,g:lt(g.col,.3)});let c=spr(ICON[g.ic],pal);c=scale2x(c);if(N>=64)c=scale2x(c);return finish(c,N,RCOL[gRank(g)]||'#ffffff')}
@@ -1539,6 +1569,7 @@ let lastQ='';
 let missQ=[];
 const ARITH_P=0;/* たしざん・ひきざんの でる かくりつ（0.1で 1わり） */
 const mkCh=(ans,alts,max)=>{const set=new Set([ans]);for(const v of shuffle(alts))if(v>0&&v<=max&&set.size<4)set.add(v);while(set.size<4)set.add(1+R(max));return shuffle([...set])};
+const FOCUS_Q=new Set(['7x3','7x4','7x6','8x3','8x4','8x6']);
 function makeQ(o={}){
  if(o.arith){const add=Math.random()<.5;let a,b,ans;if(add){a=2+R(8);b=2+R(8);ans=a+b}else{a=6+R(13);b=1+R(Math.min(9,a-1));ans=a-b}
   return{a,b,op:add?'+':'−',ans,s:`${a} ${add?'+':'−'} ${b}`,ch:mkCh(ans,[ans+1,ans-1,ans+10,ans-10,ans+2,ans-2,ans+9,ans-9],99)}}
@@ -1547,8 +1578,9 @@ function makeQ(o={}){
  const du=missQ.find(m=>m.d<=0);if(du){missQ=missQ.filter(x=>x!==du);const a=du.a,b=du.b,ans=a*b;if(du.st===2&&du.left>1)missQ.push({a,b,st:2,left:du.left-1,d:2});lastQ=a+'x'+b;return{a,b,op:'×',ans,rd:{st:du.st},s:`${a} × ${b}`,ch:mkCh(ans,[ans+a,ans-a,ans+b,ans-b,(a+1)*b,a*(b+1),ans+1,ans-1,ans+10,ans-10,a+b],81)}}
  const skip=new Set(missQ.map(m=>m.a+'x'+m.b));
  const pool=[];let tot=0;
- for(const a of dans)for(let b=1;b<=9;b++){const st=S.stats[a+'x'+b]||[0,0];let w=1+6*(st[1]+1)/(st[0]+st[1]+2);if(a===7)w*=1.2;if(skip.has(a+'x'+b))w=0;if(a+'x'+b===lastQ)w=.05;pool.push([a,b,w]);tot+=w}
+ for(const a of dans)for(let b=1;b<=9;b++){const st=S.stats[a+'x'+b]||[0,0];let w=1+6*(st[1]+1)/(st[0]+st[1]+2);if(FOCUS_Q.has(a+'x'+b))w*=2;if(skip.has(a+'x'+b))w=0;if(a+'x'+b===lastQ)w=.05;pool.push([a,b,w]);tot+=w}
  {const s1=pool.filter(p=>p[0]===1||p[1]===1).reduce((x,p)=>x+p[2],0),s0=tot-s1;if(s1>0&&s0>0){const f=.1*s0/(.9*s1);for(const p of pool)if(p[0]===1||p[1]===1)p[2]*=f;tot=s0/.9}}
+ {const ot=dans.filter(d=>d!==1&&d!==7&&d!==8);if(ot.length){const avg=pool.filter(p=>ot.includes(p[0])).reduce((x,p)=>x+p[2],0)/ot.length;for(const d of [7,8]){if(!dans.includes(d))continue;const ps=pool.filter(p=>p[0]===d),m=ps.reduce((x,p)=>x+p[2],0);if(m>0&&avg>0){const f=1.3*avg/m;for(const p of ps)p[2]*=f}}tot=pool.reduce((x,p)=>x+p[2],0)}}
  let r=Math.random()*tot,q=pool[0];for(const p of pool){r-=p[2];if(r<=0){q=p;break}}
  const[a,b]=q,ans=a*b;lastQ=a+'x'+b;
  return{a,b,op:'×',ans,s:`${a} × ${b}`,ch:mkCh(ans,[ans+a,ans-a,ans+b,ans-b,(a+1)*b,a*(b+1),ans+1,ans-1,ans+10,ans-10,a+b],81)}}
@@ -1649,7 +1681,7 @@ const TOWN=(()=>{const t=new Uint8Array(TW*THh);const set=(x,y,v)=>{if(x>=0&&y>=
  set(15,4,10);return t})();
 const KIDS=[{id:'kid1',...newP(12,13)}];
 const npcAt=(x,y)=>NPCS.find(n=>!n.deco&&n.x===x&&n.y===y)||KIDS.find(k=>k.x===x&&k.y===y);
-setInterval(()=>{if(mode!=='town'||busy()||!P)return;const now=performance.now();for(const k of KIDS){if(Math.random()<.35)continue;const[a,b]=pick([[1,0],[-1,0],[0,1],[0,-1]]),nx=k.x+a,ny=k.y+b;if(nx<2||nx>39||ny<6||ny>20)continue;if(!townWalk(nx,ny)||(nx===P.x&&ny===P.y)||(pet&&pet.x===nx&&pet.y===ny))continue;k.dir=a>0?'right':a<0?'left':b>0?'down':'up';moveEnt(k,nx,ny,now);k.n++}},1100);
+setInterval(()=>{if(mode!=='town'||busy()||!P)return;const now=performance.now();for(const k of KIDS){if(Math.random()<.35)continue;const[a,b]=pick([[1,0],[-1,0],[0,1],[0,-1]]),nx=k.x+a,ny=k.y+b;if(nx<2||nx>39||ny<6||ny>20)continue;if(!townWalk(nx,ny)||(nx===P.x&&ny===P.y)||petAt(nx,ny))continue;k.dir=a>0?'right':a<0?'left':b>0?'down':'up';moveEnt(k,nx,ny,now);k.n++}},1100);
 const townWalk=(x,y)=>x>=0&&y>=0&&x<TW&&y<THh&&[0,1,7,8].includes(TOWN[y*TW+x])&&!npcAt(x,y);
 /* ---- art ---- */
 function art(w,h,fn){const c=mk(w,h),x=c.getContext('2d');const P=(col,X,Y,W=1,H=1)=>{x.fillStyle=col;x.fillRect(Math.round(X),Math.round(Y),Math.round(W),Math.round(H))};fn(x,P);return c}
@@ -1735,8 +1767,12 @@ const TREEA=[0,1].map(v=>art(64,96,(x,P)=>{P('rgba(0,0,0,.3)',10,88,44,8);P('#5a
 const LAMP=art(32,96,(x,P)=>{P('#2a2a2e',14,24,4,70);P('#3a3a40',8,88,16,6);P('#2a2a2e',6,10,20,4);P('#ffe9a0',8,14,16,14);P('#2a2a2e',6,28,20,3);P('#2a2a2e',15,14,2,14)});
 const jwStage=()=>S.jw.q>=20?5:Math.min(4,Math.floor(S.jw.q/4));
 /* ---- town state ---- */
-let pet=null;
-function placePet(){if(!S.pet){pet=null;return}const ok=(x,y)=>mode==='town'?townWalk(x,y):isFloor(x,y);let q=[P.x,P.y];for(const[a,b]of[[0,1],[0,-1],[-1,0],[1,0]])if(ok(P.x+a,P.y+b)&&!(mode==='dun'&&(enemyAt(P.x+a,P.y+b)||(M.npc&&M.npc.x===P.x+a&&M.npc.y===P.y+b)))){q=[P.x+a,P.y+b];break}pet=newP(q[0],q[1],P.dir)}
+let pet=null,pet2=null;
+const petAt=(x,y)=>(pet&&pet.x===x&&pet.y===y)||(pet2&&pet2.x===x&&pet2.y===y);
+/* 1ぴきめは しゅじんこうの となり、2ひきめは 1ぴきめの となり（しゅじんこうから はなれた ほう）に おく */
+function placePet(){pet=pet2=null;if(!S.pet)return;const ok=(x,y)=>(mode==='town'?townWalk(x,y):isFloor(x,y))&&!(mode==='dun'&&(enemyAt(x,y)||(M.npc&&M.npc.x===x&&M.npc.y===y)));
+ const near=(c,skip)=>{for(const[a,b]of[[0,1],[0,-1],[-1,0],[1,0]]){const x=c.x+a,y=c.y+b;if(ok(x,y)&&!skip.some(e=>e.x===x&&e.y===y))return[x,y]}return[c.x,c.y]};
+ let q=near(P,[]);pet=newP(q[0],q[1],P.dir);if(!S.pet2)return;q=near(pet,[P]);pet2=newP(q[0],q[1],P.dir)}
 function enterTown(x=15,y=14,dir='down'){mode='town';M=null;run=null;P=newP(x,y,dir);placePet();show('world');fit();snapCam();hudTown();lbTown();$('#tr').style.display='';$('#mini').style.display='none';hud();music('town');setTimeout(loginBonus,400);setTimeout(eggTelop,1400)}
 function lbTown(){const l=$('#lb');l.className='lb';l.innerHTML=''}
 function hudTown(){$('#hL').innerHTML=lvBadge()+'はじまりの まち <span style="font-size:.7em;color:#cfe">'+SEASON_N[townClock().season]+' '+TOD_N[townClock().tod]+'</span>'+(S.title?` <span style="color:#ffd23f;font-size:.8em">〔${S.title}〕</span>`:'');$('#hpw').style.display='none';$('#hR').innerHTML=`<img src="${matImg('em')}" alt="">${S.em}　<img src="${matImg('herb')}" alt="">${S.herbs}　<img src="${coinImg()}" alt="">${S.gc}　<span class="solvec">⚔️ ${solvedN()}もん</span>`;eqBox()}
@@ -1765,6 +1801,7 @@ function drawTown(now){const W=cv.width,H=cv.height,{ox,oy,rp}=view(now);
  for(const b of BLD){const c=bldArt(b),X=ox+b.x*TS,Y=oy+(b.y-b.ext)*TS;ds.push([b.y+b.h-1+.95,()=>{ctx.drawImage(c,X,Y,b.w*TS,(b.h+b.ext)*TS);bldFx(b,X,Y,now);if(b.n)sign(b.n,X+b.w*TS/2-(b.id==='dun'?TS*.5:0),Y+(b.id==='dun'?TS*1.2:b.id==='school'?TS*(b.ext+1.75):TS*(b.ext+.25)))}])}
  const smf=Math.floor(now/320)%2;for(const n of NPCS){if(n.obj){ds.push([n.y+.5,()=>{shadow(ox+n.x*TS,oy+n.y*TS);ctx.drawImage(GACHA_ART,ox+n.x*TS,oy+n.y*TS-TS*.5,TS,TS*1.5);bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*.95,'★',now)}]);continue}const m=NPCM[n.id];ds.push([n.deco?n.y+2:n.y+.5,()=>{drawChar(charC(m,n.id==='smithy'?'right':n.dir,n.id==='smithy'?smf:0),ox+n.x*TS,oy+n.y*TS-(n.id==='smithy'&&smf?TS*.05:0));if(n.id==='mama')bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.2,'♥',now);if(n.id==='papa')bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.2,'?',now);if(n.id==='teacher')bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.2,'✎',now);if(n.id==='jw'&&S.jw.q<20)bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.2,'!',now)}])}
  for(const k of KIDS){const r=rpos(k,now);ds.push([r.y+.5,()=>{drawChar(charC(NPCM[k.id],k.dir,frameOf(k,r.p)),ox+r.x*TS,oy+r.y*TS,.85);if((S.kidQ||[]).length<3)bubble(ox+r.x*TS+TS/2,oy+r.y*TS-TS*.9,'?',now)}])}
+ if(pet2&&S.pet2){const r=rpos(pet2,now),st=petStage(S.pet2),sp=S.pet2.sp;ds.push([r.y+.39,()=>drawChar(charC(petModel(st,sp),pet2.dir,frameOf(pet2,r.p)),ox+r.x*TS,oy+r.y*TS-(st>=4?TS*.15+Math.sin(now/300+1)*TS*.06:0),1.05)])}
  if(pet){const r=rpos(pet,now);ds.push([r.y+.4,()=>drawChar(charC(petModel(petStage()),pet.dir,frameOf(pet,r.p)),ox+r.x*TS,oy+r.y*TS-(petStage()>=4?TS*.15+Math.sin(now/300)*TS*.06:0),1.05)])}
  ds.push([rp.y+.5,()=>drawChar(heroImg(P.dir,heroFr(P,rp.p)),ox+rp.x*TS,oy+rp.y*TS)]);
  ds.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
@@ -2251,9 +2288,16 @@ function newFloor(f,kind){run.floor=f;M=genFloor(f,kind);P=newP(M.player.x,M.pla
  else if(M.kind==='boss'){music('boss');floorIntro(f,THEMES[TH],'…なにかが いる！');setTimeout(()=>{if(M&&M.kind==='boss'&&!B)dialog('<h3 style="color:'+(f>=20?'#ff6a5a':'#30e8ff')+'">'+(f>=20?'レッドストーンゴーレム':'しんえんの ばんにん')+'</h3><p style="font-size:22px">ボスしゅつげん！<br>たおせば きんの たからばこが てにはいる！<br>なかなか つよいから、ポーションは ひつようだぞ！</p>',[{t:'いくぞ！',c:'g'}])},2400)}
  else if(M.kind==='trader'){music('merchant');toast('あやしい おみせが ある…！')}
  else{floorIntro(f,THEMES[TH],extra?'さいこう きろく！':'','#ffd23f');music(dunTrack())}}
-/* pet follows the previous player tile */
-function petStep(ox,oy,now){if(!pet)return;if(Math.abs(pet.x-P.x)+Math.abs(pet.y-P.y)<=1&&!(pet.x===P.x&&pet.y===P.y))return;if(Math.abs(pet.x-ox)+Math.abs(pet.y-oy)>2){pet.x=pet.fx=ox;pet.y=pet.fy=oy;return}
- pet.dir=ox>pet.x?'right':ox<pet.x?'left':oy>pet.y?'down':'up';moveEnt(pet,ox,oy,now);pet.n++}
+/* pet follows the previous player tile; pet2 follows the previous pet tile (れつに なって あるく) */
+function petFollow(e,lead,ox,oy,now){if(!e)return false;const d=(a,x,y)=>Math.abs(a.x-x)+Math.abs(a.y-y);
+ const onTop=(e.x===P.x&&e.y===P.y)||(e!==pet&&pet&&e.x===pet.x&&e.y===pet.y);
+ if(d(e,lead.x,lead.y)<=1&&!onTop)return false;
+ if(d(e,ox,oy)>2){e.x=e.fx=ox;e.y=e.fy=oy;e.mt=0;return true}
+ if(e.x===ox&&e.y===oy)return false;
+ e.dir=ox>e.x?'right':ox<e.x?'left':oy>e.y?'down':'up';moveEnt(e,ox,oy,now);e.n++;return true}
+function petStep(ox,oy,now){if(!pet)return;const px=pet.x,py=pet.y;
+ if(petFollow(pet,P,ox,oy,now)){if(!(px===P.x&&py===P.y))petFollow(pet2,pet,px,py,now)}
+ else if(pet2&&pet2.x===P.x&&pet2.y===P.y)petFollow(pet2,pet,ox,oy,now)}
 function tryMove(dx,dy){if(busy())return stopHold();
  const now=performance.now();if(now-P.mt<MOVE*.85)return;
  P.dir=dx>0?'right':dx<0?'left':dy>0?'down':'up';
@@ -2295,7 +2339,7 @@ function enemyTurn(){const now=performance.now();
   else if(e.boss&&e.awake){const st3=bfsStep(e.x,e.y,P.x,P.y);if(st3&&!blocked(st3[0],st3[1])&&!(st3[0]===P.x&&st3[1]===P.y)){e.dir=st3[0]>e.x?'right':st3[0]<e.x?'left':st3[1]>e.y?'down':'up';moveEnt(e,st3[0],st3[1],now);e.n++}}
   else if(e.awake){const sx=Math.sign(dx),sy=Math.sign(dy);opts=(Math.abs(dx)>=Math.abs(dy)?[[sx,0],[0,sy]]:[[0,sy],[sx,0]]).filter(([a,b])=>a||b)}
   else if(Math.random()<.4)opts=[pick([[1,0],[-1,0],[0,1],[0,-1]])];
-  for(const[a,b]of opts){const nx=e.x+a,ny=e.y+b;if(!blocked(nx,ny)&&!(nx===P.x&&ny===P.y)&&!(pet&&pet.x===nx&&pet.y===ny)){e.dir=a>0?'right':a<0?'left':b>0?'down':'up';moveEnt(e,nx,ny,now);e.n++;break}}
+  for(const[a,b]of opts){const nx=e.x+a,ny=e.y+b;if(!blocked(nx,ny)&&!(nx===P.x&&ny===P.y)&&!petAt(nx,ny)){e.dir=a>0?'right':a<0?'left':b>0?'down':'up';moveEnt(e,nx,ny,now);e.n++;break}}
   if(Math.abs(P.x-e.x)+Math.abs(P.y-e.y)===1&&e.awake&&!e.metal){stopHold();setTimeout(()=>{if(!B&&M&&M.enemies.includes(e)&&Math.abs(P.x-e.x)+Math.abs(P.y-e.y)===1&&!busy())startBattle(e)},MOVE);return}
  }}
 /* ---- traps ---- */
@@ -2308,7 +2352,7 @@ function trapEvent(tr){tr.used=tr.found=true;const now=performance.now(),A=M.ani
   setTimeout(()=>{run.poison=15;hud();toast('どくびん！ どくに なった…（15ほ のあいだ 1ずつ へる）');M.lockT=0},1000)}
  else if(tr.k==='monster'){A.push({k:'smoke',x:P.x,y:P.y,t:now,d:1100});sfx('poof');toast('モンスターハウスだ！！');
   setTimeout(()=>{const t2=performance.now();for(const[a,b]of[[0,-1],[0,1],[-1,0],[1,0]]){const x=P.x+a,y=P.y+b;if(isFloor(x,y)&&!enemyAt(x,y)&&!(M.npc&&M.npc.x===x)&&!(M.stairs.x===x&&M.stairs.y===y)){const e=mkEnemy(rollType(run.floor),run.floor,{x,y});if(e.metal){e.awake=true}else e.awake=true;e.stun=1;e.dir=a>0?'left':a<0?'right':b>0?'up':'down';M.enemies.push(e);A.push({k:'smoke',x,y,t:t2,d:500})}}
-   if(pet&&enemyAt(pet.x,pet.y)){pet.x=pet.fx=P.x;pet.y=pet.fy=P.y}M.lockT=0;mini()},1100)}
+   for(const q of[pet,pet2])if(q&&enemyAt(q.x,q.y)){q.x=q.fx=P.x;q.y=q.fy=P.y}M.lockT=0;mini()},1100)}
  else if(tr.k==='pit'){A.push({k:'fall',t:now,d:3000});P.fall=now;sfx('fall');toast('うわあああ！ おとしあなだ！');M.lockT=now+3200;
   setTimeout(()=>{P.fall=0;M.lockT=0;newFloor(run.floor+1,floorKind(run.floor+1))},3000)}
  else if(tr.k==='happy'){A.push({k:'happy',x:P.x,y:P.y,t:now,d:1800});sfx('happy');const ids=eqIds(),ups=[];for(const id of ids)addXP(id,5,ups);save();hud();toast('HAPPY!! そうびの スキル けいけんち +5！');M.lockT=0;setTimeout(()=>lvupFx(ups),900)}
@@ -2472,7 +2516,7 @@ function tick(){if(!B||B.lock)return;const left=B.left-(performance.now()-B.run0
 function pop(t,c){const p=$('#pop');p.textContent=t;p.style.color=c;p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
 function hurt(d){run.hp-=d;if(run.hp<=0&&run.guts>0){run.guts--;run.hp=1;return'<br><b style="color:#ffd23f">ふんばった！ HP1で たえた！</b>'}return''}
 function summon(){if(B.calls>=3)return false;for(const[dx,dy]of shuffle([[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]])){const x=P.x+dx,y=P.y+dy;
- if(isFloor(x,y)&&!enemyAt(x,y)&&!(M.stairs.x===x&&M.stairs.y===y)&&!(pet&&pet.x===x&&pet.y===y)){const z=mkEnemy('zombie',run.floor,{x,y});z.awake=true;z.stun=1;z.dir='down';M.enemies.push(z);B.calls++;return true}}return false}
+ if(isFloor(x,y)&&!enemyAt(x,y)&&!(M.stairs.x===x&&M.stairs.y===y)&&!petAt(x,y)){const z=mkEnemy('zombie',run.floor,{x,y});z.awake=true;z.stun=1;z.dir='down';M.enemies.push(z);B.calls++;return true}}return false}
 function answer(v,btn){if(!B||B.lock)return;const fast=performance.now()-B.q0<critMs();pauseT();
  const q=B.q,e=B.e,ok=v===q.ans;rec(q,ok);PADK=null;if(!ok&&q.op==='×')(run.miss||(run.miss=[])).push({a:q.a,b:q.b});if(B.q&&$('#ans').classList.contains('kp'))$('#qq').innerHTML=`${q.s} = <span class="cur" style="color:${ok?'#7aff7a':'#ff7a7a'}">${v===null?'？':v}</span>`;
  $('#ans').querySelectorAll('button').forEach(b=>{if(+b.dataset.v===q.ans)b.classList.add('ok');else if(b===btn)b.classList.add('ng');b.disabled=b!==btn&&+b.dataset.v!==q.ans});
@@ -2720,6 +2764,7 @@ function drawDun(now){const W=cv.width,H=cv.height,th=THEMES[TH];let{ox,oy,rp}=v
  for(const c of M.chests)if(M.seen[c.y*MW+c.x]||c.shown)ds.push([c.y,()=>{const X=ox+c.x*TS,Y=oy+c.y*TS;shadow(X,Y,.4);ctx.drawImage(c.gold?TT.gchest:c.rare?TT.rchest:TT.chest,X-TS*.04,Y-TS*.06,TS*1.08,TS*1.08);if(c.shown)glow(X+TS/2,Y+TS/2,TS,'rgba(255,230,120,A)',.3+.15*Math.sin(now/180));if(c.gold){glow(X+TS/2,Y+TS/2,TS*1.4,'rgba(255,205,70,A)',.16+.08*Math.sin(now/260));ctx.save();ctx.globalCompositeOperation='lighter';for(let k=0;k<7;k++){const ph=now/520+k*1.9,s=Math.max(0,Math.sin(ph)),a=k*2.4+now/2500,sx=X+TS/2+Math.cos(a)*TS*(.45+.12*(k%3)),sy=Y+TS/2+Math.sin(a)*TS*(.35+.1*(k%2)),z=TS*.16*s;if(z<1)continue;ctx.fillStyle='rgba(255,246,170,'+s+')';ctx.fillRect(sx-z/2,sy-1,z,2);ctx.fillRect(sx-1,sy-z/2,2,z)}ctx.restore()}}]);
  for(const e of M.enemies)if(M.vis[e.y*MW+e.x]){const r=rpos(e,now);ds.push([r.y,()=>{drawChar(charC(e.m,e.dir,frameOf(e,r.p)),ox+r.x*TS,oy+r.y*TS,e.boss?1.8:e.oni?1.45:1.05);if(e.metal&&fr)glow(ox+r.x*TS+TS/2,oy+r.y*TS+TS*.5,TS*.7,'rgba(255,255,255,A)',.35);if(e.boss)glow(ox+r.x*TS+TS/2,oy+r.y*TS-TS*.3,TS*1.6,'rgba(40,240,230,A)',.18+.1*Math.sin(now/300))}])}
  if(M.npc){const n=M.npc;ds.push([n.y,()=>{drawChar(charC(NPC_TR,'down',0),ox+n.x*TS,oy+n.y*TS-TS*.25);bubble(ox+n.x*TS+TS/2,oy+n.y*TS-TS*1.3,'＄',now)}])}
+ if(pet2&&S.pet2){const r=rpos(pet2,now),st=petStage(S.pet2),sp=S.pet2.sp;ds.push([r.y-.02,()=>drawChar(charC(petModel(st,sp),pet2.dir,frameOf(pet2,r.p)),ox+r.x*TS,oy+r.y*TS-(st>=4?TS*.15+Math.sin(now/300+1)*TS*.06:0),1)])}
  if(pet){const r=rpos(pet,now),st=petStage();ds.push([r.y-.01,()=>drawChar(charC(petModel(st),pet.dir,frameOf(pet,r.p)),ox+r.x*TS,oy+r.y*TS-(st>=4?TS*.15+Math.sin(now/300)*TS*.06:0),1)])}
  if(P.fall&&now-P.fall>3600)P.fall=0;
  if(!P.fall)ds.push([rp.y+.01,()=>{let im;try{im=heroImg(P.dir||'down',heroFr(P,rp.p)||0)}catch(e){im=heroImg('down',0)}drawChar(im,ox+rp.x*TS,oy+rp.y*TS)}]);
