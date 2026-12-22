@@ -426,7 +426,7 @@ body.quake #world,body.quake #modal{animation:quake .9s}
 </style>
 </head>
 <body>
-<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v184</div>
+<section id="title" class="scr on"><canvas id="tbg"></canvas><div id="tglow"></div><div id="verN">v185</div>
   <h1 class="logo" id="logo"><img id="logoI" alt="サンスウ ダンジョンズ"><i class="tch"></i><i class="tch t2"></i><i class="door"></i></h1>
   <div class="cast" id="cast"></div>
   <div class="tmenu">
@@ -1600,7 +1600,9 @@ let missQ=[];
 const ARITH_P=0;/* たしざん・ひきざんの でる かくりつ（0.1で 1わり） */
 const mkCh=(ans,alts,max)=>{const set=new Set([ans]);for(const v of shuffle(alts))if(v>0&&v<=max&&set.size<4)set.add(v);while(set.size<4)set.add(1+R(max));return shuffle([...set])};
 const FOCUS_Q=new Set(['7x3','7x4','7x6','8x3','8x4','8x6']);
+const ALT_Q=[[3,7],[7,3],[8,3],[8,4],[7,6],[8,6]];let altN=0;
 function makeQ(o={}){
+ if(++altN%2===0){const c=ALT_Q.filter(p=>p[0]+'x'+p[1]!==lastQ),[a,b]=c[R(c.length)],ans=a*b;lastQ=a+'x'+b;return{a,b,op:'×',ans,s:`${a} × ${b}`,ch:mkCh(ans,[ans+a,ans-a,ans+b,ans-b,(a+1)*b,a*(b+1),ans+1,ans-1,ans+10,ans-10,a+b],81)}}
  if(o.arith){const add=Math.random()<.5;let a,b,ans;if(add){a=2+R(8);b=2+R(8);ans=a+b}else{a=6+R(13);b=1+R(Math.min(9,a-1));ans=a-b}
   return{a,b,op:add?'+':'−',ans,s:`${a} ${add?'+':'−'} ${b}`,ch:mkCh(ans,[ans+1,ans-1,ans+10,ans-10,ans+2,ans-2,ans+9,ans-9],99)}}
  let dans=S.set.dans.length?S.set.dans:[1,2,3,4,5,6,7,8,9];if(o.boss){const hi=dans.filter(d=>d>=6);dans=hi.length?hi:[6,7,8,9]}
